@@ -1,5 +1,10 @@
 # New theorem mapping
 
+Frozen COVER Sections 8–9 correspond to `cover_h13_core_288_min_degree`,
+`cover_h13_EDGE13`, `cover_low_charge_middle_vertex` and
+`cover_middle_degree_promotes`. Their E407 consequence for all regular
+pivots is `cover_407_regular_charge_le_27` (Linux run 45735944506).
+
 Frozen COVER Section 3 vertex exchange maps to `cover_repivot_sets` and
 `cover_repivot_equal_exchange`. Its inserted-degree count and INS11 map to
 `cover_inserted_degree_ledger` and `cover_repivot_INS11`. Its signed

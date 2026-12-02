@@ -129,6 +129,10 @@ public import EG617
 #print axioms EG617.cover_407_regular_charge_le_27
 #print axioms EG617.cover_407_repivot_equality
 #print axioms EG617.cover_408_pivot_promotes_to_30
+#print axioms EG617.cover_407_inserted_missing_zero
+#print axioms EG617.cover_407_inserted_row_weights
+#print axioms EG617.cover_repivot_deficient_retains_neighbors
+#print axioms EG617.cover_K11_triangle_completers_le_three
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

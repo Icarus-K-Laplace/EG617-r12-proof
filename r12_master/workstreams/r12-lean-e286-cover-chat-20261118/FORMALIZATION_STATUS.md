@@ -1,5 +1,10 @@
 # Verified 47-core results
 
+Under the original 407-edge h13 parent hypotheses, every regular pivot has
+charge at most 27 and a core of at least 289 edges. The proof combines the
+288-edge degree gate, EDGE13 and regular middle-degree promotion. See
+`cover_407_regular_charge_le_27`, commit `43ca8dc6`, Linux run 45735944506.
+
 LEVEL 5A and 5B are verified. The original five-hypothesis E286 statement passed
 Linux CI 45609105445 and the full hereditary 287-edge floor passed Linux CI
 45610341669 at `db795a78673bb9f6c84175ca24880117a77f3eb1`. The next open

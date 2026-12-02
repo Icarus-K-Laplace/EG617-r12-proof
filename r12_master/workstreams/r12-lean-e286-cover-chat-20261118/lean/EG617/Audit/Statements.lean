@@ -129,6 +129,10 @@ public import EG617
 #check EG617.cover_407_regular_charge_le_27
 #check EG617.cover_407_repivot_equality
 #check EG617.cover_408_pivot_promotes_to_30
+#check EG617.cover_407_inserted_missing_zero
+#check EG617.cover_407_inserted_row_weights
+#check EG617.cover_repivot_deficient_retains_neighbors
+#check EG617.cover_K11_triangle_completers_le_three
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
