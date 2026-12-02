@@ -1513,4 +1513,69 @@ theorem cover_407_regular_charge_le_27 (G : SimpleGraph V) (hv : Fintype.card V 
   obtain ⟨_,_,ledger⟩ := cover_h13_pivot_floor_ledger G hv ha hd p hp
   exact ⟨floor,by omega⟩
 
+theorem cover_407_repivot_equality (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (p y : V)
+    (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13)
+    (energy : G.edgeFinset.card = 407) :
+    let A := G.neighborFinset p
+    let C := Gᶜ.neighborFinset p
+    let Y := Gᶜ.neighborFinset y
+    let S := Y \ C
+    let R := C \ Y
+    let B := A \ S
+    let qy := (G.induce (G.neighborFinset y : Set V))ᶜ.edgeFinset.card +
+      ∑ z ∈ G.neighborFinset y, (G.degree z - 13)
+    S.card = 3 ∨ S.card = 9 →
+      qy = 27 ∧ coreInducedEdgeCount Gᶜ B = 0 ∧ (∑ z ∈ B, (G.degree z - 13)) = 0 ∧
+      adjCount G R C = 11 * S.card ∧ coreInducedEdgeCount Gᶜ R = 0 ∧ adjCount G S R = 0 ∧
+      coreInducedEdgeCount G Y = 289 := by
+  classical
+  let C := Gᶜ.neighborFinset p
+  let Y := Gᶜ.neighborFinset y
+  let R := C \ Y
+  let S := Y \ C
+  have point (z : V) (hz : z ∈ R) : 11 ≤ (C.filter (G.Adj z)).card := by
+    have mem := (Finset.mem_sdiff.mp hz).1
+    have low := cover_h13_core_min_degree G hv ha p hp ⟨z,mem⟩
+    have eqn := degree_induce_eq_filter G C ⟨z,mem⟩
+    simp only [← SimpleGraph.ncard_neighborSet] at low eqn
+    rw [eqn] at low
+    convert low using 1 <;> congr 1 <;> ext w <;> simp
+  have sum := Finset.sum_le_sum point
+  rw [← adjCount_eq_sum_filter] at sum
+  simp only [Finset.sum_const,smul_eq_mul] at sum
+  have same : S.card = R.card := cover_repivot_equal_exchange G p y (hp.trans hy.symm)
+  rw [← same] at sum
+  dsimp only [R,S,C,Y] at sum
+  have charge := cover_repivot_exact_row_charge G hv ha hd p y py hp hy
+  obtain ⟨_,newFloor,newLedger⟩ := cover_h13_pivot_floor_ledger G hv ha hd y hy
+  dsimp only at charge ⊢
+  intro cs
+  have scalar (d : ℕ) (hc : d = 3 ∨ d = 9) : 27 + 2 * d.choose 2 = d * 11 := by
+    rcases hc with rfl | rfl <;> decide
+  have val := scalar _ cs
+  have upper := (cover_407_regular_charge_le_27 G hv ha hd energy y hy).2
+  simp only [SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard] at energy newLedger upper charge ⊢
+  omega
+
+theorem cover_408_pivot_promotes_to_30 (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 408)
+    (p : V) (hp : G.degree p = 13)
+    (q29 : (G.induce (G.neighborFinset p : Set V))ᶜ.edgeFinset.card +
+      (∑ z ∈ G.neighborFinset p, (G.degree z - 13)) = 29) :
+    ∃ y, G.Adj p y ∧ G.degree y = 13 ∧ coreInducedEdgeCount G (Gᶜ.neighborFinset y) = 287 ∧
+      (G.induce (G.neighborFinset y : Set V))ᶜ.edgeFinset.card +
+        (∑ z ∈ G.neighborFinset y, (G.degree z - 13)) = 30 := by
+  classical
+  obtain ⟨_,_,old⟩ := cover_h13_pivot_floor_ledger G hv ha hd p hp
+  have he : coreInducedEdgeCount G (Gᶜ.neighborFinset p) ≤ 288 := by omega
+  have missing : (G.induce (G.neighborFinset p : Set V))ᶜ.edgeFinset.card =
+      coreInducedEdgeCount Gᶜ (G.neighborFinset p) := by
+    simp only [coreInducedEdgeCount,SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard,core_induce_compl]
+  rw [missing] at q29
+  obtain ⟨y,py,hy,h1,h2⟩ := cover_low_charge_middle_vertex G hv ha hd p hp he q29.le
+  have lower := (cover_middle_degree_promotes G hv ha hd p y py hp hy he).1 ⟨h1,h2⟩
+  obtain ⟨_,floor,ledger⟩ := cover_h13_pivot_floor_ledger G hv ha hd y hy
+  exact ⟨y,py,hy,by omega,by omega⟩
+
 end EG617
