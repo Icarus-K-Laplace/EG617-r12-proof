@@ -1942,9 +1942,95 @@ theorem cover_407_no_exchange_three (G : SimpleGraph V) (hv : Fintype.card V = 6
   simp only [Finset.sum_const,smul_eq_mul,cs] at ub
   have part := core_edge_count_union Gᶜ S B dj
   rw [dec,es,eb,adjCount_symm,adjCount_eq_sum_filter] at part
-  change coreInducedEdgeCount Gᶜ A = 0 + (∑ w ∈ B, (N w).card) + 0 at part
+  have counted : coreInducedEdgeCount Gᶜ A = 0 + (∑ w ∈ B, (N w).card) + 0 := by
+    rw [part]
+    congr 1
+    apply congrArg (fun n : ℕ => 0 + n)
+    apply Finset.sum_congr rfl
+    intro w _
+    apply congrArg Finset.card
+    ext u
+    simp [N]
   have floor := cover_shell_missing_edges_ge_22 G ha p hp
   change 22 ≤ coreInducedEdgeCount Gᶜ A at floor
+  omega
+
+
+theorem cover_407_no_exchange_nine (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13) :
+    (Gᶜ.neighborFinset y \ Gᶜ.neighborFinset p).card ≠ 9 := by
+  classical
+  let A := G.neighborFinset p
+  let C := Gᶜ.neighborFinset p
+  let S := Gᶜ.neighborFinset y \ C
+  intro cs
+  change S.card = 9 at cs
+  have sub : S ⊆ A := by
+    change Gᶜ.neighborFinset y \ Gᶜ.neighborFinset p ⊆ _
+    rw [(cover_repivot_sets G p y py).1]
+    exact Finset.filter_subset _ _
+  have cap := (cover_407_regular_charge_le_27 G hv ha hd energy p hp).2
+  have missing : (G.induce (A : Set V))ᶜ.edgeFinset.card = coreInducedEdgeCount Gᶜ A := by
+    simp only [coreInducedEdgeCount,SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard,core_induce_compl]
+  rw [missing] at cap
+  have floor := cover_shell_missing_edges_ge_22 G ha p hp
+  change 22 ≤ coreInducedEdgeCount Gᶜ A at floor
+  obtain ⟨z,zs,zreg⟩ : ∃ z ∈ S, G.degree z = 13 := by
+    by_contra! neg
+    have each (z : V) (hz : z ∈ S) : 1 ≤ G.degree z - 13 := by
+      have := hd z
+      have := neg z hz
+      omega
+    have low := Finset.sum_le_sum each
+    simp only [Finset.sum_const,smul_eq_mul,mul_one,cs] at low
+    have incl := Finset.sum_le_sum_of_subset_of_nonneg sub (f := fun z => G.degree z - 13)
+      (fun _ _ _ => Nat.zero_le _)
+    change coreInducedEdgeCount Gᶜ A + (∑ z ∈ A, (G.degree z - 13)) ≤ 27 at cap
+    omega
+  have pz := (SimpleGraph.mem_neighborFinset G p z).mp (sub zs)
+  have w := cover_407_inserted_row_weights G hv ha hd energy p y py hp hy (Or.inr cs) z zs
+  change (C.filter (G.Adj z)).card + S.card = 12 at w
+  have row := cover_shell_row_identity G p z pz hp (hd z)
+  rw [zreg,Nat.sub_self,Nat.add_zero,← (cover_repivot_sets G p z pz).1] at row
+  apply cover_407_no_exchange_three G hv ha hd energy p z pz hp zreg
+  change (C.filter (G.Adj z)).card = _ at row
+  omega
+
+
+theorem cover_407_regular_exchange_extremes (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13) :
+    let d := (Gᶜ.neighborFinset y \ Gᶜ.neighborFinset p).card
+    d ≤ 2 ∨ 10 ≤ d := by
+  classical
+  let C := Gᶜ.neighborFinset p
+  let Y := Gᶜ.neighborFinset y
+  let R := C \ Y
+  let S := Y \ C
+  have point (z : V) (hz : z ∈ R) : 11 ≤ (C.filter (G.Adj z)).card := by
+    have mem := (Finset.mem_sdiff.mp hz).1
+    have low := cover_h13_core_min_degree G hv ha p hp ⟨z,mem⟩
+    have eqn := degree_induce_eq_filter G C ⟨z,mem⟩
+    simp only [← SimpleGraph.ncard_neighborSet] at eqn low
+    rw [eqn] at low
+    convert low using 1 <;> congr 1 <;> ext w <;> simp
+  have sum := Finset.sum_le_sum point
+  rw [← adjCount_eq_sum_filter] at sum
+  simp only [Finset.sum_const,smul_eq_mul] at sum
+  have same : S.card = R.card := cover_repivot_equal_exchange G p y (hp.trans hy.symm)
+  rw [← same] at sum
+  have charge := cover_repivot_exact_row_charge G hv ha hd p y py hp hy
+  have cap := (cover_407_regular_charge_le_27 G hv ha hd energy y hy).2
+  dsimp only at charge
+  dsimp only [S,R,C,Y] at sum
+  have n3 := cover_407_no_exchange_three G hv ha hd energy p y py hp hy
+  have n9 := cover_407_no_exchange_nine G hv ha hd energy p y py hp hy
+  have scalar (d : ℕ) (lo : 4 ≤ d) (hi : d ≤ 8) : 27 + 2 * d.choose 2 < d * 11 := by
+    interval_cases d <;> decide
+  dsimp only
+  by_contra! h
+  have := scalar (Gᶜ.neighborFinset y \ Gᶜ.neighborFinset p).card (by omega) (by omega)
   omega
 
 
