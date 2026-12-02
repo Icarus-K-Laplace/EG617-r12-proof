@@ -133,6 +133,9 @@ public import EG617
 #print axioms EG617.cover_407_inserted_row_weights
 #print axioms EG617.cover_repivot_deficient_retains_neighbors
 #print axioms EG617.cover_K11_triangle_completers_le_three
+#print axioms EG617.cover_407_removed_degree_eleven
+#print axioms EG617.cover_407_same_insertions_same_removed_rows
+#print axioms EG617.cover_zero_missing_clique
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

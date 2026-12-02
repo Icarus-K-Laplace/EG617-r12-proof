@@ -133,6 +133,9 @@ public import EG617
 #check EG617.cover_407_inserted_row_weights
 #check EG617.cover_repivot_deficient_retains_neighbors
 #check EG617.cover_K11_triangle_completers_le_three
+#check EG617.cover_407_removed_degree_eleven
+#check EG617.cover_407_same_insertions_same_removed_rows
+#check EG617.cover_zero_missing_clique
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

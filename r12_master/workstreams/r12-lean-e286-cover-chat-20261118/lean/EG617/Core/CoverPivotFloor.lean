@@ -1709,7 +1709,7 @@ theorem cover_K11_triangle_completers_le_three (G : SimpleGraph V) (ha : CoreAdm
   have cliqueCount (U : Finset V) (cl : G.IsClique (U : Set V)) :
       coreInducedEdgeCount G U = U.card.choose 2 := by
     unfold coreInducedEdgeCount
-    have top := SimpleGraph.isClique_iff_induce_eq.mp cl
+    have top := SimpleGraph.induce_eq_top.mpr cl
     simp only [SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard]
     rw [top]
     have h := SimpleGraph.card_edgeFinset_top_eq_card_choose_two (V := (U : Set V))
@@ -1733,6 +1733,116 @@ theorem cover_K11_triangle_completers_le_three (G : SimpleGraph V) (ha : CoreAdm
   change F.card ≤ 3
   change (∑ x ∈ F, (T.filter (G.Adj x)).card) ≤ _ at lower
   norm_num [Nat.choose_two_right] at ek et
+  omega
+
+
+theorem cover_407_removed_degree_eleven (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13) :
+    let C := Gᶜ.neighborFinset p
+    let Y := Gᶜ.neighborFinset y
+    let R := C \ Y
+    (Y \ C).card = 3 ∨ (Y \ C).card = 9 →
+      ∀ w ∈ R, (C.filter (G.Adj w)).card = 11 := by
+  classical
+  let C := Gᶜ.neighborFinset p
+  let Y := Gᶜ.neighborFinset y
+  let R := C \ Y
+  let t := fun z : V => (C.filter (G.Adj z)).card
+  dsimp only
+  intro cases' w hw
+  obtain ⟨_,_,_,sum,_,_,_⟩ := cover_407_repivot_equality G hv ha hd p y py hp hy energy cases'
+  have same := cover_repivot_equal_exchange G p y (hp.trans hy.symm)
+  rw [same,adjCount_eq_sum_filter] at sum
+  change (∑ z ∈ R, t z) = 11 * R.card at sum
+  have point (z : V) (hz : z ∈ R) : 11 ≤ t z := by
+    have mem := (Finset.mem_sdiff.mp hz).1
+    have low := cover_h13_core_min_degree G hv ha p hp ⟨z,mem⟩
+    have eqn := degree_induce_eq_filter G C ⟨z,mem⟩
+    simp only [← SimpleGraph.ncard_neighborSet] at low eqn
+    rw [eqn] at low
+    dsimp only [t]
+    convert low using 1 <;> congr 1 <;> ext v <;> simp
+  change w ∈ R at hw
+  have rest := Finset.sum_le_sum (s := R.erase w) (fun z hz => point z (Finset.mem_of_mem_erase hz))
+  simp only [Finset.sum_const,smul_eq_mul,Finset.card_erase_of_mem hw] at rest
+  have allRows := Finset.sum_erase_add R t hw
+  have own := point w hw
+  have pos := Finset.card_pos.mpr (show R.Nonempty from ⟨w,hw⟩)
+  change t w = 11
+  omega
+
+
+theorem cover_407_same_insertions_same_removed_rows (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (p y z : V) (py : G.Adj p y) (pz : G.Adj p z)
+    (hp : G.degree p = 13) (hy : G.degree y = 13) (hz : G.degree z = 13) :
+    let C := Gᶜ.neighborFinset p
+    let Y := Gᶜ.neighborFinset y
+    let Z := Gᶜ.neighborFinset z
+    Y \ C = Z \ C → ((Y \ C).card = 3 ∨ (Y \ C).card = 9) → C \ Z = C \ Y := by
+  classical
+  let C := Gᶜ.neighborFinset p
+  let Y := Gᶜ.neighborFinset y
+  let Z := Gᶜ.neighborFinset z
+  change Y \ C = Z \ C → _ → C \ Z = C \ Y
+  intro same cases'
+  change (Y \ C).card = 3 ∨ (Y \ C).card = 9 at cases'
+  have cz : (Z \ C).card = 3 ∨ (Z \ C).card = 9 := same ▸ cases'
+  have sy : (Y \ C).card = (C \ Y).card := cover_repivot_equal_exchange G p y (hp.trans hy.symm)
+  have sz : (Z \ C).card = (C \ Z).card := cover_repivot_equal_exchange G p z (hp.trans hz.symm)
+  have equal : (C \ Z).card = (C \ Y).card := sz.symm.trans ((congrArg Finset.card same.symm).trans sy)
+  have pos : 0 < (C \ Y).card := by omega
+  obtain ⟨v,vr⟩ := Finset.card_pos.mp pos
+  have cc : C.card = 47 := by
+    change (Gᶜ.neighborFinset p).card = 47
+    rw [SimpleGraph.card_neighborFinset_eq_degree,G.degree_compl,hv,hp]
+  have adm := core_admissible_nonNeighbors G 4 ha p C (by
+    intro w hw
+    have h := (SimpleGraph.compl_adj G p w).mp ((SimpleGraph.mem_neighborFinset Gᶜ p w).mp hw)
+    exact ⟨h.1.symm,h.2⟩)
+  have clique := cover_core_degree_eleven_clique _ (by change Fintype.card C = 47; rwa [Fintype.card_coe]) adm
+  obtain ⟨_,_,_,_,_,cross,_⟩ := cover_407_repivot_equality G hv ha hd p z pz hp hz energy cz
+  change adjCount G (Z \ C) (C \ Z) = 0 at cross
+  rw [adjCount_eq_sum_filter] at cross
+  apply Finset.eq_of_subset_of_card_le _ equal.ge
+  intro w hw
+  by_contra no
+  obtain ⟨wc,_⟩ := Finset.mem_sdiff.mp hw
+  have wy : w ∈ Y := by by_contra h; exact no (Finset.mem_sdiff.mpr ⟨wc,h⟩)
+  have vw : w ≠ v := fun h => no (h ▸ vr)
+  have vc := (Finset.mem_sdiff.mp vr).1
+  have dw := cover_407_removed_degree_eleven G hv ha hd energy p z pz hp hz cz w hw
+  have dv := cover_407_removed_degree_eleven G hv ha hd energy p y py hp hy cases' v vr
+  have deg (b : V) (bc : b ∈ C) (eq : (C.filter (G.Adj b)).card = 11) :
+      (G.induce (C : Set V)).degree ⟨b,bc⟩ = 11 := by
+    have d := degree_induce_eq_filter G C ⟨b,bc⟩
+    simp only [← SimpleGraph.ncard_neighborSet] at d ⊢
+    rw [d]
+    convert eq using 1 <;> congr 1 <;> ext u <;> simp
+  have edge : G.Adj w v := @clique ⟨w,wc⟩ (deg w wc dw) ⟨v,vc⟩ (deg v vc dv) (fun h => vw (congrArg Subtype.val h))
+  apply cover_repivot_deficient_retains_neighbors G hv ha p y hy w wy dw _ v vr edge
+  intro u hu adj
+  have uS : u ∈ Z \ C := same ▸ hu
+  have sum := Finset.single_le_sum (f := fun b => ((C \ Z).filter (G.Adj b)).card)
+    (fun b _ => Nat.zero_le _) uS
+  have pos' := Finset.card_pos.mpr (show ((C \ Z).filter (G.Adj u)).Nonempty from
+    ⟨w,Finset.mem_filter.mpr ⟨hw,adj.symm⟩⟩)
+  omega
+
+
+theorem cover_zero_missing_clique (G : SimpleGraph V) (B : Finset V)
+    (missing : coreInducedEdgeCount Gᶜ B = 0) : G.IsClique (B : Set V) := by
+  classical
+  intro u hu v hv ne
+  by_contra m
+  have adj := (SimpleGraph.compl_adj G u v).mpr ⟨ne,m⟩
+  have eqn := adjCount_self Gᶜ B
+  rw [adjCount_eq_sum_filter,missing] at eqn
+  have low := Finset.single_le_sum (f := fun z => (B.filter (Gᶜ.Adj z)).card)
+    (fun z _ => Nat.zero_le _) (show u ∈ B from hu)
+  have pos := Finset.card_pos.mpr (show (B.filter (Gᶜ.Adj u)).Nonempty from
+    ⟨v,Finset.mem_filter.mpr ⟨hv,adj⟩⟩)
   omega
 
 
