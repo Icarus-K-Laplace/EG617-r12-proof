@@ -136,6 +136,7 @@ public import EG617
 #check EG617.cover_407_removed_degree_eleven
 #check EG617.cover_407_same_insertions_same_removed_rows
 #check EG617.cover_zero_missing_clique
+#check EG617.cover_407_no_exchange_three
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
