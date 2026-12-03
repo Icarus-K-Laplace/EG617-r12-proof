@@ -62,6 +62,12 @@ if(axioms.has('EG617.core47_edge_floor_287')){
   if(!log.includes('PROJECT_DEPENDENCIES EG617.'+name+':'))throw Error('Missing edge floor proof path '+name);
  status.edgeFloor287='VERIFIED';
 }
+if(axioms.has('EG617.cover_h13_E407_empty')){
+ for(const name of ['cover_h13_E407_empty','cover_407_no_exchange_three','cover_407_no_exchange_nine','cover_407_no_three_heavy','cover_407_small_regular_row'])
+  if(!log.includes('PROJECT_DEPENDENCIES EG617.'+name+':'))throw Error('Missing E407 proof path '+name);
+ status.h13E407='VERIFIED';
+ status.h13E408='FORMALIZATION_GAP';
+}
 if(dag){
  const begin=log.indexOf('PROJECT_DEPENDENCIES ');
  const end=log.indexOf('E286_ELABORATED_DEPENDENCY_AUDIT_PASS',begin);

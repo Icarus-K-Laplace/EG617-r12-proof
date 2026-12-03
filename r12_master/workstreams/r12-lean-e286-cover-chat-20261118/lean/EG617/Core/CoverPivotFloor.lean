@@ -2675,6 +2675,7 @@ theorem cover_408_inserted_row_weights (G : SimpleGraph V) (hv : Fintype.card V 
     obtain ⟨ne,miss⟩ := (SimpleGraph.compl_adj G y w).mp m
     have union := cover_h13_EDGE13 G hv ha p hp he y w ne miss
       (out _ ((SimpleGraph.mem_neighborFinset G p y).mpr py)) (out _ (sub hw))
+    change 13 ≤ ((C.filter (G.Adj y)) ∪ (C.filter (G.Adj w))).card at union
     have pairs := Finset.card_union_le (C.filter (G.Adj y)) (C.filter (G.Adj w))
     dsimp only [t]
     omega
@@ -2804,6 +2805,8 @@ theorem cover_408_middle_family_I (G : SimpleGraph V) (hv : Fintype.card V = 61)
     · left; exact ⟨h,by rw [h] at part cb; omega,by rw [h] at cb; omega⟩
     · right
       rw [h] at part cb
-      exact ⟨h,Finset.eq_of_subset_of_card_le fs (by omega),by omega⟩
+      have full : F = B := Finset.eq_of_subset_of_card_le fs (by omega)
+      have count : F.card = 3 := by omega
+      exact ⟨h,full,count⟩
 
 end EG617
