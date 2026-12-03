@@ -140,6 +140,9 @@ public import EG617
 #print axioms EG617.cover_407_no_exchange_nine
 #print axioms EG617.cover_407_regular_exchange_extremes
 #print axioms EG617.cover_407_heavy_row_alternative
+#print axioms EG617.cover_407_two_row_budget
+#print axioms EG617.cover_407_row_le_ten
+#print axioms EG617.cover_407_small_regular_row
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber
