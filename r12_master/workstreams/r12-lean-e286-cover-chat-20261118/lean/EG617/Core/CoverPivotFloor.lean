@@ -2643,4 +2643,167 @@ theorem cover_h13_E408_remaining (G : SimpleGraph V) (hv : Fintype.card V = 61)
     exact (no.1 y yr yq) ycore
   · exact (no.1 z reg v) (by dsimp only [q] at v; omega)
 
+theorem cover_408_inserted_row_weights (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 408)
+    (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13)
+    (he : coreInducedEdgeCount G (Gᶜ.neighborFinset p) ≤ 288) :
+    let A := G.neighborFinset p
+    let C := Gᶜ.neighborFinset p
+    let S := Gᶜ.neighborFinset y \ C
+    S.card = 3 ∨ S.card = 10 →
+      ∀ z ∈ S, (C.filter (G.Adj z)).card + S.card = 13 := by
+  classical
+  let A := G.neighborFinset p
+  let C := Gᶜ.neighborFinset p
+  let S := Gᶜ.neighborFinset y \ C
+  change S.card = 3 ∨ S.card = 10 → ∀ z ∈ S, (C.filter (G.Adj z)).card + S.card = 13
+  intro cs z hz
+  have sets : S = A.filter (Gᶜ.Adj y) := (cover_repivot_sets G p y py).1
+  have sub : S ⊆ A := by rw [sets]; exact Finset.filter_subset _ _
+  have cc : C.card = 47 := by
+    change (Gᶜ.neighborFinset p).card = 47
+    rw [SimpleGraph.card_neighborFinset_eq_degree,G.degree_compl,hv,hp]
+  have out (w : V) (hw : w ∈ A) : w ∉ C := fun hc =>
+    ((SimpleGraph.compl_adj G p w).mp ((SimpleGraph.mem_neighborFinset Gᶜ p w).mp hc)).2
+      ((SimpleGraph.mem_neighborFinset G p w).mp hw)
+  have row := cover_shell_row_identity G p y py hp (hd y)
+  rw [hy,Nat.sub_self,Nat.add_zero] at row
+  have d : (C.filter (G.Adj y)).card = S.card := row.trans (congrArg Finset.card sets.symm)
+  let t := fun w : V => (C.filter (G.Adj w)).card
+  have point (w : V) (hw : w ∈ S) : 13 - S.card ≤ t w := by
+    have m := (Finset.mem_filter.mp (sets ▸ hw)).2
+    obtain ⟨ne,miss⟩ := (SimpleGraph.compl_adj G y w).mp m
+    have union := cover_h13_EDGE13 G hv ha p hp he y w ne miss
+      (out _ ((SimpleGraph.mem_neighborFinset G p y).mpr py)) (out _ (sub hw))
+    have pairs := Finset.card_union_le (C.filter (G.Adj y)) (C.filter (G.Adj w))
+    dsimp only [t]
+    omega
+  have zero := cover_408_inserted_missing_zero G hv ha hd p y py hp hy energy he cs
+  change coreInducedEdgeCount Gᶜ S = 0 at zero
+  have total := cover_shell_subset_charge G p hp hd S sub
+  have cap := (cover_h13_pivot_charge_upper G hv ha hd p hp).2 energy
+  have me : (G.induce (A : Set V))ᶜ.edgeFinset.card = coreInducedEdgeCount Gᶜ A := by
+    simp only [coreInducedEdgeCount,SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard,core_induce_compl]
+  rw [me] at cap
+  have lim : adjCount G S C ≤ 30 := by
+    dsimp only at total
+    change coreInducedEdgeCount Gᶜ A + _ + coreInducedEdgeCount Gᶜ S =
+      adjCount G S C + coreInducedEdgeCount Gᶜ _ + _ at total
+    omega
+  rw [adjCount_eq_sum_filter] at lim
+  change (∑ w ∈ S, t w) ≤ 30 at lim
+  have rest := Finset.sum_le_sum (s := S.erase z) (fun w hw => point w (Finset.mem_of_mem_erase hw))
+  simp only [Finset.sum_const,smul_eq_mul,Finset.card_erase_of_mem hz] at rest
+  have allRows := Finset.sum_erase_add S t hz
+  have single := point z hz
+  change t z + S.card = 13
+  rcases cs with h|h <;> rw [h] at rest single ⊢ <;> omega
+/-- In both middle-degree E408 equality branches the actual missing shell
+is complete bipartite between the inserted set and the active opposite rows.
+The two leftover parts have no missing internal edges. -/
+theorem cover_408_middle_family_I (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ w, 13 ≤ G.degree w) (energy : G.edgeFinset.card = 408)
+    (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13)
+    (he : coreInducedEdgeCount G (Gᶜ.neighborFinset p) ≤ 288) :
+    let A := G.neighborFinset p
+    let S := Gᶜ.neighborFinset y \ Gᶜ.neighborFinset p
+    let B := A \ S
+    S.card = 3 ∨ S.card = 10 → ∃ F : Finset V, F ⊆ B ∧
+      G.IsClique (S : Set V) ∧ G.IsClique (B : Set V) ∧
+      (∀ w ∈ B, G.degree w = 13 ∧ ∀ u ∈ S, Gᶜ.Adj w u ↔ w ∈ F) ∧
+      coreInducedEdgeCount Gᶜ A = F.card * S.card ∧
+      ((S.card = 3 ∧ 8 ≤ F.card ∧ F.card ≤ 10) ∨ (S.card = 10 ∧ F = B ∧ F.card = 3)) := by
+  classical
+  let A := G.neighborFinset p
+  let C := Gᶜ.neighborFinset p
+  let S := Gᶜ.neighborFinset y \ C
+  let B := A \ S
+  let N := fun w : V => S.filter (Gᶜ.Adj w)
+  let F := B.filter (fun w => (N w).Nonempty)
+  dsimp only
+  intro cs
+  change S.card = 3 ∨ S.card = 10 at cs
+  obtain ⟨_,eb,gb,_,_,_,_⟩ := cover_408_repivot_equality G hv ha hd p y py hp hy energy he cs
+  have es := cover_408_inserted_missing_zero G hv ha hd p y py hp hy energy he cs
+  change coreInducedEdgeCount Gᶜ S = 0 at es
+  change coreInducedEdgeCount Gᶜ B = 0 at eb
+  change (∑ z ∈ B, (G.degree z - 13)) = 0 at gb
+  have cl := cover_zero_missing_clique G B eb
+  have reg (w : V) (wb : w ∈ B) : G.degree w = 13 := by
+    have each := Finset.single_le_sum (f := fun z => G.degree z - 13) (fun z _ => Nat.zero_le _) wb
+    have := hd w
+    omega
+  have ss : S ⊆ A := by
+    change Gᶜ.neighborFinset y \ Gᶜ.neighborFinset p ⊆ _
+    rw [(cover_repivot_sets G p y py).1]
+    exact Finset.filter_subset _ _
+  have fs : F ⊆ B := Finset.filter_subset _ _
+  have dj : Disjoint S B := Finset.disjoint_sdiff
+  have split : S ∪ B = A := Finset.union_sdiff_of_subset ss
+  have ca : A.card = 13 := (SimpleGraph.card_neighborFinset_eq_degree G p).trans hp
+  have cb := Finset.card_union_of_disjoint dj
+  rw [split] at cb
+  have profile (w : V) (wf : w ∈ F) : N w = S := by
+    obtain ⟨wb,⟨u,un⟩⟩ := Finset.mem_filter.mp wf
+    obtain ⟨us,miss⟩ := Finset.mem_filter.mp un
+    have wa := (Finset.mem_sdiff.mp wb).1
+    have out (v : V) (va : v ∈ A) : v ∉ C := fun h =>
+      ((SimpleGraph.compl_adj G p v).mp ((SimpleGraph.mem_neighborFinset Gᶜ p v).mp h)).2
+        ((SimpleGraph.mem_neighborFinset G p v).mp va)
+    have edge := cover_h13_EDGE13 G hv ha p hp he w u miss.ne
+      ((SimpleGraph.compl_adj G w u).mp miss).2 (out w wa) (out u (ss us))
+    have pairs := Finset.card_union_le (C.filter (G.Adj w)) (C.filter (G.Adj u))
+    change 13 ≤ ((C.filter (G.Adj w)) ∪ (C.filter (G.Adj u))).card at edge
+    have wt := cover_408_inserted_row_weights G hv ha hd energy p y py hp hy he cs u us
+    change (C.filter (G.Adj u)).card + S.card = 13 at wt
+    have same : A.filter (Gᶜ.Adj w) = N w := by
+      ext z
+      constructor
+      · intro h
+        obtain ⟨za,e⟩ := Finset.mem_filter.mp h
+        refine Finset.mem_filter.mpr ⟨?_,e⟩
+        by_contra ns
+        exact ((SimpleGraph.compl_adj G w z).mp e).2 (cl wb (Finset.mem_sdiff.mpr ⟨za,ns⟩) e.ne)
+      · intro h
+        obtain ⟨zs,e⟩ := Finset.mem_filter.mp h
+        exact Finset.mem_filter.mpr ⟨ss zs,e⟩
+    have row := cover_shell_row_identity G p w ((SimpleGraph.mem_neighborFinset G p w).mp wa) hp (hd w)
+    rw [reg w wb,Nat.sub_self,Nat.add_zero,same] at row
+    change (C.filter (G.Adj w)).card = (N w).card at row
+    exact Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _) (by omega)
+  have total : adjCount Gᶜ B S = ∑ w ∈ B, (N w).card := by
+    rw [adjCount_eq_sum_filter]
+    apply Finset.sum_congr rfl
+    intro w _
+    apply congrArg Finset.card
+    ext u
+    simp [N]
+  have reduced : (∑ w ∈ F, (N w).card) = ∑ w ∈ B, (N w).card := by
+    apply Finset.sum_subset fs
+    intro w wb nf
+    by_contra nz
+    exact nf (Finset.mem_filter.mpr ⟨wb,Finset.card_pos.mp (Nat.pos_of_ne_zero nz)⟩)
+  have sum := Finset.sum_congr (s₁ := F) rfl (fun w wf => congrArg Finset.card (profile w wf))
+  simp only [Finset.sum_const,smul_eq_mul] at sum
+  have part := core_edge_count_union Gᶜ S B dj
+  rw [split,es,eb,adjCount_symm,total,← reduced,sum,zero_add,Nat.add_zero] at part
+  have floor := cover_shell_missing_edges_ge_22 G ha p hp
+  change 22 ≤ coreInducedEdgeCount Gᶜ A at floor
+  have size := Finset.card_le_card fs
+  refine ⟨F,fs,cover_zero_missing_clique G S es,cl,?_,part,?_⟩
+  · intro w wb
+    refine ⟨reg w wb,?_⟩
+    intro u us
+    constructor
+    · intro m
+      exact Finset.mem_filter.mpr ⟨wb,⟨u,Finset.mem_filter.mpr ⟨us,m⟩⟩⟩
+    · intro wf
+      have un : u ∈ N w := (profile w wf).symm ▸ us
+      exact (Finset.mem_filter.mp un).2
+  · rcases cs with h|h
+    · left; exact ⟨h,by rw [h] at part cb; omega,by rw [h] at cb; omega⟩
+    · right
+      rw [h] at part cb
+      exact ⟨h,Finset.eq_of_subset_of_card_le fs (by omega),by omega⟩
+
 end EG617

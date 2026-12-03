@@ -1,5 +1,10 @@
 # New theorem mapping
 
+The 407-edge h13 conclusion of frozen COVER Sections 7–9 and 13 is
+`cover_h13_E407_empty`. Its proof uses the four-endpoint obstruction
+after excluding regular exchanges of sizes 3–9. The E408 residual
+alternative is `cover_h13_E408_remaining`. Both passed Linux run 47023034920.
+
 Frozen COVER Sections 8–9 correspond to `cover_h13_core_288_min_degree`,
 `cover_h13_EDGE13`, `cover_low_charge_middle_vertex` and
 `cover_middle_degree_promotes`. Their E407 consequence for all regular

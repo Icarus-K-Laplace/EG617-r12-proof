@@ -1,5 +1,12 @@
 # Verified 47-core results
 
+**407-edge h13 layer verified empty.** `cover_h13_E407_empty` takes the
+61-vertex cardinality, full hereditary admissibility, minimum degree at least
+13 and exactly 407 edges, and concludes False. Linux run 47023034920 checked
+commit `1f3a5b50f5ac8429207af65e9e3233cbf5f01389`. For 408 edges,
+`cover_h13_E408_remaining` reduces the problem to a charge-30 pivot or a
+global charge bound of 28. Full COVER, h12 and the original K145 root remain open.
+
 Under the original 407-edge h13 parent hypotheses, every regular pivot has
 charge at most 27 and a core of at least 289 edges. The proof combines the
 288-edge degree gate, EDGE13 and regular middle-degree promotion. See

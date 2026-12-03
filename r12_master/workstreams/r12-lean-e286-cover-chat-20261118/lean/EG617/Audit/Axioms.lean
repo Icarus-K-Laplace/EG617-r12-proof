@@ -148,6 +148,8 @@ public import EG617
 #print axioms EG617.cover_407_four_endpoint_witness
 #print axioms EG617.cover_h13_E407_empty
 #print axioms EG617.cover_h13_E408_remaining
+#print axioms EG617.cover_408_inserted_row_weights
+#print axioms EG617.cover_408_middle_family_I
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

@@ -1,5 +1,13 @@
 # COVER: FORMALIZATION_GAP
 
+The entire E407 layer is excluded by `cover_h13_E407_empty` (Linux
+47023034920). The argument uses EDGE12, the earlier promotion and the
+four-endpoint subset budget. Two weight-ten rows force a four-set with
+five missing edges. Its nine outside rows must all meet both heavy rows.
+Inside the four-set each heavy row has at least two more incidences, which
+contradicts its weight ten. The E407 proof bypasses the frozen finite list
+of q27 and q28 states. E408 still needs terminal exclusions.
+
 frozen/COVER.md proves only the h13 E407/E408 COVER under the full61-vertex
 contract: minimum degree13, alpha<=5, omega<=11 and every D cap.
 It explicitly does not prove h12 or the original EG617 root.

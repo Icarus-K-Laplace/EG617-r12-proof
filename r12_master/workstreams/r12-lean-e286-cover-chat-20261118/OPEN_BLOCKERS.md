@@ -1,5 +1,9 @@
 # Open parent obligations
 
+The E407 obstruction passed. For E408 the remaining alternatives are a
+charge-30 regular pivot, or charges at most 28 at all regular pivots.
+Both are stated in `cover_h13_E408_remaining` (Linux 47023034920).
+
 E286 and the 287-edge floor passed Linux CI 45609105445 and 45610341669.
 For h13 the frozen COVER lower bounds require, in each energy layer, a
 regular pivot realizing the required charge. The upper bound from the floor
