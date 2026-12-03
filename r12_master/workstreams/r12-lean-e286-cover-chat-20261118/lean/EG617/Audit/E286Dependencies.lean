@@ -14,6 +14,7 @@ run_cmd do
     ``EG617.cover_408_repivot_equality, ``EG617.cover_shell_missing_edges_ge_22,
     ``EG617.cover_h13_E407_empty, ``EG617.cover_h13_E408_remaining,
     ``EG617.cover_408_family_I_regular_eleven, ``EG617.cover_408_q30_two_row_budget,
+    ``EG617.cover_408_q30_heavy_or_middle, ``EG617.cover_408_q30_twelve_forces_middle,
     ``EG617.cover_408_q30_row_le_twelve,
     ``EG617.cover_408_pivot_promotes_to_30,
     ``EG617.cover_repivot_deficient_retains_neighbors, ``EG617.cover_K11_triangle_completers_le_three]

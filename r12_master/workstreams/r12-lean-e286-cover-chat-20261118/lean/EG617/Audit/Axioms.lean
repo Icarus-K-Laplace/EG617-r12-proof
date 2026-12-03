@@ -157,6 +157,10 @@ public import EG617
 #print axioms EG617.cover_408_q30_hub_budget
 #print axioms EG617.cover_408_q30_row_le_twelve
 #print axioms EG617.cover_408_q30_two_row_budget
+#print axioms EG617.cover_408_q30_heavy_or_middle
+#print axioms EG617.cover_shell_tight_subset
+#print axioms EG617.cover_408_q30_twelve_witness
+#print axioms EG617.cover_408_q30_twelve_forces_middle
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

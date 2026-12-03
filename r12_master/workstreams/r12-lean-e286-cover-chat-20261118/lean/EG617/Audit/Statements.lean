@@ -157,6 +157,10 @@ public import EG617
 #check EG617.cover_408_q30_hub_budget
 #check EG617.cover_408_q30_row_le_twelve
 #check EG617.cover_408_q30_two_row_budget
+#check EG617.cover_408_q30_heavy_or_middle
+#check EG617.cover_shell_tight_subset
+#check EG617.cover_408_q30_twelve_witness
+#check EG617.cover_408_q30_twelve_forces_middle
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
