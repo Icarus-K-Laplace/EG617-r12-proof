@@ -150,6 +150,9 @@ public import EG617
 #print axioms EG617.cover_h13_E408_remaining
 #print axioms EG617.cover_408_inserted_row_weights
 #print axioms EG617.cover_408_middle_family_I
+#print axioms EG617.cover_408_family_I_regular_eleven
+#print axioms EG617.cover_408_pair_repivot_degree_gate
+#print axioms EG617.cover_408_q30_no_missing_four
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

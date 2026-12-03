@@ -1,5 +1,11 @@
 # COVER: FORMALIZATION_GAP
 
+For the E408 middle exchanges, `cover_408_middle_family_I` proves the
+complete bipartite missing-shell adjacency on the two actual parts. An
+exchange of three gives 8, 9 or 10 active opposite vertices. An exchange
+of ten gives all three opposite vertices active. This conditional
+classification passed Linux run 47076380044 at commit `d0d42037`.
+
 The entire E407 layer is excluded by `cover_h13_E407_empty` (Linux
 47023034920). The argument uses EDGE12, the earlier promotion and the
 four-endpoint subset budget. Two weight-ten rows force a four-set with

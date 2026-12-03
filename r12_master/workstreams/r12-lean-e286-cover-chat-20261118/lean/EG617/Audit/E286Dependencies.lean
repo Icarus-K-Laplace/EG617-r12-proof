@@ -13,7 +13,7 @@ run_cmd do
     ``EG617.cover_h13_EDGE13, ``EG617.cover_middle_degree_promotes,
     ``EG617.cover_408_repivot_equality, ``EG617.cover_shell_missing_edges_ge_22,
     ``EG617.cover_h13_E407_empty, ``EG617.cover_h13_E408_remaining,
-    ``EG617.cover_408_middle_family_I,
+    ``EG617.cover_408_family_I_regular_eleven, ``EG617.cover_408_q30_no_missing_four,
     ``EG617.cover_408_pivot_promotes_to_30,
     ``EG617.cover_repivot_deficient_retains_neighbors, ``EG617.cover_K11_triangle_completers_le_three]
   let mut seen : Lean.NameSet := {}
