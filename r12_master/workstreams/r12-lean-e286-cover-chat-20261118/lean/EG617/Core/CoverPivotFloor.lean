@@ -2292,7 +2292,8 @@ theorem cover_407_row_le_ten (G : SimpleGraph V) (hv : Fintype.card V = 61)
     rw [← ct]
     apply Finset.card_le_card
     intro u hu
-    exact (Finset.mem_filter.mp hu).1
+    simp only [Finset.mem_filter] at hu
+    exact hu.1
   rw [← eqA] at floor
   rw [core_edge_count_union Gᶜ {x} T del] at floor
   omega
@@ -2349,6 +2350,7 @@ theorem cover_407_small_regular_row (G : SimpleGraph V) (hv : Fintype.card V = 6
   have ins := cover_repivot_INS11 G hv ha p y py hp hy
   change 11*S.card + _ + 2*coreInducedEdgeCount Gᶜ S ≤ adjCount G S C + 2*S.card.choose 2 at ins
   rw [cs,sum] at ins
+  norm_num [Nat.choose_two_right] at ins
   apply cover_zero_missing_clique
   omega
 
@@ -2394,9 +2396,11 @@ theorem cover_407_no_three_heavy (G : SimpleGraph V) (hv : Fintype.card V = 61)
   simp only [Finset.sum_const,smul_eq_mul,ci] at sum
   have upper := core_induced_edges_le_choose Gᶜ I
   rw [ci] at upper
+  norm_num [Nat.choose_two_right] at upper
   obtain ⟨ei,cl,reg⟩ := cover_407_tight_subset G hv ha hd energy p hp I sub 3 (by omega) (by omega)
   have both := core_induced_compl_edge_count G I
   rw [ci,ei] at both
+  norm_num [Nat.choose_two_right] at both
   have ind : G.IsIndepSet (I : Set V) := by
     have eqn : coreInducedEdgeCount (Gᶜ)ᶜ I = 0 := by rw [compl_compl]; omega
     have missing := cover_zero_missing_clique Gᶜ I eqn
@@ -2432,7 +2436,8 @@ theorem cover_407_no_three_heavy (G : SimpleGraph V) (hv : Fintype.card V = 61)
     rw [← iso w wb]
     apply Finset.card_le_card
     intro z hz
-    exact Finset.mem_filter.mpr ⟨sub (Finset.mem_filter.mp hz).1,(Finset.mem_filter.mp hz).2⟩
+    simp only [Finset.mem_filter] at hz ⊢
+    exact ⟨sub hz.1,hz.2⟩
   have floor := cover_shell_missing_edges_ge_22 G ha p hp
   omega
 
@@ -2515,6 +2520,7 @@ theorem cover_h13_E407_empty (G : SimpleGraph V) (hv : Fintype.card V = 61)
   obtain ⟨x,xa,y,ya,ne,tx,ty⟩ : ∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ t x = 10 ∧ t y = 10 := by
     rcases cover_407_heavy_row_alternative G hv ha hd energy p hp with ⟨w,wa,hw⟩|h
     · have := cover_407_row_le_ten G hv ha hd energy p hp w wa
+      dsimp only at hw
       omega
     · exact h
   have only (w : V) (wa : w ∈ A) (hw : t w = 10) : w = x ∨ w = y := by
@@ -2611,6 +2617,30 @@ theorem cover_h13_E407_empty (G : SimpleGraph V) (hv : Fintype.card V = 61)
   rw [recI,ei,compatible] at ix'
   change (A.filter (Gᶜ.Adj x)).card = _ at cut'
   dsimp only [N] at row
+  norm_num [Nat.choose_two_right] at single er
   omega
+
+/-- At energy 408, either a regular pivot has a 287-edge core and charge
+30, or every regular pivot has charge at most 28 and at least 289 core edges. -/
+theorem cover_h13_E408_remaining (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ w, 13 ≤ G.degree w) (energy : G.edgeFinset.card = 408) :
+    let q := fun z : V => (G.induce (G.neighborFinset z : Set V))ᶜ.edgeFinset.card +
+      ∑ w ∈ G.neighborFinset z, (G.degree w - 13)
+    (∃ z, G.degree z = 13 ∧ q z = 30 ∧ coreInducedEdgeCount G (Gᶜ.neighborFinset z) = 287) ∨
+      (∀ z, G.degree z = 13 → q z ≤ 28 ∧ 289 ≤ coreInducedEdgeCount G (Gᶜ.neighborFinset z)) := by
+  classical
+  dsimp only
+  by_contra! no
+  obtain ⟨z,reg,bad⟩ := no.2
+  obtain ⟨_,floor,ledger⟩ := cover_h13_pivot_floor_ledger G hv ha hd z reg
+  let q := (G.induce (G.neighborFinset z : Set V))ᶜ.edgeFinset.card +
+    ∑ w ∈ G.neighborFinset z, (G.degree w - 13)
+  have vals : q = 29 ∨ q = 30 := by
+    dsimp only [q]
+    omega
+  rcases vals with v|v
+  · obtain ⟨y,_,yr,ycore,yq⟩ := cover_408_pivot_promotes_to_30 G hv ha hd energy z reg v
+    exact (no.1 y yr yq) ycore
+  · exact (no.1 z reg v) (by dsimp only [q] at v; omega)
 
 end EG617

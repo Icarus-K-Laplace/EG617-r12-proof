@@ -147,6 +147,7 @@ public import EG617
 #check EG617.cover_407_no_three_heavy
 #check EG617.cover_407_four_endpoint_witness
 #check EG617.cover_h13_E407_empty
+#check EG617.cover_h13_E408_remaining
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
