@@ -1,5 +1,14 @@
 # COVER: FORMALIZATION_GAP
 
+At every actual E408 pivot of charge 30, the missing shell is K4-free
+(`cover_408_q30_no_missing_four`). The proof obtains a degree-two
+repivot from the four-clique, proves the new core has at most 288 edges,
+then applies its certified minimum-degree bound there. The two inserted
+rows each have weight at least 12, leaving at most 12 for the other
+pair in violation of EDGE13. The two middle-exchange realizations of
+Family I also give a regular target eleven-clique containing the pivot
+(`cover_408_family_I_regular_eleven`). Both passed Linux run 47077883306.
+
 For the E408 middle exchanges, `cover_408_middle_family_I` proves the
 complete bipartite missing-shell adjacency on the two actual parts. An
 exchange of three gives 8, 9 or 10 active opposite vertices. An exchange

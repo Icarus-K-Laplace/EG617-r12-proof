@@ -153,6 +153,10 @@ public import EG617
 #check EG617.cover_408_family_I_regular_eleven
 #check EG617.cover_408_pair_repivot_degree_gate
 #check EG617.cover_408_q30_no_missing_four
+#check EG617.cover_408_q30_shell_turan
+#check EG617.cover_408_q30_hub_budget
+#check EG617.cover_408_q30_row_le_twelve
+#check EG617.cover_408_q30_two_row_budget
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
