@@ -3059,8 +3059,7 @@ theorem cover_408_q30_no_missing_four (G : SimpleGraph V) (hv : Fintype.card V =
   rw [swap] at gate
   have low := (gate ct ni inc).2
   have low' (w : V) (hw : w ∈ N y) : 12 ≤ t w := by
-    apply low
-    rwa [swap]
+    exact low w hw
   have spent := Finset.sum_le_sum low'
   simp only [Finset.sum_const,smul_eq_mul,ct] at spent
   let J := I \ N y
