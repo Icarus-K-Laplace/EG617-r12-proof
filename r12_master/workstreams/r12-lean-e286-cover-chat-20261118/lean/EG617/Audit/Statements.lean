@@ -139,6 +139,7 @@ public import EG617
 #check EG617.cover_407_no_exchange_three
 #check EG617.cover_407_no_exchange_nine
 #check EG617.cover_407_regular_exchange_extremes
+#check EG617.cover_407_heavy_row_alternative
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

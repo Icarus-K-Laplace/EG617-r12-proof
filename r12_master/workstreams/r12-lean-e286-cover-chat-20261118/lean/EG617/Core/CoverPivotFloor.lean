@@ -2034,4 +2034,109 @@ theorem cover_407_regular_exchange_extremes (G : SimpleGraph V) (hv : Fintype.ca
   omega
 
 
+/-- The surviving 407-edge shell has a row of weight at least eleven,
+or two distinct rows of weight ten. All row weights count actual neighbors. -/
+theorem cover_407_heavy_row_alternative (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (p : V) (hp : G.degree p = 13) :
+    let A := G.neighborFinset p
+    let C := Gᶜ.neighborFinset p
+    let t := fun z => (C.filter (G.Adj z)).card
+    (∃ z ∈ A, 11 ≤ t z) ∨ (∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ t x = 10 ∧ t y = 10) := by
+  classical
+  let A := G.neighborFinset p
+  let C := Gᶜ.neighborFinset p
+  let t := fun z => (C.filter (G.Adj z)).card
+  let g := fun z => G.degree z - 13
+  let P := A.filter (fun z => 0 < g z)
+  let B := A \ P
+  let N := fun z => A.filter (Gᶜ.Adj z)
+  change (∃ z ∈ A, 11 ≤ t z) ∨ (∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ t x = 10 ∧ t y = 10)
+  by_contra no
+  have maxw (z : V) (za : z ∈ A) : t z ≤ 10 := by
+    by_contra! h
+    exact no (Or.inl ⟨z,za,h⟩)
+  have unique (x y : V) (xa : x ∈ A) (ya : y ∈ A) (tx : t x = 10) (ty : t y = 10) : x = y := by
+    by_contra ne
+    exact no (Or.inr ⟨x,xa,y,ya,ne,tx,ty⟩)
+  have ps : P ⊆ A := Finset.filter_subset _ _
+  have floor := cover_shell_missing_edges_ge_22 G ha p hp
+  change 22 ≤ coreInducedEdgeCount Gᶜ A at floor
+  have cap := (cover_407_regular_charge_le_27 G hv ha hd energy p hp).2
+  have me : (G.induce (A : Set V))ᶜ.edgeFinset.card = coreInducedEdgeCount Gᶜ A := by
+    simp only [coreInducedEdgeCount,SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard,core_induce_compl]
+  rw [me] at cap
+  change coreInducedEdgeCount Gᶜ A + (∑ w ∈ A, g w) ≤ 27 at cap
+  have count := Finset.sum_le_sum (s := P) (f := fun _ => 1) (g := g)
+    (fun w hw => (Finset.mem_filter.mp hw).2)
+  simp only [Finset.sum_const,smul_eq_mul,mul_one] at count
+  have incl := Finset.sum_le_sum_of_subset_of_nonneg ps (f := g) (fun _ _ _ => Nat.zero_le _)
+  have cp : P.card ≤ 5 := by omega
+  have cc : C.card = 47 := by
+    change (Gᶜ.neighborFinset p).card = 47
+    rw [SimpleGraph.card_neighborFinset_eq_degree,G.degree_compl,hv,hp]
+  have out (w : V) (hw : w ∈ A) : w ∉ C := fun hc =>
+    ((SimpleGraph.compl_adj G p w).mp ((SimpleGraph.mem_neighborFinset Gᶜ p w).mp hc)).2
+      ((SimpleGraph.mem_neighborFinset G p w).mp hw)
+  have edge (u v : V) (ua : u ∈ A) (va : v ∈ A) (m : Gᶜ.Adj u v) : 12 ≤ t u + t v :=
+    (cover_h13_missing_edge_row_union G hv ha C cc u v m.ne ((SimpleGraph.compl_adj G u v).mp m).2
+      (out _ ua) (out _ va)).trans (Finset.card_union_le _ _)
+  have regular (w : V) (wb : w ∈ B) : t w = (N w).card ∧ (t w ≤ 2 ∨ t w = 10) := by
+    obtain ⟨wa,np⟩ := Finset.mem_sdiff.mp wb
+    have h : ¬ 0 < g w := fun h => np (Finset.mem_filter.mpr ⟨wa,h⟩)
+    dsimp only [g] at h
+    have reg : G.degree w = 13 := by have := hd w; omega
+    have pw := (SimpleGraph.mem_neighborFinset G p w).mp wa
+    have row := cover_shell_row_identity G p w pw hp (hd w)
+    rw [reg,Nat.sub_self,Nat.add_zero] at row
+    have re : t w = (N w).card := row
+    have ex := cover_407_regular_exchange_extremes G hv ha hd energy p w pw hp reg
+    dsimp only at ex
+    rw [(cover_repivot_sets G p w pw).1] at ex
+    change (N w).card ≤ 2 ∨ 10 ≤ (N w).card at ex
+    exact ⟨re,by have := maxw w wa; omega⟩
+  have nonisolated (w : V) (wb : w ∈ B) (v : V) (va : v ∈ A) (m : Gᶜ.Adj w v) : t w = 10 := by
+    obtain ⟨row,small|big⟩ := regular w wb
+    · have wa := (Finset.mem_sdiff.mp wb).1
+      have bound : (N w).card ≤ 1 := Finset.card_le_one.mpr (by
+        intro x hx y hy
+        obtain ⟨xa,ex⟩ := Finset.mem_filter.mp hx
+        obtain ⟨ya,ey⟩ := Finset.mem_filter.mp hy
+        have := edge w x wa xa ex
+        have := edge w y wa ya ey
+        exact unique x y xa ya (by have := maxw x xa; omega) (by have := maxw y ya; omega))
+      have := edge w v wa va m
+      have := maxw v va
+      omega
+    · exact big
+  have isolated (w : V) (wb : w ∈ B) (v : V) (va : v ∈ A) : ¬Gᶜ.Adj w v := by
+    intro m
+    have wa := (Finset.mem_sdiff.mp wb).1
+    have heavy := nonisolated w wb v va m
+    have sub : N w ⊆ P := by
+      intro z hz
+      obtain ⟨za,adj⟩ := Finset.mem_filter.mp hz
+      by_contra np
+      have zh := nonisolated z (Finset.mem_sdiff.mpr ⟨za,np⟩) w wa adj.symm
+      exact adj.ne (unique w z wa za heavy zh)
+    have := Finset.card_le_card sub
+    have := (regular w wb).1
+    omega
+  have dj : Disjoint P B := Finset.disjoint_sdiff
+  have dec : P ∪ B = A := Finset.union_sdiff_of_subset ps
+  have cross : adjCount Gᶜ B P = 0 := by
+    apply Finset.sum_eq_zero
+    intro w wb
+    apply Finset.sum_eq_zero
+    intro z zp
+    simp [isolated w wb z (ps zp)]
+  have internal := adjCount_independent_zero Gᶜ B (fun {w} wb {z} zb _ =>
+    isolated w wb z (Finset.mem_sdiff.mp zb).1)
+  rw [adjCount_self] at internal
+  have part := core_edge_count_union Gᶜ P B dj
+  rw [dec,adjCount_symm Gᶜ P B,cross] at part
+  have limit := core_induced_edges_le_choose Gᶜ P
+  have bound : P.card.choose 2 ≤ 10 := Nat.choose_le_choose 2 cp
+  omega
+
 end EG617
