@@ -143,6 +143,10 @@ public import EG617
 #check EG617.cover_407_two_row_budget
 #check EG617.cover_407_row_le_ten
 #check EG617.cover_407_small_regular_row
+#check EG617.cover_407_tight_subset
+#check EG617.cover_407_no_three_heavy
+#check EG617.cover_407_four_endpoint_witness
+#check EG617.cover_h13_E407_empty
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

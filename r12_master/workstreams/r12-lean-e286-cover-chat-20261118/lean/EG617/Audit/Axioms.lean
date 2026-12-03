@@ -143,6 +143,10 @@ public import EG617
 #print axioms EG617.cover_407_two_row_budget
 #print axioms EG617.cover_407_row_le_ten
 #print axioms EG617.cover_407_small_regular_row
+#print axioms EG617.cover_407_tight_subset
+#print axioms EG617.cover_407_no_three_heavy
+#print axioms EG617.cover_407_four_endpoint_witness
+#print axioms EG617.cover_h13_E407_empty
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber
