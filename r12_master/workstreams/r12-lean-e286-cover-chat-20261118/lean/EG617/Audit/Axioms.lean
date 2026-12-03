@@ -161,6 +161,9 @@ public import EG617
 #print axioms EG617.cover_shell_tight_subset
 #print axioms EG617.cover_408_q30_twelve_witness
 #print axioms EG617.cover_408_q30_twelve_forces_middle
+#print axioms EG617.cover_408_q30_no_three_elevens
+#print axioms EG617.cover_408_q30_four_endpoint_witness
+#print axioms EG617.cover_408_q30_nine_common_lows
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

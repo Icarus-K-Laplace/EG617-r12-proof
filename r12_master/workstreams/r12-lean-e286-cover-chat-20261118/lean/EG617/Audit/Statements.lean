@@ -161,6 +161,9 @@ public import EG617
 #check EG617.cover_shell_tight_subset
 #check EG617.cover_408_q30_twelve_witness
 #check EG617.cover_408_q30_twelve_forces_middle
+#check EG617.cover_408_q30_no_three_elevens
+#check EG617.cover_408_q30_four_endpoint_witness
+#check EG617.cover_408_q30_nine_common_lows
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
