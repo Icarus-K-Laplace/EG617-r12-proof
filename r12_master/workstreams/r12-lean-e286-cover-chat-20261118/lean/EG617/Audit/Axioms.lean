@@ -164,6 +164,9 @@ public import EG617
 #print axioms EG617.cover_408_q30_no_three_elevens
 #print axioms EG617.cover_408_q30_four_endpoint_witness
 #print axioms EG617.cover_408_q30_nine_common_lows
+#print axioms EG617.cover_408_q30_family_II
+#print axioms EG617.cover_408_q30_shell_classification
+#print axioms EG617.cover_408_family_II_pair_exchange
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

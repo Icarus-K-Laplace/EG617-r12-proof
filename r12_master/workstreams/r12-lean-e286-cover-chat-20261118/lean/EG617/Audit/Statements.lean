@@ -164,6 +164,9 @@ public import EG617
 #check EG617.cover_408_q30_no_three_elevens
 #check EG617.cover_408_q30_four_endpoint_witness
 #check EG617.cover_408_q30_nine_common_lows
+#check EG617.cover_408_q30_family_II
+#check EG617.cover_408_q30_shell_classification
+#check EG617.cover_408_family_II_pair_exchange
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
