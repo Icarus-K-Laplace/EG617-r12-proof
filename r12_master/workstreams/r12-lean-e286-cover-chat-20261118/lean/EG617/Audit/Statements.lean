@@ -167,6 +167,10 @@ public import EG617
 #check EG617.cover_408_q30_family_II
 #check EG617.cover_408_q30_shell_classification
 #check EG617.cover_408_family_II_pair_exchange
+#check EG617.cover_408_decorated_pair_no_middle
+#check EG617.cover_private_regular_transversal
+#check EG617.cover_408_decorated_common_neighbors_bound
+#check EG617.cover_408_q30_has_middle
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

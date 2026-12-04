@@ -167,6 +167,10 @@ public import EG617
 #print axioms EG617.cover_408_q30_family_II
 #print axioms EG617.cover_408_q30_shell_classification
 #print axioms EG617.cover_408_family_II_pair_exchange
+#print axioms EG617.cover_408_decorated_pair_no_middle
+#print axioms EG617.cover_private_regular_transversal
+#print axioms EG617.cover_408_decorated_common_neighbors_bound
+#print axioms EG617.cover_408_q30_has_middle
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber
