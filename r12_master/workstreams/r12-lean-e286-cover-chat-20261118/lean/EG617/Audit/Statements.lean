@@ -182,6 +182,10 @@ public import EG617
 #check EG617.cover_h13_E408_all_charges_le_28
 #check EG617.cover_408_triangle_edge_equality
 #check EG617.cover_408_triangle_edge_heavy_hub
+#check EG617.cover_408_regular_swap_outside_middle
+#check EG617.cover_erase_edge_partition
+#check EG617.cover_five_weight_triple
+#check EG617.cover_408_missing_triangle_exterior_clique
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

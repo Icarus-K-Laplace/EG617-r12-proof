@@ -20,11 +20,11 @@ Their historical PROVED labels are not Lean evidence. logs/ retains full evidenc
 attacks/ contains diagnostic tests only. ci/ copies this branch's unique workflow.
 The other workstream and frozen repository originals are not modified.
 
-The certified mathematical reduction is e286_actual_support_six_remaining:
-the original five E286 hypotheses imply an actual support configuration among
-six remaining representatives after excluding both h3 and the first two h4 orbits.
-Code db9f2848d77da0e484c9ba35ee965fe8cd683230, clean Linux CI 45555580430.
-E286 itself, core47_edge_floor_287, COVER and MainTheorem remain unproved.
+The kernel-checked results include E286_verified, core47_edge_floor_287,
+cover_h13_E407_empty and cover_h13_E408_all_charges_le_28. For the last
+theorem see commit dfed36a5 and Linux run 47626268359. The remaining
+408-edge graphs have charge at most 28 at every regular pivot. The h12
+terminal, full COVER and the original K145 MainTheorem remain open.
 
 Read FORMALIZATION_COVERAGE.md and OPEN_BLOCKERS.md for the exact boundary,
 THEOREM_MAPPING.md for frozen-source correspondence, and DECLARATION_STATEMENTS.md
@@ -36,6 +36,6 @@ For the standalone ZIP, verify its files before building with:
 sha256sum -c SHA256SUMS
 bash build-linux.sh 2>&1 | tee full-reproduction.log
 ```
-The ZIP contains every tracked workstream file, full code and final-report CI logs and a provenance
-record. Local drafts, toolchain caches and parallel workstreams are excluded.
-Linux CI is the independent clean-build evidence; no Windows build pass is claimed.
+The release ZIP includes all Lean modules and build configuration, the
+frozen references used here, the complete verified Linux run, and a hash
+manifest. The independent build evidence comes from the named Linux run.

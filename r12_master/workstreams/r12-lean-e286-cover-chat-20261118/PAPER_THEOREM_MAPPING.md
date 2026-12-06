@@ -29,11 +29,16 @@ contains elaborated statements with all implicit binders.
 | Section3, shared leaf | e286_shared_leaf_pair_charge | Complete |
 | Section6, second h4 orbit | e286_h4_second_orbit_impossible | Complete |
 | Sections2+5+6, six remaining | e286_actual_support_six_remaining | Complete |
-| Section6, h4 star | No exclusion theorem | Open |
-| Section7, small-budget double pair | No theorem | Open |
-| Sections8-12, five h5 orbits and E286 | No exclusion theorem | Open |
-| Consequent287-edge floor | core47_edge_floor_287 absent | Open |
-| COVER source, h12/h13/root K145 | COVER_verified/MainTheorem absent | Open |
+| Section 6, h4 star | e286_h4_star_orbit_impossible | Complete |
+| Section 7, doubled pair | e286_doubled_pair_completion | Complete |
+| Sections 8–12, remaining support exclusions and E286 | E286_verified | Complete |
+| Consequent 287-edge floor | core47_edge_floor_287 | Complete |
+| COVER §§7–9 and 13, 407 edges | cover_h13_E407_empty | Complete |
+| COVER §10, both maximal shell families | cover_408_q30_shell_classification | Complete |
+| COVER §§11–12, Family I and Family II exclusions | cover_h13_E408_no_charge_thirty, cover_408_q30_has_middle | Complete |
+| COVER §13, residual 408-edge bound | cover_h13_E408_all_charges_le_28 | Complete |
+| COVER §§4–7, globally bounded charge | See THEOREM_MAPPING.md | Partial |
+| h12 terminal, full COVER, K145 root | COVER_verified and MainTheorem absent | Open |
 
 Code db9f2848d77da0e484c9ba35ee965fe8cd683230, clean Linux CI 45555580430. All graph correspondences retain
 actual vertex sets and adjacency; compatible types are never assumed adjacent.

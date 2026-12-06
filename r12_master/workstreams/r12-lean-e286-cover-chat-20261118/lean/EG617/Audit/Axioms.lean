@@ -182,6 +182,10 @@ public import EG617
 #print axioms EG617.cover_h13_E408_all_charges_le_28
 #print axioms EG617.cover_408_triangle_edge_equality
 #print axioms EG617.cover_408_triangle_edge_heavy_hub
+#print axioms EG617.cover_408_regular_swap_outside_middle
+#print axioms EG617.cover_erase_edge_partition
+#print axioms EG617.cover_five_weight_triple
+#print axioms EG617.cover_408_missing_triangle_exterior_clique
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

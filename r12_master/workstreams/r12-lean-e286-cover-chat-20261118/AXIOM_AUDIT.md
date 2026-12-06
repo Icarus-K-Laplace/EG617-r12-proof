@@ -9,7 +9,7 @@ E286Hypotheses is exactly47 vertices,286 edges, minimum degree>=12, alpha<=4 and
 omega<=11. It contains no hereditary cap and no terminal classification premise.
 CoreAdmissible retains all hereditary D caps for inherited GATE47 and future floors.
 
-The target E286Statement is only a definition. E286 exclusion, the287-edge floor,
-COVER_verified and MainTheorem have no proof declaration. Their absence is
-reported in OPEN_BLOCKERS.md; no unfinished proof placeholder replaces them.
+E286_verified proves the E286 exclusion. core47_edge_floor_287 proves the
+floor with all hereditary hypotheses. The remaining h13 low-charge and h12
+obligations prevent assembly of COVER_verified and MainTheorem.
 The generated source scan is explicitly only lexical validation, never build evidence.
