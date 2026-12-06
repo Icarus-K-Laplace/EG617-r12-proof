@@ -188,6 +188,12 @@ public import EG617
 #print axioms EG617.cover_408_missing_triangle_exterior_clique
 #print axioms EG617.cover_408_regular_shell_triangle_free
 #print axioms EG617.cover_408_shell_mantel
+#print axioms EG617.cover_408_low_row_le_ten
+#print axioms EG617.cover_408_missing_neighbor_clique
+#print axioms EG617.cover_tight_exterior_rows
+#print axioms EG617.cover_408_no_three_tens
+#print axioms EG617.cover_408_low_unique_ten
+#print axioms EG617.cover_408_exists_regular_three_row
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

@@ -188,6 +188,12 @@ public import EG617
 #check EG617.cover_408_missing_triangle_exterior_clique
 #check EG617.cover_408_regular_shell_triangle_free
 #check EG617.cover_408_shell_mantel
+#check EG617.cover_408_low_row_le_ten
+#check EG617.cover_408_missing_neighbor_clique
+#check EG617.cover_tight_exterior_rows
+#check EG617.cover_408_no_three_tens
+#check EG617.cover_408_low_unique_ten
+#check EG617.cover_408_exists_regular_three_row
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
