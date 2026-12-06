@@ -171,6 +171,12 @@ public import EG617
 #check EG617.cover_private_regular_transversal
 #check EG617.cover_408_decorated_common_neighbors_bound
 #check EG617.cover_408_q30_has_middle
+#check EG617.cover_408_q30_three_hubs
+#check EG617.cover_408_clique_row
+#check EG617.cover_408_q30_regular_views
+#check EG617.cover_row_transversal_budget
+#check EG617.cover_small_core_outside_budget
+#check EG617.cover_408_row_owners
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

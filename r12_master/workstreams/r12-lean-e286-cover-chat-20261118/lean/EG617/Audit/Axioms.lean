@@ -171,6 +171,12 @@ public import EG617
 #print axioms EG617.cover_private_regular_transversal
 #print axioms EG617.cover_408_decorated_common_neighbors_bound
 #print axioms EG617.cover_408_q30_has_middle
+#print axioms EG617.cover_408_q30_three_hubs
+#print axioms EG617.cover_408_clique_row
+#print axioms EG617.cover_408_q30_regular_views
+#print axioms EG617.cover_row_transversal_budget
+#print axioms EG617.cover_small_core_outside_budget
+#print axioms EG617.cover_408_row_owners
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber
