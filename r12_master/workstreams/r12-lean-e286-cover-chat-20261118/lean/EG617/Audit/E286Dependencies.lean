@@ -14,7 +14,7 @@ run_cmd do
     ``EG617.cover_408_repivot_equality, ``EG617.cover_shell_missing_edges_ge_22,
     ``EG617.cover_h13_E407_empty, ``EG617.cover_h13_E408_remaining,
     ``EG617.cover_408_family_I_regular_eleven, ``EG617.cover_408_q30_two_row_budget,
-    ``EG617.cover_408_row_owners, ``EG617.cover_408_q30_regular_views,
+    ``EG617.cover_h13_E408_all_charges_le_28, ``EG617.cover_408_row_owners, ``EG617.cover_408_q30_regular_views,
     ``EG617.cover_row_transversal_budget, ``EG617.cover_small_core_outside_budget,
     ``EG617.cover_408_q30_has_middle, ``EG617.cover_408_q30_shell_classification, ``EG617.cover_408_q30_family_II,
     ``EG617.cover_408_q30_nine_common_lows, ``EG617.cover_408_q30_no_three_elevens,

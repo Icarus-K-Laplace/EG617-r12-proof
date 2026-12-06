@@ -177,6 +177,9 @@ public import EG617
 #print axioms EG617.cover_row_transversal_budget
 #print axioms EG617.cover_small_core_outside_budget
 #print axioms EG617.cover_408_row_owners
+#print axioms EG617.cover_408_distinct_row_geometry
+#print axioms EG617.cover_h13_E408_no_charge_thirty
+#print axioms EG617.cover_h13_E408_all_charges_le_28
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

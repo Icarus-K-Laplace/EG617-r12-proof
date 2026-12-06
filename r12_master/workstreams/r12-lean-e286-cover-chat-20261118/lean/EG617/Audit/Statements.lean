@@ -177,6 +177,9 @@ public import EG617
 #check EG617.cover_row_transversal_budget
 #check EG617.cover_small_core_outside_budget
 #check EG617.cover_408_row_owners
+#check EG617.cover_408_distinct_row_geometry
+#check EG617.cover_h13_E408_no_charge_thirty
+#check EG617.cover_h13_E408_all_charges_le_28
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

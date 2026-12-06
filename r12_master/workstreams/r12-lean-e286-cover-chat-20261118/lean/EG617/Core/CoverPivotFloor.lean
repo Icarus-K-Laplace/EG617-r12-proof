@@ -4384,7 +4384,12 @@ theorem cover_408_q30_three_hubs (G : SimpleGraph V) (hv : Fintype.card V = 61)
     cover_408_inserted_row_weights G hv ha hd energy p y py hp hy he cs w ws
   rcases cases' with ⟨three,flo,fhi⟩|⟨ten,full,three⟩
   · change S.card = 3 at three
-    exact ⟨S,sub,three,sc,bc,F,fs,flo,fhi,fun w hw => by have := weight w hw; omega,regular⟩
+    refine ⟨S,sub,three,sc,bc,F,fs,flo,fhi,?_,regular⟩
+    intro w hw
+    change (C.filter (G.Adj w)).card = 10
+    have eqn := weight w hw
+    rw [three] at eqn
+    omega
   · change F = B at full
     change S.card = 10 at ten
     have cb : B.card = 3 := full ▸ three
@@ -4482,10 +4487,16 @@ theorem cover_408_clique_row (G : SimpleGraph V) (hv : Fintype.card V = 61)
     by_cases h : w ∈ K.erase p
     · simp [h,ka h]
     · simp [h]
-  exact ⟨ct,eqn ▸ hc,F,back ▸ fs,flo,fhi,eqn ▸ wt,by
-    intro w hw
-    have mem : w ∈ A \ H := back.symm ▸ hw
-    exact ⟨(prof w mem).1,eqn ▸ (prof w mem).2⟩⟩
+  change G.IsClique (H : Set V) at hc
+  change F ⊆ A \ H at fs
+  rw [back] at fs
+  rw [eqn] at hc wt
+  refine ⟨ct,hc,F,fs,flo,fhi,wt,?_⟩
+  intro w hw
+  have mem : w ∈ A \ H := back.symm ▸ hw
+  obtain ⟨deg,inc⟩ := prof w mem
+  rw [eqn] at inc
+  exact ⟨deg,inc⟩
 
 
 /-- A charge-thirty pivot supplies a regular eleven-clique all of whose pivots have charge thirty. -/
