@@ -17,6 +17,7 @@ run_cmd do
     ``EG617.cover_h13_verified, ``EG617.cover_408_exists_regular_three_row, ``EG617.cover_408_shell_mantel,
     ``EG617.cover_408_missing_triangle_exterior_clique, ``EG617.cover_408_triangle_edge_heavy_hub,
     ``EG617.cover_h13_E408_all_charges_le_28,
+    ``EG617.cover_h12_verified,
     ``EG617.cover_408_row_owners, ``EG617.cover_408_q30_regular_views,
     ``EG617.cover_row_transversal_budget, ``EG617.cover_small_core_outside_budget,
     ``EG617.cover_408_q30_has_middle, ``EG617.cover_408_q30_shell_classification, ``EG617.cover_408_q30_family_II,

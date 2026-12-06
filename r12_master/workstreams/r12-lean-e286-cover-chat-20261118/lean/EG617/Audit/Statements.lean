@@ -200,6 +200,17 @@ public import EG617
 #check EG617.cover_408_low_regular_clique
 #check EG617.cover_h13_E408_empty
 #check EG617.cover_h13_verified
+#check EG617.cover_pivot_row_identity
+#check EG617.cover_pivot_subset_charge
+#check EG617.cover_h12_core_min_degree
+#check EG617.cover_h12_missing_edge_row_union
+#check EG617.cover_outer_triangle_union
+#check EG617.cover_uncovered_independent_bound
+#check EG617.cover_inner_triangle_union
+#check EG617.cover_twelve_pivot_edges
+#check EG617.cover_twelve_shell_charge
+#check EG617.cover_min_twelve_R448_floor
+#check EG617.cover_h12_verified
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

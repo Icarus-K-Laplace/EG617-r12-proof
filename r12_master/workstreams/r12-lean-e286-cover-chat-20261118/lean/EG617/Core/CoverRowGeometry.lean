@@ -1593,7 +1593,7 @@ theorem cover_h13_E408_empty (G : SimpleGraph V) (hv : Fintype.card V = 61)
   obtain ⟨p,hp⟩ : ∃ w, G.degree w = 13 := by
     by_contra! neg
     have sum := Finset.sum_le_sum (s := (Finset.univ : Finset V)) (f := fun _ => 14)
-      (g := G.degree) (fun w _ => show 14 ≤ G.degree w by have := hd w; have := neg w; omega)
+      (g := fun w => G.degree w) (fun w _ => show 14 ≤ G.degree w by have := hd w; have := neg w; omega)
     simp only [Finset.sum_const,Finset.card_univ,smul_eq_mul,hv] at sum
     rw [G.sum_degrees_eq_twice_card_edges] at sum
     simp only [SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard] at energy sum

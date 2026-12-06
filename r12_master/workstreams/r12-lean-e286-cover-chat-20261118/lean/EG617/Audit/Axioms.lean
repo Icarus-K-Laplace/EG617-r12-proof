@@ -200,6 +200,17 @@ public import EG617
 #print axioms EG617.cover_408_low_regular_clique
 #print axioms EG617.cover_h13_E408_empty
 #print axioms EG617.cover_h13_verified
+#print axioms EG617.cover_pivot_row_identity
+#print axioms EG617.cover_pivot_subset_charge
+#print axioms EG617.cover_h12_core_min_degree
+#print axioms EG617.cover_h12_missing_edge_row_union
+#print axioms EG617.cover_outer_triangle_union
+#print axioms EG617.cover_uncovered_independent_bound
+#print axioms EG617.cover_inner_triangle_union
+#print axioms EG617.cover_twelve_pivot_edges
+#print axioms EG617.cover_twelve_shell_charge
+#print axioms EG617.cover_min_twelve_R448_floor
+#print axioms EG617.cover_h12_verified
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber
