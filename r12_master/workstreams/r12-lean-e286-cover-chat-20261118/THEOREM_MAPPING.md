@@ -1,5 +1,7 @@
 # New theorem mapping
 
+Frozen COVER §10 is `cover_408_q30_shell_classification`. §12 is `cover_408_q30_has_middle`, using the private regular transversal to exclude Family II. §11 is `cover_h13_E408_no_charge_thirty`, using `cover_408_distinct_row_geometry` and the global excess budget to force a clique of at least twelve vertices. The resulting bound on all regular pivots is `cover_h13_E408_all_charges_le_28`. Commit `dfed36a5`, CI 47626268359.
+
 The 407-edge h13 conclusion of frozen COVER Sections 7–9 and 13 is
 `cover_h13_E407_empty`. Its proof uses the four-endpoint obstruction
 after excluding regular exchanges of sizes 3–9. The E408 residual

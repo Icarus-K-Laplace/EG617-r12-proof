@@ -1,5 +1,7 @@
 # Open parent obligations
 
+For E408, the charge-thirty alternative is excluded (CI 47626268359). The remaining mathematical obligation is to exclude a graph in which every regular pivot has charge at most 28. Frozen COVER Sections 4–7 treat triangle shells and the three-hub bipartite profiles under that hypothesis. The earlier two-alternative checkpoint below is historical.
+
 The E407 obstruction passed. For E408 the remaining alternatives are a
 charge-30 regular pivot, or charges at most 28 at all regular pivots.
 Both are stated in `cover_h13_E408_remaining` (Linux 47023034920).

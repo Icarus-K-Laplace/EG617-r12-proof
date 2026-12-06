@@ -68,6 +68,12 @@ if(axioms.has('EG617.cover_h13_E407_empty')){
  status.h13E407='VERIFIED';
  status.h13E408='FORMALIZATION_GAP';
 }
+if (axioms.has('EG617.cover_h13_E408_no_charge_thirty')) {
+ for (const name of ['cover_h13_E408_no_charge_thirty','cover_408_distinct_row_geometry','cover_408_q30_has_middle','cover_408_decorated_common_neighbors_bound','cover_408_q30_family_II','cover_408_q30_regular_views']) {
+  if (!log.includes('PROJECT_DEPENDENCIES EG617.'+name+':')) throw Error('Missing charge-thirty proof path '+name);
+ }
+ status.h13E408Q30='EXCLUDED';
+}
 if(dag){
  const begin=log.indexOf('PROJECT_DEPENDENCIES ');
  const end=log.indexOf('E286_ELABORATED_DEPENDENCY_AUDIT_PASS',begin);

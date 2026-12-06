@@ -1,5 +1,7 @@
 # COVER: FORMALIZATION_GAP
 
+**E408 charge 30 excluded.** Under the full hereditary contract, `cover_h13_E408_no_charge_thirty` excludes both families. In Family I there are four or five distinct anticomplete row triangles. Of the 61 vertices, at most 11 belong to the original clique, at most 15 to its rows, and at most 23 have positive degree excess. At least twelve regular vertices remain. Each meets every row triangle at most once. Two nonadjacent ones extend to an independent six-set, so all twelve would form a clique. The compiled statement `cover_h13_E408_all_charges_le_28` also gives a 289-edge lower bound for every regular pivot core. Code `dfed36a5`, Linux CI 47626268359.
+
 At every actual E408 pivot of charge 30, the missing shell is K4-free
 (`cover_408_q30_no_missing_four`). The proof obtains a degree-two
 repivot from the four-clique, proves the new core has at most 288 edges,

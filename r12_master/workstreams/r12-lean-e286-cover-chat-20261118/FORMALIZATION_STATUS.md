@@ -1,5 +1,7 @@
 # Verified 47-core results
 
+All regular pivots of a 408-edge admissible 61-point graph of minimum degree at least 13 have charge at most 28 and core size at least 289 edges. The unconditional theorem `cover_h13_E408_all_charges_le_28` passed clean Linux CI 47626268359 at `dfed36a5143680dedd36f118b44bae8c7bc9e9f6`. The 408-edge layer still needs a contradiction under this global bound.
+
 **407-edge h13 layer verified empty.** `cover_h13_E407_empty` takes the
 61-vertex cardinality, full hereditary admissibility, minimum degree at least
 13 and exactly 407 edges, and concludes False. Linux run 47023034920 checked

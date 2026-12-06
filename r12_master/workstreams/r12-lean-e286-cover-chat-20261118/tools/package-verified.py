@@ -48,10 +48,9 @@ provenance = {
     'verified_code_commit': ci['sha'],
     'verified_ci': ci['run'],
     'final_report_ci': final_ci['id'],
-    'status': 'PARTIAL: actual E286 graph reduced to ' + str(ci['remainingSupportOrbits']) + ' support orbits',
+    'status': 'PARTIAL: see the individual theorem and parent statuses below',
     'strongest_E286_reduction': ci['strongestE286Reduction'],
-    'E286': 'FORMALIZATION_GAP',
-    'MainTheorem': 'ABSENT',
+    **{key: ci[key] for key in ('E286', 'edgeFloor287', 'h13E407', 'h13E408', 'h13E408Q30', 'COVER', 'MainTheorem') if key in ci},
     'tracked_file_count': sum(entry['type'] == 'blob' for entry in tree['tree']),
     'all_tracked_bytes_match_github_git_blobs': True,
     'all_lean_source_bytes_match_successful_ci': True,
@@ -63,7 +62,7 @@ manifest = ''.join(hashlib.sha256(data).hexdigest() + '  ' + rel + '\n'
 files['SHA256SUMS'] = manifest.encode()
 out = root.parent / 'outputs'
 out.mkdir(exist_ok=True)
-archive = out / ('EG617-r12-Lean-E286-' + str(ci['remainingSupportOrbits']) + '-orbits-' + ci['sha'][:7] + '-20261125.zip')
+archive = out / ('EG617-r12-Lean-' + ci['sha'][:12] + '.zip')
 with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
     for rel, data in sorted(files.items()):
         zf.writestr(rel, data)
