@@ -1493,13 +1493,18 @@ theorem cover_low_charge_middle_vertex (G : SimpleGraph V) (hv : Fintype.card V 
 /-- Every actual regular pivot in the 407-edge layer has at least 289
 core edges. Thus the exact ledger already rules out charges 28 and 29. -/
 theorem cover_407_regular_charge_le_27 (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p : V) (hp : G.degree p = 13) :
     let A := G.neighborFinset p
     289 ≤ coreInducedEdgeCount G (Gᶜ.neighborFinset p) ∧
       (G.induce (A : Set V))ᶜ.edgeFinset.card + (∑ z ∈ A, (G.degree z - 13)) ≤ 27 := by
   classical
-  have upper := (cover_h13_pivot_charge_upper G hv ha hd p hp).1 energy
+  have bounded (w : V) (hw : G.degree w = 13) :
+      (G.induce (G.neighborFinset w : Set V))ᶜ.edgeFinset.card +
+        (∑ x ∈ G.neighborFinset w, (G.degree x - 13)) ≤ 29 := by
+    obtain ⟨_,floor,ledger⟩ := cover_h13_pivot_floor_ledger G hv ha hd w hw
+    omega
+  have upper := bounded p hp
   have missing : (G.induce (G.neighborFinset p : Set V))ᶜ.edgeFinset.card =
       coreInducedEdgeCount Gᶜ (G.neighborFinset p) := by
     simp only [coreInducedEdgeCount,SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard,core_induce_compl]
@@ -1508,7 +1513,7 @@ theorem cover_407_regular_charge_le_27 (G : SimpleGraph V) (hv : Fintype.card V 
     by_contra! low
     obtain ⟨y,py,hy,h1,h2⟩ := cover_low_charge_middle_vertex G hv ha hd p hp (by omega) upper
     have lower := (cover_middle_degree_promotes G hv ha hd p y py hp hy (by omega)).1 ⟨h1,h2⟩
-    have cap := (cover_h13_pivot_charge_upper G hv ha hd y hy).1 energy
+    have cap := bounded y hy
     omega
   obtain ⟨_,_,ledger⟩ := cover_h13_pivot_floor_ledger G hv ha hd p hp
   exact ⟨floor,by omega⟩
@@ -1516,7 +1521,7 @@ theorem cover_407_regular_charge_le_27 (G : SimpleGraph V) (hv : Fintype.card V 
 theorem cover_407_repivot_equality (G : SimpleGraph V) (hv : Fintype.card V = 61)
     (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (p y : V)
     (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13)
-    (energy : G.edgeFinset.card = 407) :
+    (energy : G.edgeFinset.card ≤ 407) :
     let A := G.neighborFinset p
     let C := Gᶜ.neighborFinset p
     let Y := Gᶜ.neighborFinset y
@@ -1554,7 +1559,9 @@ theorem cover_407_repivot_equality (G : SimpleGraph V) (hv : Fintype.card V = 61
   have scalar (d : ℕ) (hc : d = 3 ∨ d = 9) : 27 + 2 * d.choose 2 = d * 11 := by
     rcases hc with rfl | rfl <;> decide
   have val := scalar _ cs
-  have upper := (cover_407_regular_charge_le_27 G hv ha hd energy y hy).2
+  obtain ⟨strongFloor,upper⟩ := cover_407_regular_charge_le_27 G hv ha hd energy y hy
+  change 289 ≤ coreInducedEdgeCount G Y at strongFloor
+  dsimp only [Y] at strongFloor
   simp only [SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard] at energy newLedger upper charge ⊢
   omega
 
@@ -1581,7 +1588,7 @@ theorem cover_408_pivot_promotes_to_30 (G : SimpleGraph V) (hv : Fintype.card V 
 theorem cover_407_inserted_missing_zero (G : SimpleGraph V) (hv : Fintype.card V = 61)
     (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (p y : V)
     (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13)
-    (energy : G.edgeFinset.card = 407) :
+    (energy : G.edgeFinset.card ≤ 407) :
     let C := Gᶜ.neighborFinset p
     let Y := Gᶜ.neighborFinset y
     let S := Y \ C
@@ -1612,7 +1619,7 @@ theorem cover_407_inserted_missing_zero (G : SimpleGraph V) (hv : Fintype.card V
 /-- Every inserted vertex attains its individual EDGE12 lower bound in the
 407-edge equality case. The proof counts all inserted rows before isolating one. -/
 theorem cover_407_inserted_row_weights (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13) :
     let A := G.neighborFinset p
     let C := Gᶜ.neighborFinset p
@@ -1737,7 +1744,7 @@ theorem cover_K11_triangle_completers_le_three (G : SimpleGraph V) (ha : CoreAdm
 
 
 theorem cover_407_removed_degree_eleven (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13) :
     let C := Gᶜ.neighborFinset p
     let Y := Gᶜ.neighborFinset y
@@ -1774,7 +1781,7 @@ theorem cover_407_removed_degree_eleven (G : SimpleGraph V) (hv : Fintype.card V
 
 
 theorem cover_407_same_insertions_same_removed_rows (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p y z : V) (py : G.Adj p y) (pz : G.Adj p z)
     (hp : G.degree p = 13) (hy : G.degree y = 13) (hz : G.degree z = 13) :
     let C := Gᶜ.neighborFinset p
@@ -1846,7 +1853,7 @@ theorem cover_zero_missing_clique (G : SimpleGraph V) (B : Finset V)
 /-- At energy 407 a regular repivot exchanging three vertices forces too
 many vertices of a single eleven-clique to complete the same triangle. -/
 theorem cover_407_no_exchange_three (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13) :
     (Gᶜ.neighborFinset y \ Gᶜ.neighborFinset p).card ≠ 3 := by
   classical
@@ -1957,7 +1964,7 @@ theorem cover_407_no_exchange_three (G : SimpleGraph V) (hv : Fintype.card V = 6
 
 
 theorem cover_407_no_exchange_nine (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13) :
     (Gᶜ.neighborFinset y \ Gᶜ.neighborFinset p).card ≠ 9 := by
   classical
@@ -1999,7 +2006,7 @@ theorem cover_407_no_exchange_nine (G : SimpleGraph V) (hv : Fintype.card V = 61
 
 
 theorem cover_407_regular_exchange_extremes (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p y : V) (py : G.Adj p y) (hp : G.degree p = 13) (hy : G.degree y = 13) :
     let d := (Gᶜ.neighborFinset y \ Gᶜ.neighborFinset p).card
     d ≤ 2 ∨ 10 ≤ d := by
@@ -2037,7 +2044,7 @@ theorem cover_407_regular_exchange_extremes (G : SimpleGraph V) (hv : Fintype.ca
 /-- The surviving 407-edge shell has a row of weight at least eleven,
 or two distinct rows of weight ten. All row weights count actual neighbors. -/
 theorem cover_407_heavy_row_alternative (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p : V) (hp : G.degree p = 13) :
     let A := G.neighborFinset p
     let C := Gᶜ.neighborFinset p
@@ -2140,7 +2147,7 @@ theorem cover_407_heavy_row_alternative (G : SimpleGraph V) (hv : Fintype.card V
   omega
 
 theorem cover_407_two_row_budget (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p : V) (hp : G.degree p = 13) (x y : V) (ne : x ≠ y)
     (hx : x ∈ G.neighborFinset p) (hy : y ∈ G.neighborFinset p) :
     let C := Gᶜ.neighborFinset p
@@ -2209,7 +2216,7 @@ theorem cover_407_two_row_budget (G : SimpleGraph V) (hv : Fintype.card V = 61)
 /-- No E407 shell row has more than ten exterior neighbors. Deleting a
 putative heavy vertex leaves missing edges only among the decorated vertices. -/
 theorem cover_407_row_le_ten (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p : V) (hp : G.degree p = 13) (x : V) (hx : x ∈ G.neighborFinset p) :
     ((Gᶜ.neighborFinset p).filter (G.Adj x)).card ≤ 10 := by
   classical
@@ -2301,7 +2308,7 @@ theorem cover_407_row_le_ten (G : SimpleGraph V) (hv : Fintype.card V = 61)
 /-- A regular row meeting at most four shell vertices either meets none
 or meets two weight-ten vertices adjacent in the target graph. -/
 theorem cover_407_small_regular_row (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ z, 13 ≤ G.degree z) (energy : G.edgeFinset.card ≤ 407)
     (p y : V) (hp : G.degree p = 13) (hy : G.degree y = 13) (py : G.Adj p y) :
     let A := G.neighborFinset p
     let C := Gᶜ.neighborFinset p
@@ -2355,7 +2362,7 @@ theorem cover_407_small_regular_row (G : SimpleGraph V) (hv : Fintype.card V = 6
   omega
 
 theorem cover_407_tight_subset (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ w, 13 ≤ G.degree w) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ w, 13 ≤ G.degree w) (energy : G.edgeFinset.card ≤ 407)
     (p : V) (hp : G.degree p = 13) (I : Finset V) (sub : I ⊆ G.neighborFinset p) (k : ℕ)
     (upper : coreInducedEdgeCount Gᶜ I ≤ k)
     (lower : 27 + k ≤ adjCount G I (Gᶜ.neighborFinset p)) :
@@ -2382,7 +2389,7 @@ theorem cover_407_tight_subset (G : SimpleGraph V) (hv : Fintype.card V = 61)
   omega
 
 theorem cover_407_no_three_heavy (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ w, 13 ≤ G.degree w) (energy : G.edgeFinset.card = 407)
+    (ha : CoreAdmissible 5 G) (hd : ∀ w, 13 ≤ G.degree w) (energy : G.edgeFinset.card ≤ 407)
     (p : V) (hp : G.degree p = 13) (I : Finset V) (sub : I ⊆ G.neighborFinset p)
     (ci : I.card = 3) :
     ¬ ∀ w ∈ I, 10 ≤ ((Gᶜ.neighborFinset p).filter (G.Adj w)).card := by
@@ -2501,9 +2508,9 @@ theorem cover_407_four_endpoint_witness (G : SimpleGraph V) (hv : Fintype.card V
   change 10 ≤ (C.filter (G.Adj y)).card at wy
   omega
 
-/-- The complete 407-edge h13 energy layer is empty. -/
-theorem cover_h13_E407_empty (G : SimpleGraph V) (hv : Fintype.card V = 61)
-    (ha : CoreAdmissible 5 G) (hd : ∀ w, 13 ≤ G.degree w) (energy : G.edgeFinset.card = 407) :
+/-- All h13 energy layers up to 407 are empty under the hereditary contract. -/
+theorem cover_h13_edges_le_407_empty (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ w, 13 ≤ G.degree w) (energy : G.edgeFinset.card ≤ 407) :
     False := by
   classical
   obtain ⟨p,hp⟩ : ∃ p, G.degree p = 13 := by
@@ -2619,6 +2626,11 @@ theorem cover_h13_E407_empty (G : SimpleGraph V) (hv : Fintype.card V = 61)
   dsimp only [N] at row
   norm_num [Nat.choose_two_right] at single er
   omega
+
+/-- The original exact 407-edge interface. -/
+theorem cover_h13_E407_empty (G : SimpleGraph V) (hv : Fintype.card V = 61)
+    (ha : CoreAdmissible 5 G) (hd : ∀ w, 13 ≤ G.degree w) (energy : G.edgeFinset.card = 407) :
+    False := cover_h13_edges_le_407_empty G hv ha hd energy.le
 
 /-- At energy 408, either a regular pivot has a 287-edge core and charge
 30, or every regular pivot has charge at most 28 and at least 289 core edges. -/

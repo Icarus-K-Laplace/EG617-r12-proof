@@ -211,6 +211,9 @@ public import EG617
 #print axioms EG617.cover_twelve_shell_charge
 #print axioms EG617.cover_min_twelve_R448_floor
 #print axioms EG617.cover_h12_verified
+#print axioms EG617.cover_h13_edges_le_407_empty
+#print axioms EG617.COVER_verified
+#print axioms EG617.cover_61_low_degree
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

@@ -211,6 +211,9 @@ public import EG617
 #check EG617.cover_twelve_shell_charge
 #check EG617.cover_min_twelve_R448_floor
 #check EG617.cover_h12_verified
+#check EG617.cover_h13_edges_le_407_empty
+#check EG617.COVER_verified
+#check EG617.cover_61_low_degree
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

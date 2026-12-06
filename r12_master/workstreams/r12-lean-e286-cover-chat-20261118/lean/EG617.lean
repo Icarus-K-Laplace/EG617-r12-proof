@@ -68,3 +68,4 @@ public import EG617.Core.Core47Floor
 public import EG617.Core.CoverPivotFloor
 public import EG617.Core.CoverRowGeometry
 public import EG617.Core.CoverH12
+public import EG617.Core.CoverTerminal
