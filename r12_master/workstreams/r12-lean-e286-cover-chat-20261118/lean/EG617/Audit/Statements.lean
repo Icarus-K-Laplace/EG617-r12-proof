@@ -186,6 +186,8 @@ public import EG617
 #check EG617.cover_erase_edge_partition
 #check EG617.cover_five_weight_triple
 #check EG617.cover_408_missing_triangle_exterior_clique
+#check EG617.cover_408_regular_shell_triangle_free
+#check EG617.cover_408_shell_mantel
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
