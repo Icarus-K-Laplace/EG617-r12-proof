@@ -194,6 +194,12 @@ public import EG617
 #print axioms EG617.cover_408_no_three_tens
 #print axioms EG617.cover_408_low_unique_ten
 #print axioms EG617.cover_408_exists_regular_three_row
+#print axioms EG617.cover_408_low_shell_parts
+#print axioms EG617.cover_408_low_clique_row
+#print axioms EG617.cover_base_row_retained
+#print axioms EG617.cover_408_low_regular_clique
+#print axioms EG617.cover_h13_E408_empty
+#print axioms EG617.cover_h13_verified
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

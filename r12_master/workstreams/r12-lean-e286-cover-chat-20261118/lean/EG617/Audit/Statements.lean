@@ -194,6 +194,12 @@ public import EG617
 #check EG617.cover_408_no_three_tens
 #check EG617.cover_408_low_unique_ten
 #check EG617.cover_408_exists_regular_three_row
+#check EG617.cover_408_low_shell_parts
+#check EG617.cover_408_low_clique_row
+#check EG617.cover_base_row_retained
+#check EG617.cover_408_low_regular_clique
+#check EG617.cover_h13_E408_empty
+#check EG617.cover_h13_verified
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
