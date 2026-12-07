@@ -3,6 +3,7 @@ public import EG617.Frontend.ResidualBounds
 
 @[expose] public section
 set_option autoImplicit false
+attribute [local instance] Classical.propDecidable
 namespace EG617
 universe u
 variable {V : Type u} [Fintype V]
