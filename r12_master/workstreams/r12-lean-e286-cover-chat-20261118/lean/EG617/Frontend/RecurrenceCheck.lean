@@ -70,7 +70,8 @@ theorem simpleRowsVerified : SimpleTableRowCheck := by
   have row := simpleRowGrid ⟨a-1,by omega⟩ ⟨n,by omega⟩ ⟨h,hn⟩
   change simpleRowAt (a-1+1) n h at row
   rw [ar] at row
-  simpa only [simpleRowAt,if_pos nh,ent] using row
+  cases entry : simpleResidualLower a n <;>
+    simpa only [simpleRowAt,ite_eq_left nh,ent,entry] using row
 
 /-- Closing the authentic table, rather than trusting its stored numbers. -/
 theorem simpleResidualTableSound : FrontResidualTableSound simpleResidualLower :=

@@ -14,7 +14,7 @@ const errors=[];
 for(const name of expected) if(reports.filter(r=>r.name===name).length!==1) errors.push('Expected one axiom report for '+name);
 for(const r of reports){if(!expected.includes(r.name))errors.push('Unexpected declaration '+r.name);for(const a of r.axioms)if(!allowed.has(a))errors.push(r.name+' uses disallowed axiom '+a);}
 if(scan.status!=='PASS')errors.push('Source scan did not pass');
-const result={status:errors.length?'FAIL':'PASS',scope:'All project declarations recognized by the source scanner; standard Lean logic only',allowed:[...allowed],reports,errors,finalTheoremProved:false};
+const result={status:errors.length?'FAIL':'PASS',scope:'All project declarations recognized by the source scanner; standard Lean logic only',allowed:[...allowed],reports,errors,finalTheoremProved:errors.length===0&&scan.finalTheoremDeclared&&reports.some(r=>r.name==='EG617.eg617_r12')};
 fs.writeFileSync(path.join(root,'logs/axiom-check.json'),JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result,null,2));
 if(errors.length)process.exitCode=1;

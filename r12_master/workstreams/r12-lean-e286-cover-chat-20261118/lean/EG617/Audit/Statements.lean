@@ -558,4 +558,4 @@ public import EG617
 #check EG617.simpleRowGrid
 #check EG617.simpleRowsVerified
 #check EG617.simpleResidualTableSound
-#check EG617.eg617_r12
+#check (EG617.eg617_r12 : EG617.EG617R12Statement)

@@ -47,4 +47,11 @@ function walk(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDi
 const files=['EG617.lean','lakefile.lean','lean-toolchain','lake-manifest.json',...walk('EG617')].sort();
 for(const f of files)console.log('SOURCE_SHA256',crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),f);
 NODE
-echo 'KERNEL_AND_AXIOM_CHECKS_PASS; ORIGINAL_MAIN_THEOREM_NOT_PROVED'
+node - <<'NODE'
+const fs=require('fs');
+const audit=JSON.parse(fs.readFileSync('logs/axiom-check.json','utf8'));
+if(audit.status!=='PASS')throw Error('axiom audit did not pass');
+const root=fs.readFileSync('logs/statements.txt','utf8').includes('EG617.eg617_r12 : EG617.EG617R12Statement');
+if(audit.finalTheoremProved&&!root)throw Error('typed original-theorem check was not observed');
+console.log('KERNEL_AND_AXIOM_CHECKS_PASS; '+(audit.finalTheoremProved?'ORIGINAL_MAIN_THEOREM_PROVED':'ORIGINAL_MAIN_THEOREM_NOT_PROVED'));
+NODE
