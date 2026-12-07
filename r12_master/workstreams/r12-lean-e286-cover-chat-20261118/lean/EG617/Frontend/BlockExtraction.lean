@@ -296,6 +296,8 @@ theorem front_closed_shell_defect (G : SimpleGraph V) (p : V)
 /-- Every original coloring produces one of the finite numerical residual
 states. In the regular case a twelve-clique can replace the first closed
 neighborhood. The index d records the common budget in that alternative. -/
+set_option maxRecDepth 2048 in
+set_option maxHeartbeats 4000000 in
 theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
     ∃ (i : Color) (R : Finset Vertex) (a : ℕ), CoreAdmissible a (inducedColorGraph c i R) ∧
       ((∃ d ≤ 11, ∃ j ≤ 11, a+j=11 ∧ R.card+12*j+d=144 ∧
@@ -304,6 +306,7 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
   classical
   obtain ⟨i,edge⟩ := exists_colorGraph_card_edgeFinset_le_870 c
   let G := colorGraph c i
+  have hv : Fintype.card Vertex = 145 := by decide
   change G.edgeFinset.card ≤ 870 at edge
   have caps (U : Finset Vertex) : coreInducedEdgeCount G U ≤ D U.card := hereditary_color_cap c hc i U
   have ind : CoreIndependenceBound 12 G := by
@@ -323,11 +326,14 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
     omega
   obtain ⟨p,hp⟩ := G.exists_minimal_degree_vertex
   let d := G.degree p
-  have md (w : Vertex) : d ≤ G.degree w := hp ▸ G.minDegree_le_degree w
+  have md (w : Vertex) : G.degree p ≤ G.degree w :=
+    hp.symm.le.trans (G.minDegree_le_degree w)
   let U := Gᶜ.neighborFinset p
   have cu : U.card+d=144 := by
-    have h : U.card = 145-1-d := G.degree_compl p
-    have lt : d < 145 := G.degree_lt_card_verts p
+    have h : U.card = Fintype.card Vertex - 1 - G.degree p := G.degree_compl p
+    have lt : G.degree p < Fintype.card Vertex := G.degree_lt_card_verts p
+    rw [hv] at h lt
+    change U.card + G.degree p = 144
     omega
   have iu (I : Finset Vertex) (sub : I ⊆ U) (hi : G.IsIndepSet (I : Set Vertex)) : I.card ≤ 11 :=
     core_independence_nonNeighbors G 11 ind p I (by
@@ -335,14 +341,17 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
       have h := (SimpleGraph.compl_adj G p z).mp ((SimpleGraph.mem_neighborFinset Gᶜ p z).mp (sub hz))
       exact ⟨h.1.symm,h.2⟩) hi
   have led := front_pivot_energy G p md
-  dsimp only at led
+  change G.edgeFinset.card = (d+1).choose 2 +
+    coreInducedEdgeCount Gᶜ (G.neighborFinset p) +
+    (∑ z ∈ G.neighborFinset p, (G.degree z - d)) + coreInducedEdgeCount G U at led
   by_cases low : d ≤ 11
-  · obtain ⟨R,a,ha,alt⟩ := pack U d low cu (by dsimp only [d,U]; omega) iu
+  · have eu : coreInducedEdgeCount G U + (d+1).choose 2 ≤ 870 := by omega
+    obtain ⟨R,a,ha,alt⟩ := pack U d low cu eu iu
     exact ⟨i,R,a,ha,Or.inl alt⟩
   have hs := G.sum_degrees_eq_twice_card_edges
   have reg (w : Vertex) : G.degree w = 12 := by
     have sum := Finset.sum_le_sum (s := (Finset.univ : Finset Vertex).erase w)
-      (f := fun _ => 12) (g := fun z => G.degree z) (fun z _ => (show 12 ≤ d by omega).trans (md z))
+      (f := fun _ => 12) (g := fun z => G.degree z) (fun z _ => (show 12 ≤ G.degree p from show 12 ≤ d by omega).trans (md z))
     have count : ((Finset.univ : Finset Vertex).erase w).card = 144 := by simp [Vertex]
     simp only [Finset.sum_const,smul_eq_mul,count] at sum
     have erase := Finset.sum_erase_add (Finset.univ : Finset Vertex) (fun z => G.degree z) (Finset.mem_univ w)
@@ -355,9 +364,13 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
     have ek := front_clique_edge_count G K cl
     rw [ck] at ek
     change coreInducedEdgeCount G K = 66 at ek
-    have ku : Kᶜ.card + 11 = 144 := by rw [Finset.card_compl,ck]; decide
-    obtain ⟨R,a,ha,alt⟩ := pack Kᶜ 11 (by decide) ku (by change _ + 66 ≤ 870; omega)
-      (front_regular_block_residual G rfl caps (fun z => (reg z).le) ind K ck cl)
+    have ku : Kᶜ.card + 11 = 144 := by rw [Finset.card_compl,ck,hv]
+    have ke : coreInducedEdgeCount G Kᶜ + (11+1).choose 2 ≤ 870 := by
+      change coreInducedEdgeCount G Kᶜ + 66 ≤ 870
+      omega
+    have ki (I : Finset Vertex) (sub : I ⊆ Kᶜ) (indI : G.IsIndepSet (I : Set Vertex)) :
+        I.card ≤ 11 := front_regular_block_residual G hv caps (fun z => (reg z).le) ind K ck cl I sub indI
+    obtain ⟨R,a,ha,alt⟩ := pack Kᶜ 11 (by decide) ku ke ki
     exact ⟨i,R,a,ha,Or.inl alt⟩
   · have clique : CoreCliqueBound 11 G := by
       intro K cl
@@ -371,12 +384,13 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
       exact ⟨h.1.symm,h.2⟩)
     have row := front_closed_shell_defect G p caps
     have dp : d=12 := reg p
-    rw [reg p] at row led
+    rw [reg p] at row
     change 78 ≤ 67 + coreInducedEdgeCount Gᶜ (G.neighborFinset p) at row
-    refine ⟨i,U,11,adm,Or.inr ⟨rfl,by omega,?_⟩⟩
-    change coreInducedEdgeCount G U ≤ 781
-    dsimp only [U]
-    norm_num [Nat.choose_two_right] at led
-    omega
+    have ecu : coreInducedEdgeCount G U ≤ 781 := by
+      rw [dp] at led
+      change G.edgeFinset.card = 78 + coreInducedEdgeCount Gᶜ (G.neighborFinset p) +
+        (∑ z ∈ G.neighborFinset p, (G.degree z - 12)) + coreInducedEdgeCount G U at led
+      omega
+    exact ⟨i,U,11,adm,Or.inr ⟨rfl,by omega,ecu⟩⟩
 
 end EG617
