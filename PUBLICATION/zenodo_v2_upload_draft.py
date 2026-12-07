@@ -121,16 +121,22 @@ def verify_local_package(root: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--draft-id", required=True, help="Numeric ID of the unpublished v2 draft created from v1's New version action.")
+    parser.add_argument("--draft-id", help="Numeric ID of the unpublished v2 draft created from v1's New version action.")
     parser.add_argument("--artifact-dir", required=True, help="Directory containing the six files from the successful v2 build artifact.")
     parser.add_argument("--confirm-replace-files", action="store_true",
-                        help="Required: confirms that any files currently in this unpublished v2 draft may be replaced.")
+                        help="Required for upload: confirms that files currently in this unpublished v2 draft may be replaced.")
+    parser.add_argument("--validate-only", action="store_true", help="Validate local release files and SHA-256 manifest without contacting Zenodo.")
     args = parser.parse_args()
 
-    if not args.confirm_replace_files:
-        parser.error("Pass --confirm-replace-files after confirming that --draft-id is the unpublished v2 draft, not the published v1 record.")
     root = Path(args.artifact_dir).expanduser().resolve()
     verify_local_package(root)
+    if args.validate_only:
+        print("ZENODO_V2_LOCAL_PACKAGE_VALIDATION_PASS")
+        return
+    if not args.draft_id:
+        parser.error("--draft-id is required unless --validate-only is used.")
+    if not args.confirm_replace_files:
+        parser.error("Pass --confirm-replace-files after confirming that --draft-id is the unpublished v2 draft, not the published v1 record.")
 
     token = os.environ.get("ZENODO_ACCESS_TOKEN") or getpass.getpass("Zenodo personal access token (deposit:write scope; input hidden): ").strip()
     if not token:

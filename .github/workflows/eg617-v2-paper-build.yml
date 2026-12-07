@@ -6,12 +6,14 @@ on:
       - workstream/r12-v2-release-prep-20261208
     paths:
       - 'release-v2/**'
+      - 'PUBLICATION/**'
       - '.github/workflows/eg617-v2-paper-build.yml'
   pull_request:
     branches:
       - main
     paths:
       - 'release-v2/**'
+      - 'PUBLICATION/**'
       - '.github/workflows/eg617-v2-paper-build.yml'
 
 permissions:
@@ -36,6 +38,10 @@ jobs:
           zip -v | head -3
       - name: Build PDF, source archive, and Zenodo v2 candidate bundle
         run: bash release-v2/build.sh
+      - name: Validate Zenodo upload helper against the exact release files
+        run: |
+          python3 -m py_compile PUBLICATION/zenodo_v2_upload_draft.py
+          python3 PUBLICATION/zenodo_v2_upload_draft.py --validate-only --artifact-dir release-v2/dist
       - name: Upload candidate package
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
