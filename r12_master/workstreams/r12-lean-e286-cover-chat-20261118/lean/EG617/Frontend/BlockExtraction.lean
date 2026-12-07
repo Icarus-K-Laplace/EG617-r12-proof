@@ -308,7 +308,7 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
   obtain ⟨i,edge⟩ := exists_colorGraph_card_edgeFinset_le_870 c
   let G := colorGraph c i
   letI : DecidableRel G.Adj := fun x y => Classical.propDecidable (G.Adj x y)
-  letI : DecidableRel (Gᶜ).Adj := fun x y => Classical.propDecidable ((Gᶜ).Adj x y)
+  -- Keep the complement's derived adjacency instance, as in front_pivot_energy.
   have hv : Fintype.card Vertex = 145 := by decide
   change G.edgeFinset.card ≤ 870 at edge
   have caps (U : Finset Vertex) : coreInducedEdgeCount G U ≤ D U.card := hereditary_color_cap c hc i U
