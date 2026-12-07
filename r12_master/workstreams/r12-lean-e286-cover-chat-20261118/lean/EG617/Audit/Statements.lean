@@ -549,3 +549,13 @@ public import EG617
 #check EG617.SimpleTableZeroCheck
 #check EG617.SimpleTableRowCheck
 #check EG617.simpleTableSoundOfChecks
+#check EG617.simpleOrderAt
+#check EG617.simpleOrderGrid
+#check EG617.simpleOrdersVerified
+#check EG617.simpleZeroGrid
+#check EG617.simpleZerosVerified
+#check EG617.simpleRowAt
+#check EG617.simpleRowGrid
+#check EG617.simpleRowsVerified
+#check EG617.simpleResidualTableSound
+#check EG617.eg617_r12

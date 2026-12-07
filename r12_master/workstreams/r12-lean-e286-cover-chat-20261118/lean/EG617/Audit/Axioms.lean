@@ -549,3 +549,13 @@ public import EG617
 #print axioms EG617.SimpleTableZeroCheck
 #print axioms EG617.SimpleTableRowCheck
 #print axioms EG617.simpleTableSoundOfChecks
+#print axioms EG617.simpleOrderAt
+#print axioms EG617.simpleOrderGrid
+#print axioms EG617.simpleOrdersVerified
+#print axioms EG617.simpleZeroGrid
+#print axioms EG617.simpleZerosVerified
+#print axioms EG617.simpleRowAt
+#print axioms EG617.simpleRowGrid
+#print axioms EG617.simpleRowsVerified
+#print axioms EG617.simpleResidualTableSound
+#print axioms EG617.eg617_r12

@@ -73,3 +73,4 @@ public import EG617.Frontend.Context49
 public import EG617.Frontend.BlockExtraction
 public import EG617.Frontend.ResidualBounds
 public import EG617.Frontend.RecurrenceData
+public import EG617.Frontend.RecurrenceCheck
