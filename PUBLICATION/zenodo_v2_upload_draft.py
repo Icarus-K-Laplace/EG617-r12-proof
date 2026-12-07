@@ -171,6 +171,14 @@ def main():
     metadata["creators"] = [{"name": "Tong, Qiankai", "orcid": ORCID}]
     metadata["keywords"] = KEYWORDS
     api_json("PUT", f"/deposit/depositions/{draft_id}", token, {"metadata": metadata})
+    updated_draft = api_json("GET", f"/deposit/depositions/{draft_id}", token)
+    updated_metadata = updated_draft.get("metadata") or {}
+    updated_creators = updated_metadata.get("creators") or []
+    if updated_metadata.get("title") != TITLE or len(updated_creators) != 1:
+        raise RuntimeError("Zenodo did not retain the requested title / single-creator metadata.")
+    if updated_creators[0].get("orcid") != ORCID or updated_creators[0].get("affiliation"):
+        raise RuntimeError("Zenodo creator ORCID or no-affiliation metadata did not round-trip correctly.")
+    metadata = updated_metadata
 
     # Delete only files attached to this unpublished v2 draft, never files from v1.
     existing = api_json("GET", f"/deposit/depositions/{draft_id}/files", token) or []
