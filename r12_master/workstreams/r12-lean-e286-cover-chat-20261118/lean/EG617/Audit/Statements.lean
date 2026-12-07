@@ -531,3 +531,11 @@ public import EG617
 #check EG617.simpleResidualOrdinaryStops
 #check EG617.simpleResidualRegularStop
 #check EG617.front_R12_of_simple_table_sound
+#check EG617.FrontResidualTableSound
+#check EG617.FrontOrdinaryStops
+#check EG617.FrontRegularStop
+#check EG617.front_independent_two
+#check EG617.simpleResidualTable
+#check EG617.simpleResidualLower
+#check EG617.simpleStopAt
+#check EG617.simpleStopGrid

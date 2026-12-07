@@ -27,7 +27,7 @@ def simpleResidualLower (a n : ℕ) : Option ℕ := do
   let v ← row[n]?
   if v = 65535 then none else some v
 
-private def simpleStopAt (d j : ℕ) : Prop :=
+def simpleStopAt (d j : ℕ) : Prop :=
   match simpleResidualLower (11-j) (144-d-12*j) with
   | none => True
   | some L => (d=11 ∧ j=6) ∨ 870 < L+66*j+(d+1).choose 2
@@ -38,7 +38,7 @@ private instance (d j : ℕ) : Decidable (simpleStopAt d j) := by
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
-private theorem simpleStopGrid :
+theorem simpleStopGrid :
     ∀ d j : Fin 12, simpleStopAt d.val j.val := by
   decide +kernel
 

@@ -321,7 +321,7 @@ theorem front_R12_of_residual_table (lower : ℕ → ℕ → Option ℕ)
     omega
 
 
-private theorem front_independent_two (G : SimpleGraph V) (x y : V) (miss : ¬G.Adj x y) :
+theorem front_independent_two (G : SimpleGraph V) (x y : V) (miss : ¬G.Adj x y) :
     G.IsIndepSet (({x,y} : Finset V) : Set V) := by
   classical
   intro u hu v hv ne

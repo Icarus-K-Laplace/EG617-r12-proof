@@ -531,3 +531,11 @@ public import EG617
 #print axioms EG617.simpleResidualOrdinaryStops
 #print axioms EG617.simpleResidualRegularStop
 #print axioms EG617.front_R12_of_simple_table_sound
+#print axioms EG617.FrontResidualTableSound
+#print axioms EG617.FrontOrdinaryStops
+#print axioms EG617.FrontRegularStop
+#print axioms EG617.front_independent_two
+#print axioms EG617.simpleResidualTable
+#print axioms EG617.simpleResidualLower
+#print axioms EG617.simpleStopAt
+#print axioms EG617.simpleStopGrid
