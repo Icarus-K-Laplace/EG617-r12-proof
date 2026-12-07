@@ -224,6 +224,9 @@ public import EG617
 #check EG617.front_block_external_neighbors
 #check EG617.front_block_independence_drop
 #check EG617.front_pack_to_admissible
+#check EG617.front_regular_block_residual
+#check EG617.front_pivot_energy
+#check EG617.front_closed_shell_defect
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

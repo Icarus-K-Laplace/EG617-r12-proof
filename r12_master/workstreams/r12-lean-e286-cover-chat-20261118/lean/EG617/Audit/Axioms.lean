@@ -224,6 +224,9 @@ public import EG617
 #print axioms EG617.front_block_external_neighbors
 #print axioms EG617.front_block_independence_drop
 #print axioms EG617.front_pack_to_admissible
+#print axioms EG617.front_regular_block_residual
+#print axioms EG617.front_pivot_energy
+#print axioms EG617.front_closed_shell_defect
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

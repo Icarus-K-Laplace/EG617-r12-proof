@@ -19,6 +19,7 @@ run_cmd do
     ``EG617.cover_h13_E408_all_charges_le_28,
     ``EG617.cover_h12_verified, ``EG617.cover_61_low_degree, ``EG617.COVER_verified,
     ``EG617.contextual_T61_empty, ``EG617.core48_edge_floor_310, ``EG617.front_pack_to_admissible,
+    ``EG617.front_regular_block_residual, ``EG617.front_pivot_energy,
     ``EG617.cover_408_row_owners, ``EG617.cover_408_q30_regular_views,
     ``EG617.cover_row_transversal_budget, ``EG617.cover_small_core_outside_budget,
     ``EG617.cover_408_q30_has_middle, ``EG617.cover_408_q30_shell_classification, ``EG617.cover_408_q30_family_II,
