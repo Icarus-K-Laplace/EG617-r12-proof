@@ -278,4 +278,46 @@ theorem front_pivot_two_pair_mantel (G : SimpleGraph V) (p : V)
   dsimp only at led
   omega
 
+
+/-- Soundness of a candidate lower-bound table over actual induced subgraphs.
+A none entry means impossibility, not a zero bound. -/
+def FrontResidualTableSound (lower : ℕ → ℕ → Option ℕ) : Prop :=
+  ∀ (c : EdgeColoring), ValidColoring c → ∀ (i : Color) (R : Finset Vertex) (a : ℕ),
+    a ≤ 11 → CoreAdmissible a (inducedColorGraph c i R) →
+    ∃ L : ℕ, lower a R.card = some L ∧ L ≤ colorEdgeCount c i R
+
+/-- The arithmetic gate for the 144 ordinary outer stops. -/
+def FrontOrdinaryStops (lower : ℕ → ℕ → Option ℕ) : Prop :=
+  ∀ a n d j L : ℕ, d ≤ 11 → j ≤ 11 → a+j=11 → n+12*j+d=144 →
+    lower a n = some L →
+    (d=11 ∧ j=6) ∨ 870 < L+66*j+(d+1).choose 2
+
+/-- The arithmetic gate for the extra regular branch. -/
+def FrontRegularStop (lower : ℕ → ℕ → Option ℕ) : Prop :=
+  ∀ L : ℕ, lower 11 132 = some L → 781 < L
+
+/-- End-to-end wiring from an actually proved numerical certificate. The
+three premises remain proof obligations; this is not the root theorem. -/
+theorem front_R12_of_residual_table (lower : ℕ → ℕ → Option ℕ)
+    (sound : FrontResidualTableSound lower)
+    (ordinary : FrontOrdinaryStops lower) (regular : FrontRegularStop lower) :
+    EG617R12Statement := by
+  intro bad
+  obtain ⟨c,hc⟩ := bad
+  obtain ⟨i,R,a,adm,stop⟩ := front_coloring_residual c hc
+  rcases stop with ⟨d,dl,j,jl,aj,size,e⟩ | ⟨aa,size,e⟩
+  · obtain ⟨L,entry,lb⟩ := sound c hc i R a (by omega) adm
+    rcases ordinary a R.card d j L dl jl aj size entry with ⟨hd,hj⟩ | over
+    · have ca : a = 5 := by omega
+      have cn : R.card = 61 := by omega
+      have choose : (11+1 : ℕ).choose 2 = 66 := by decide
+      rw [hd,hj,choose] at e
+      have budget : colorEdgeCount c i R ≤ 408 := by omega
+      exact contextual_T61_empty c hc i R cn (ca ▸ adm) budget
+    · omega
+  · obtain ⟨L,entry,lb⟩ := sound c hc i R a (by omega) adm
+    rw [aa,size] at entry
+    have impossible := regular L entry
+    omega
+
 end EG617

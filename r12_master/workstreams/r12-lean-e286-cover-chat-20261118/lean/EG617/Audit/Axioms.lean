@@ -525,3 +525,4 @@ public import EG617
 #print axioms EG617.front_shell_triangle_or_matching
 #print axioms EG617.front_minimum_degree_sum
 #print axioms EG617.front_pivot_two_pair_mantel
+#print axioms EG617.front_R12_of_residual_table

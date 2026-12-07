@@ -525,3 +525,4 @@ public import EG617
 #check EG617.front_shell_triangle_or_matching
 #check EG617.front_minimum_degree_sum
 #check EG617.front_pivot_two_pair_mantel
+#check EG617.front_R12_of_residual_table
