@@ -269,6 +269,8 @@ theorem front_pivot_two_pair_mantel (G : SimpleGraph V) (p : V)
   have mantel := cf.card_edgeFinset_le
   rw [SimpleGraph.turanNumber_two] at mantel
   simp only [SimpleGraph.edgeFinset_card, Set.fintypeCard_eq_ncard, Set.ncard_coe_finset, ct] at mantel
+  have arithmetic : (4 : ℕ) ^ 2 / 4 = 4 := by decide
+  rw [arithmetic] at mantel
   have bound : coreInducedEdgeCount Gᶜ (I ∪ J) ≤ 4 := by
     simpa only [coreInducedEdgeCount,SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard] using mantel
   have merge := adjCount_union_left G I J (Gᶜ.neighborFinset p) dis
