@@ -521,3 +521,5 @@ public import EG617
 #check EG617.front_row_constraints_of_induced_bound
 #check EG617.front_pivot_constraints_of_induced_bound
 #check EG617.front_row_capacity_of_induced_bound
+#check EG617.front_shell_missing_edge
+#check EG617.front_shell_triangle_or_matching

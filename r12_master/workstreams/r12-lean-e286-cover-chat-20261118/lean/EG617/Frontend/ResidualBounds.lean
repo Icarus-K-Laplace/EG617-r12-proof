@@ -177,4 +177,68 @@ theorem front_pivot_constraints_of_induced_bound
   dsimp only [C] at row ⊢
   omega
 
+/-- Eleven neighbors of a pivot cannot form a clique under the size-11 bound. -/
+theorem front_shell_missing_edge (G : SimpleGraph V) (cliques : CoreCliqueBound 11 G)
+    (p : V) (I : Finset V) (sub : I ⊆ G.neighborFinset p) (ci : 11 ≤ I.card) :
+    ∃ x ∈ I, ∃ y ∈ I, x ≠ y ∧ ¬G.Adj x y := by
+  classical
+  by_contra no
+  have cl : G.IsClique (I : Set V) := by
+    intro x hx y hy xy
+    by_contra badly
+    exact no ⟨x,hx,y,hy,xy,badly⟩
+  have extended : G.IsClique (insert p (I : Set V)) :=
+    cl.insert (fun x hx _ => (SimpleGraph.mem_neighborFinset G p x).mp (sub hx))
+  have cap := cliques (insert p I) (by simpa only [Finset.coe_insert] using extended)
+  have outside : p ∉ I := fun hp =>
+    ((SimpleGraph.mem_neighborFinset G p p).mp (sub hp)).ne rfl
+  rw [Finset.card_insert_of_notMem outside] at cap
+  omega
+
+/-- A twelve-vertex shell subset either has an independent triple in the
+original graph or two disjoint missing pairs. No restriction on alpha is needed. -/
+theorem front_shell_triangle_or_matching (G : SimpleGraph V) (cliques : CoreCliqueBound 11 G)
+    (p : V) (B : Finset V) (cb : B.card = 12) (sub : B ⊆ G.neighborFinset p) :
+    (∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, a ≠ b ∧ b ≠ c ∧ a ≠ c ∧
+       ¬G.Adj a b ∧ ¬G.Adj b c ∧ ¬G.Adj a c) ∨
+    ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B, a ≠ b ∧ c ≠ d ∧
+       Disjoint ({a,b} : Finset V) {c,d} ∧ ¬G.Adj a b ∧ ¬G.Adj c d := by
+  classical
+  have edge (T : Finset V) (ts : T ⊆ B) (ct : 11 ≤ T.card) :=
+    front_shell_missing_edge G cliques p T (ts.trans sub) ct
+  have erased (u : V) (hu : u ∈ B) := edge (B.erase u) (Finset.erase_subset _ _)
+    (by rw [Finset.card_erase_of_mem hu,cb])
+  obtain ⟨a,aa,b,bb,ab,mab⟩ := edge B (fun _ h => h) (by omega)
+  by_cases matching : ∃ u ∈ B, ∃ v ∈ B, ∃ w ∈ B, ∃ t ∈ B, u ≠ v ∧ w ≠ t ∧
+       Disjoint ({u,v} : Finset V) {w,t} ∧ ¬G.Adj u v ∧ ¬G.Adj w t
+  · exact Or.inr matching
+  left
+  have meet (u v w t : V) (hu : u ∈ B) (hv : v ∈ B) (hw : w ∈ B) (ht : t ∈ B)
+      (uv : u ≠ v) (wt : w ≠ t) (m1 : ¬G.Adj u v) (m2 : ¬G.Adj w t) :
+      u = w ∨ u = t ∨ v = w ∨ v = t := by
+    by_contra! h
+    exact matching ⟨u,hu,v,hv,w,hw,t,ht,uv,wt,by
+      simp [Finset.disjoint_left,h.1,h.2.1,h.2.2.1,h.2.2.2,
+        Ne.symm h.1,Ne.symm h.2.1,Ne.symm h.2.2.1,Ne.symm h.2.2.2],m1,m2⟩
+  have other (u v : V) (hu : u ∈ B) (hv : v ∈ B) (uv : u ≠ v) (muv : ¬G.Adj u v) :
+      ∃ w ∈ B, w ≠ u ∧ w ≠ v ∧ ¬G.Adj v w := by
+    obtain ⟨s,hs,t,ht,st,mst⟩ := erased u hu
+    obtain ⟨su,hs⟩ := Finset.mem_erase.mp hs
+    obtain ⟨tu,ht⟩ := Finset.mem_erase.mp ht
+    rcases meet u v s t hu hv hs ht uv st muv mst with eq|eq|eq|eq
+    · exact (su eq.symm).elim
+    · exact (tu eq.symm).elim
+    · subst s; exact ⟨t,ht,tu,st.symm,mst⟩
+    · subst t; exact ⟨s,hs,su,st,fun e => mst e.symm⟩
+  obtain ⟨s,hs,sa,sb,mbs⟩ := other a b aa bb ab mab
+  obtain ⟨t,ht,tb,ta,mat⟩ := other b a bb aa ab.symm (fun e => mab e.symm)
+  have st : s = t := by
+    rcases meet b s a t bb hs aa ht sb.symm ta.symm mbs mat with eq|eq|eq|eq
+    · exact (ab eq.symm).elim
+    · exact (tb eq.symm).elim
+    · exact (sa eq).elim
+    · exact eq
+  subst t
+  exact ⟨a,aa,b,bb,s,hs,ab,sb.symm,sa.symm,mab,mbs,mat⟩
+
 end EG617
