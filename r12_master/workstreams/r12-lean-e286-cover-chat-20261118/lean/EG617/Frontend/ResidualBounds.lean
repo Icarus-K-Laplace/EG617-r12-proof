@@ -85,12 +85,11 @@ theorem front_context_order (c : EdgeColoring) (hc : ValidColoring c) (i : Color
       (Finset.card_univ.trans ((Fintype.card_coe T).trans ct))
     exact contextual_R449_empty c hc i S cs (core_admissible_pull_iso iso.symm 4 (core_admissible_induce G 4 ha T))
 
-theorem front_context_row_capacity (c : EdgeColoring) (hc : ValidColoring c) (i : Color)
-    (G : SimpleGraph V) (f : V → Vertex) (inj : Function.Injective f)
-    (adj : ∀ x y, G.Adj x y ↔ (colorGraph c i).Adj (f x) (f y))
-    (a : ℕ) (ha : CoreAdmissible a G) (I C : Finset V) (dis : Disjoint I C)
-    (ind : G.IsIndepSet (I : Set V)) :
-    C.card ≤ adjCount G I C + frontMaxOrder (a-I.card) := by
+theorem front_row_capacity_of_induced_bound
+    (G : SimpleGraph V) (a M : ℕ) (ha : CoreAdmissible a G) (I C : Finset V)
+    (dis : Disjoint I C) (ind : G.IsIndepSet (I : Set V))
+    (bound : ∀ U : Finset V, CoreAdmissible (a - I.card) (G.induce (U : Set V)) → U.card ≤ M) :
+    C.card ≤ adjCount G I C + M := by
   classical
   let R := I.biUnion (fun z => C.filter (G.Adj z))
   let U := C \ R
@@ -114,10 +113,7 @@ theorem front_context_row_capacity (c : EdgeColoring) (hc : ValidColoring c) (i 
     have h := cover_uncovered_independent_bound G ha I C dis ind J js ji
     have cj : J.card = T.card := Finset.card_image_of_injective _ Subtype.val_injective
     omega
-  have cap := front_context_order c hc i (G.induce (U : Set V)) (fun z => f z.val)
-    (inj.comp Subtype.val_injective) (fun x y => adj x y) (a-I.card) adm
-  change Fintype.card U ≤ _ at cap
-  rw [Fintype.card_coe] at cap
+  have cap := bound U adm
   have edges := Finset.card_biUnion_le (s := I) (t := fun z => C.filter (G.Adj z))
   rw [← adjCount_eq_sum_filter] at edges
   change R.card ≤ _ at edges
@@ -125,34 +121,46 @@ theorem front_context_row_capacity (c : EdgeColoring) (hc : ValidColoring c) (i 
   change U.card + R.card = _ at eqn
   omega
 
-/-- A small independent set consumes capacity in the core and forces enough
-cross-edges to be paid by the hereditary cap on the enlarged core. -/
-theorem front_context_row_constraints (c : EdgeColoring) (hc : ValidColoring c) (i : Color)
+theorem front_context_row_capacity (c : EdgeColoring) (hc : ValidColoring c) (i : Color)
     (G : SimpleGraph V) (f : V → Vertex) (inj : Function.Injective f)
     (adj : ∀ x y, G.Adj x y ↔ (colorGraph c i).Adj (f x) (f y))
     (a : ℕ) (ha : CoreAdmissible a G) (I C : Finset V) (dis : Disjoint I C)
     (ind : G.IsIndepSet (I : Set V)) :
-    let b := C.card - frontMaxOrder (a - I.card)
+    C.card ≤ adjCount G I C + frontMaxOrder (a-I.card) := by
+  classical
+  apply front_row_capacity_of_induced_bound G a _ ha I C dis ind
+  intro U adm
+  have cap := front_context_order c hc i (G.induce (U : Set V)) (fun z => f z.val)
+    (inj.comp Subtype.val_injective) (fun x y => adj x y) (a-I.card) adm
+  change Fintype.card U ≤ _ at cap
+  simpa only [Fintype.card_coe] using cap
+
+/-- A small independent set consumes capacity in the core and forces enough
+cross-edges to be paid by the hereditary cap on the enlarged core. -/
+theorem front_row_constraints_of_induced_bound
+    (G : SimpleGraph V) (a M : ℕ) (ha : CoreAdmissible a G) (I C : Finset V) (dis : Disjoint I C)
+    (ind : G.IsIndepSet (I : Set V))
+    (bound : ∀ U : Finset V, CoreAdmissible (a - I.card) (G.induce (U : Set V)) → U.card ≤ M) :
+    let b := C.card - M
     b ≤ adjCount G I C ∧ coreInducedEdgeCount G C + b ≤ D (I.card + C.card) := by
   classical
   dsimp only
-  have row := front_context_row_capacity c hc i G f inj adj a ha I C dis ind
-  have lower : C.card - frontMaxOrder (a - I.card) ≤ adjCount G I C := by omega
+  have row := front_row_capacity_of_induced_bound G a M ha I C dis ind bound
+  have lower : C.card - M ≤ adjCount G I C := by omega
   have split := core_edge_count_union G I C dis
   have cap := ha.2.2 (I ∪ C)
   rw [Finset.card_union_of_disjoint dis] at cap
   exact ⟨lower, by omega⟩
 
 /-- Recurrence input from a missing shell edge or triangle. The same theorem
-handles both sizes, preserving the original-colour embedding. -/
-theorem front_context_pivot_constraints (c : EdgeColoring) (hc : ValidColoring c) (i : Color)
-    (G : SimpleGraph V) (f : V → Vertex) (inj : Function.Injective f)
-    (adj : ∀ x y, G.Adj x y ↔ (colorGraph c i).Adj (f x) (f y))
-    (a : ℕ) (ha : CoreAdmissible a G) (p : V) (hd : ∀ z, G.degree p ≤ G.degree z)
-    (I : Finset V) (sub : I ⊆ G.neighborFinset p) (ind : G.IsIndepSet (I : Set V)) :
+handles both sizes. The smaller-order bound is supplied explicitly. -/
+theorem front_pivot_constraints_of_induced_bound
+    (G : SimpleGraph V) (a M : ℕ) (ha : CoreAdmissible a G) (p : V) (hd : ∀ z, G.degree p ≤ G.degree z)
+    (I : Finset V) (sub : I ⊆ G.neighborFinset p) (ind : G.IsIndepSet (I : Set V))
+    (bound : ∀ U : Finset V, CoreAdmissible (a - I.card) (G.induce (U : Set V)) → U.card ≤ M) :
     let A := G.neighborFinset p
     let C := Gᶜ.neighborFinset p
-    let b := C.card - frontMaxOrder (a - I.card)
+    let b := C.card - M
     let q := coreInducedEdgeCount Gᶜ A + ∑ z ∈ A, (G.degree z - G.degree p)
     b ≤ q + coreInducedEdgeCount Gᶜ I ∧
       coreInducedEdgeCount G C + b ≤ D (I.card + C.card) := by
@@ -162,11 +170,11 @@ theorem front_context_pivot_constraints (c : EdgeColoring) (hc : ValidColoring c
   have dis : Disjoint I C := Finset.disjoint_left.mpr (fun v hin hc' =>
     ((SimpleGraph.compl_adj G p v).mp ((SimpleGraph.mem_neighborFinset Gᶜ p v).mp hc')).2
       ((SimpleGraph.mem_neighborFinset G p v).mp (sub hin)))
-  obtain ⟨row, cap⟩ := front_context_row_constraints c hc i G f inj adj a ha I C dis ind
+  obtain ⟨row, cap⟩ := front_row_constraints_of_induced_bound G a M ha I C dis ind bound
   have charge := cover_pivot_subset_charge G p rfl hd I sub
   dsimp only at charge row cap
   refine ⟨?_, cap⟩
-  change C.card - frontMaxOrder (a - I.card) ≤ _
+  dsimp only [C] at row ⊢
   omega
 
 end EG617

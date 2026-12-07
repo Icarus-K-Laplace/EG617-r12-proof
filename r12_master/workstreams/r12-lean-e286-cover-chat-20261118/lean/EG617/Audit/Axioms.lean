@@ -518,5 +518,6 @@ public import EG617
 #print axioms EG617.exists_colorGraph_card_edgeFinset_le_870
 #print axioms EG617.inducedColorGraph_compl_cliqueFree
 #print axioms EG617.tau12_le_colorEdgeCount
-#print axioms EG617.front_context_row_constraints
-#print axioms EG617.front_context_pivot_constraints
+#print axioms EG617.front_row_constraints_of_induced_bound
+#print axioms EG617.front_pivot_constraints_of_induced_bound
+#print axioms EG617.front_row_capacity_of_induced_bound
