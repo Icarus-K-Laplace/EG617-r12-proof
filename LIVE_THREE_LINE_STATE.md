@@ -1,4 +1,4 @@
-# Live research state — 2026-10-31
+# Live research state — 2026-12-08
 
 ## Fixed-r12 result
 
@@ -6,7 +6,7 @@
 
 The independent AI-assisted audit at commit `09a88cc4fe1e2cf1f3a87475d6484f681910b23e` reports `CERTIFICATION = PASS` for that exact proof snapshot.
 
-This is an informal mathematical proof with finite computational verification. It is not Lean/Coq formalization, external human peer review, or journal acceptance.
+The fixed-r12 root theorem is now formalized in Lean 4 at source commit 144a197af947420a0ef57d2bfe0866abe2d67d0f. The audited transitive axioms are propext, Classical.choice, and Quot.sound. The final source export and final ZIP each passed clean Linux validation; an independent replay recomputed all 1,752 recurrence entries and 144 outer-stop comparisons. This formalization covers the root theorem, not every sentence of the manuscript. External human specialist review and journal peer review remain pending.
 
 ## Fixed-r12 proof path
 
@@ -32,14 +32,15 @@ See `PUBLICATION/PROOF_STATUS.md`, `PUBLICATION/WORKSTREAM_INDEX.md` and the pin
 
 ## Workstreams and history
 
-All 44 remote branches in the inventory are preserved. The integrated proof and certification are separate immutable source branches. Q32 (285 edges) and Q33 (284 edges) remain distinct contracts. Historical E407/E408, support, witness and general-r workstreams are retained for provenance.
+The 44-branch count below is the historical 2026-10-31 inventory, not the current branch count. The repository is now public. The integrated proof, independent certification, and final Lean audit are pinned on separate immutable source branches. Q32 (285 edges) and Q33 (284 edges) remain distinct contracts. Historical E407/E408, support, witness and general-r workstreams are retained for provenance.
 
 ## Open items outside the fixed-r12 theorem
 
 - General-r Erdős–Gyárfás conjecture.
 - Abstract uncolored high-energy $R(4,49)$ layers E333–E340.
-- Lean 4/Mathlib formalization.
 - External human mathematical review and journal peer review.
-- Preprint publication and DOI assignment.
+- Full manuscript line-by-line formalization is not claimed.
+- Zenodo v1 is published (10.5281/zenodo.23856032); v2 is being prepared and has no DOI yet.
+- arXiv preprint submission has not occurred.
 
 The abstract high-energy $R(4,49)$ problem is not a hidden dependency: the integrated proof excludes the contextual $R(4,49)$ object inside the original full-color setting.
