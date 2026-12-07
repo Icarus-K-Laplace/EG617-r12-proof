@@ -1,0 +1,322 @@
+\section{The 286-edge equality obstruction}
+\label{sec:equality}
+
+This section classifies cores with exactly $286$ edges and total degree excess eight. The subsequent floor applies to each genuine $47$-vertex pivot core. A $287$-edge core has total excess ten when measured from degree twelve; the equality classification is never applied to that core.
+
+\begin{lemma}[Private-neighbor decomposition from a regular independent four-set]
+\label{lem:private-neighbor-decomposition-e286}
+Let $H$ be a simple graph on $47$ vertices with
+$\alpha(H)\leq4$ and $\omega(H)\leq11$. Suppose
+$I=\{s_0,s_1,s_2,s_3\}$ is an independent set and
+$d_H(s_i)=12$ for every $i$. For $v\notin I$, write
+$S(v)=N_H(v)\cap I$, and define
+\[
+P_i=\{v\in V(H)\setminus I:S(v)=\{s_i\}\},\qquad
+Z=\{v\in V(H)\setminus I:|S(v)|\geq2\}.
+\]
+Put $h=|Z|$ and $d_i=|N_H(s_i)\cap Z|$. Then each
+\[
+K_i=\{s_i\}\cup P_i
+\]
+is a clique, and
+\[
+|K_i|=13-d_i,\qquad
+\sum_{i=0}^3d_i=h+5,\qquad 3\leq h\leq5.
+\]
+Consequently, up to order, the clique-size patterns are
+\[
+(11,11,11,11),\quad (10,11,11,11),\quad
+(9,11,11,11),\quad (10,10,11,11).
+\]
+No hypothesis on $e(H)$ is needed for this decomposition.
+\end{lemma}
+
+\begin{proof}
+Since $\alpha(H)\leq4$, every vertex outside $I$ has at least one
+neighbor in $I$. As $I$ is independent, the $48$ incidences from $I$
+to $V(H)\setminus I$ are distributed over $43$ outside vertices, so
+\[
+\sum_{v\notin I}\bigl(|S(v)|-1\bigr)=48-43=5.
+\]
+If $u,v\in P_i$ were nonadjacent, then
+$\{u,v\}\cup(I\setminus\{s_i\})$ would be an independent five-set.
+Thus $K_i$ is a clique.
+
+The twelve neighbors of $s_i$ lie outside $I$ and are partitioned
+between $P_i$ and $N_H(s_i)\cap Z$. Hence
+$|P_i|=12-d_i$ and $|K_i|=13-d_i$. Since $\omega(H)\leq11$,
+we have $d_i\geq2$. Moreover,
+\[
+\sum_{i=0}^3d_i
+=\sum_{z\in Z}|S(z)|
+=h+\sum_{z\in Z}(|S(z)|-1)
+=h+5.
+\]
+Every $z\in Z$ contributes at least one to the surplus five, so
+$h\leq5$. On the other hand, $\sum_i d_i\geq8$, whence
+$h+5\geq8$ and $h\geq3$.
+
+For $h=3$, the four integers $d_i\geq2$ sum to $8$, so all are $2$.
+For $h=4$, they sum to $9$, giving $(3,2,2,2)$.
+For $h=5$, they sum to $10$, giving either $(4,2,2,2)$ or
+$(3,3,2,2)$. Translating via $|K_i|=13-d_i$ gives the four
+listed clique-size patterns.
+\end{proof}
+
+\begin{theorem}[The $286$-edge boundary]
+\label{thm:E286}
+There is no simple graph $H$ satisfying
+\[
+|V(H)|=47,\quad e(H)=286,\quad
+\delta(H)\geq12,\quad\alpha(H)\leq4,\quad\omega(H)\leq11.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $\epsilon(v)=d_H(v)-12\geq0$. Then
+\[
+T=\sum_v\epsilon(v)=2e(H)-564=8.
+\]
+At most eight vertices have positive excess, so the set $X$ of degree-$12$ vertices has size at least $39$. The induced graph $H[X]$ has maximum degree at most $12$ and contains no $K_{13}$, since $\omega(H)\leq11$. By Brooks' theorem \citep{Brooks1941}, every connected component of $H[X]$ is $12$-colorable: a component of maximum degree below $12$ is greedily $12$-colorable, while a component of maximum degree $12$ is neither complete nor an odd cycle and hence has chromatic number at most $12$. Using the same palette for all components, $H[X]$ has a proper $12$-coloring. One color class therefore has at least
+\[
+\left\lceil\frac{|X|}{12}\right\rceil\geq
+\left\lceil\frac{39}{12}\right\rceil=4
+\]
+vertices. Thus there is an independent degree-$12$ four-set $I=\{s_0,s_1,s_2,s_3\}$. Applying \cref{lem:private-neighbor-decomposition-e286} gives four cliques $K_i$ and an exceptional set $Z$ with $3\leq h=|Z|\leq5$, $\sum_i d_i=h+5$, and clique-size patterns
+\[
+11,11,11,11;\quad 10,11,11,11;\quad
+9,11,11,11;\quad 10,10,11,11.
+\]
+The support multisets, up to relabeling, are exactly
+\[
+\begin{array}{c|c|l}
+h&\text{clique sizes}&\text{support multiset}\\ \hline
+3&11,11,11,11&
+\{0123,01,23\},\ \{01,023,123\}\\
+4&10,11,11,11&
+\{01,01,023,23\},\
+\{01,012,03,23\},\
+\{01,02,03,123\}\\
+5&9,11,11,11&
+\{01,01,02,03,23\}\\
+5&10,10,11,11&
+P=\{01,02,02,13,13\},\\
+&&D=\{01,02,03,12,13\},\\
+&&B=\{01,01,02,13,23\},\\
+&&C=\{01,01,01,23,23\}.
+\end{array}
+\]
+There are ten support orbits in total. Their exhaustiveness follows directly from the incidence constraints. For $h=3$, the support sizes are either $4,2,2$ or $3,3,2$. In the first case the two pairs must be complementary; in the second the pair must join the two labels omitted by the triples. Each gives one orbit. For $h=4$, there is one triple support and three pair supports. The three pairs form a loopless multigraph on four labels in which every label has positive degree and the label omitted by the triple has degree at least two. With three edges, its underlying multigraph is either a three-edge star, a three-edge path, or a doubled edge disjoint from a single edge; the distinguished omitted label is respectively the center, an internal vertex, or an endpoint of the doubled edge. These are exactly the three listed orbits. For $h=5$, all supports are pairs, so they form a loopless five-edge multigraph with minimum degree at least two. Its degree sequence is either $(4,2,2,2)$ or $(3,3,2,2)$. The first has the unique form $\{01,01,02,03,23\}$. For degree sequence $(3,3,2,2)$, let $u,v$ be the degree-three vertices and let $x,y$ be the degree-two vertices. Multiplicity $0$ is impossible, since $u$ and $v$ would require six incidences across only five edges. If the multiplicity of $uv$ is $1$, the remaining multigraph is $2$-regular on four labels, hence a $4$-cycle or two doubled disjoint edges. If the multiplicity is $2$, the remaining edges are one edge from each of $u,v$ to a low vertex, together with $xy$. If the multiplicity is $3$, the remaining two edges form a double edge $xy$. These are exactly $D,P,B,C$, respectively. This gives exactly $P,D,B,C$ in the table.
+
+\subsection*{Common-neighborhood capacity at total excess eight}
+
+For a nonedge $uv$, write $c(u,v)=|N(u)\cap N(v)|$. The common antineighborhood has size
+\[
+21+c(u,v)-\epsilon(u)-\epsilon(v).
+\]
+A $25$-set with independence number at most $2$ would have at least $155$ target edges, by the $n=25,r=2$ second-Tur\'an bound from Kang--Pikhurko, whereas the degree sum gives at most
+\[
+\frac{25\cdot12+8}{2}=154.
+\]
+Thus no such $25$-set exists, and
+\begin{equation}
+uv\notin E(H)\quad\Longrightarrow\quad
+c(u,v)\leq3+\epsilon(u)+\epsilon(v)\leq11.
+\label{eq:common-excess-8}
+\end{equation}
+The final bound $11$, not the stronger bound $9$ available at total excess six, is the one used here. Two exterior vertices completing the same $K_{10}$ must be nonadjacent (otherwise they create a $K_{12}$), so their combined excess is at least $7$ by \eqref{eq:common-excess-8}. Two nonadjacent vertices completing a $K_9$ similarly require combined excess at least $6$.
+
+\subsection*{Blockers and scalar inequalities}
+
+If $z\in Z$ has support exactly $\{i,j\}$, let
+\[
+A=K_i\setminus N(z),\quad B=K_j\setminus N(z),\quad
+a=|A|,\quad b=|B|.
+\]
+Every $A$--$B$ pair is an edge, since otherwise its endpoints, $z$, and the other two seeds form an independent five-set.
+
+The following scalar inequalities are obtained by charging the support point and the two missing cliques. For positive integers $a,b$:
+\begin{align}
+f_{11}(a,b)&=
+\max(0,10-a-b)+a\max(0,b-2)+b\max(0,a-2)\geq6,\label{eq:f11}\\
+f_{10,11}(a,b)&=
+\max(0,9-a-b)+a\max(0,b-3)+b\max(0,a-2)\geq4,\label{eq:f1011}\\
+f_{9,11}(a,b)&=
+\max(0,8-a-b)+a\max(0,b-4)+b\max(0,a-2)\geq2,\label{eq:f911}\\
+f_{10,10}(a,b)&=
+\max(0,8-a-b)+a\max(0,b-3)+b\max(0,a-3)\geq2.\label{eq:f1010}
+\end{align}
+The last three minima are unique at $(2,3)$, $(2,4)$, and $(3,3)$, respectively, and all excess at equality lies on the support point. These inequalities follow by splitting according to whether each variable is below or above its corresponding threshold.
+
+If $f_{11}(a,b)\leq8$, then $\min(a,b)\leq2$, and if one side has size $2$ the other has size at most $4$. The support point and the smaller-missing-side clique alone carry at least
+\begin{equation}
+\max(0,10-a-b)+a\max(0,b-2)\geq6
+\label{eq:small-side-six}
+\end{equation}
+units of excess (after ordering the sides appropriately). This concentrated charge is useful even when other blockers share vertices.
+
+We also need three simultaneous-incidence bounds. For three star pairs on a $K_{10}$ and three distinct $K_{11}$ leaves,
+\begin{equation}
+\max(0,9-a-b)+a(b-1)+b\max(0,a-2)\geq6.
+\label{eq:star-three}
+\end{equation}
+For two mixed $K_9$--$K_{11}$ pairs with two additional points completing the $K_9$,
+\begin{equation}
+\max(0,8-a-b)+a(b-1)+b\max(0,a-2)\geq5.
+\label{eq:two-mixed-K9}
+\end{equation}
+For a mixed $K_{10}$--$K_{11}$ pair with one additional vertex completing its $K_{10}$, or in the corresponding diamond accounting,
+\begin{equation}
+\max(0,9-a-b)+a\max(0,b-2)+b\max(0,a-2)\geq5.
+\label{eq:mixed-diamond}
+\end{equation}
+The exact minima and equality cases are:
+\[
+\begin{array}{c|c|c}
+\text{function}&\text{minimum}&\text{equality parameters}\\ \hline
+f_{11}&6&(a,b)=(2,2)\\
+f_{10,11}&4&(a,b)=(2,3)\\
+f_{9,11}&2&(a,b)=(2,4)\\
+f_{10,10}&2&(a,b)=(3,3)\\
+\eqref{eq:star-three}&6&b=1,\ 2\leq a\leq8\\
+\eqref{eq:two-mixed-K9}&5&b=1,\ 2\leq a\leq7\\
+\eqref{eq:mixed-diamond}&5&(a,b)=(2,2).
+\end{array}
+\]
+A complete positive-integer case split for all seven minima, including the equality intervals, is given in \path{supplement/root/frozen/eq286/SCALAR_BLOCKER_MINIMA.md}. The independent verifier separately checks the minima over the full finite ranges allowed by the clique sizes. For \eqref{eq:two-mixed-K9}, the two additional points are the two fixed $K_9$-completers; the term $a(b-1)$ is obtained by charging the shared $K_9$ center simultaneously across the two mixed points. If one mixed point itself completes $K_9$, the same lower bound for the other point only becomes stronger.
+
+\paragraph{Shared-leaf accounting.}
+If a $K_{11}$ meets two support points whose opposite missing sets lie in different cliques and have sizes $a,b\geq0$, the two forced-neighbor sets are disjoint. A vertex missing only the first support point is adjacent to the second one, so its degree is at least $11+a$ and its excess is at least $\max(0,a-1)\geq\max(0,a-2)$; the symmetric statement holds if it misses only the second. A vertex missing both has degree at least $10+a+b$, so its excess is at least
+\[
+\max(0,a+b-2)=\max(0,(a-1)+(b-1))
+\geq\max(0,a-2)+\max(0,b-2).
+\]
+Thus, in every overlap pattern, the vertex's single excess pays the sum of the two prescribed contributions. Summing over the shared $K_{11}$ proves that the two blocker charges are additive, without counting a vertex's excess twice.
+
+\paragraph{Shared-center accounting on a $K_{10}$.}
+Suppose two support points $x,y$ are incident with the same $K_{10}$, have distinct $K_{11}$ leaves, and neither completes the $K_{10}$. Write
+\[
+A_x=K\setminus N(x),\quad B_x=L_x\setminus N(x),\qquad
+A_y=K\setminus N(y),\quad B_y=L_y\setminus N(y),
+\]
+with sizes $a_x,b_x,a_y,b_y$. Both $B_x,B_y$ are nonempty, and the blocker property gives $A_x\times B_x$ and $A_y\times B_y$ as complete bipartite pairs. For $v\in K$:
+- if $v\in A_x\setminus A_y$, it is adjacent to $y$ and every vertex of $B_x$, so $\epsilon(v)\geq\max(0,b_x-2)\geq\max(0,b_x-3)$;
+- if $v\in A_y\setminus A_x$, the symmetric bound holds;
+- if $v\in A_x\cap A_y$, it is adjacent to the disjoint sets $B_x,B_y$, so
+\[
+\epsilon(v)\geq\max(0,b_x+b_y-3)
+\geq\max(0,b_x-3)+\max(0,b_y-3).
+\]
+Summing pointwise over $K$ gives
+\[
+\sum_{v\in K}\epsilon(v)\geq
+a_x\max(0,b_x-3)+a_y\max(0,b_y-3).
+\]
+Together with $\epsilon(x)\geq\max(0,9-a_x-b_x)$, the analogous bound for $y$, and
+\[
+\sum_{w\in B_x}\epsilon(w)\geq b_x\max(0,a_x-2),\qquad
+\sum_{w\in B_y}\epsilon(w)\geq b_y\max(0,a_y-2),
+\]
+this makes the two $f_{10,11}$ charges additive on the shared $K_{10}$.
+
+If exactly one of $x,y$ completes $K$, say $x$, then the other point $y$ has nonempty missing sets $A_y,B_y$. Every vertex of $A_y$ is adjacent to $x$ and to all of $B_y$, while every vertex of $B_y$ has all $a_y$ vertices of $A_y$ as neighbors. Hence the charge on $y,A_y,B_y$ is at least
+\[
+\max(0,9-a_y-b_y)+a_y\max(0,b_y-2)+b_y\max(0,a_y-2)\geq5.
+\]
+If both points complete $K$, they are nonadjacent and have the ten vertices of $K$ as common neighbors, so their combined excess is at least seven by \eqref{eq:common-excess-8}.
+
+\subsection*{A triple supported on three K11s}
+
+Suppose a point $z$ is supported on three $K_{11}$s and the total excess on $z$ and those three cliques is at most $2$. Let the three nonempty missing sets have sizes $a\leq b\leq c\leq10$. The local excess on $z$ and the three cliques is at most $2$, so $d(z)\leq14$ and $a+b+c\geq33-14=19$. Hence $b\geq5$ and $b+c\geq13$.
+
+Every vertex in these cliques has at most four neighbors outside its own clique, since its excess is at most two. Choose $x$ in the smallest missing set. After deleting its neighbors from the other two missing sets, both remaining parts are nonempty and their total size is at least $b+c-4\geq9$. They must be complete to each other, since otherwise $x$ and a nonadjacent pair extend with $z$ and the fourth seed to an independent five-set. One remaining part has size at least five, forcing a vertex in the other part to have at least five external neighbors, a contradiction. Thus the local excess on the triple and its three cliques is at least three.
+
+\subsection*{Eliminating the support orbits}
+
+For $h=3$, the support pattern $\{0123,01,23\}$ has two disjoint $K_{11}$ pair blockers and costs at least $12$. In the pattern $\{01,023,123\}$, order the two $K_{11}$ sides of the pair $01$ so that its smaller missing set is in $K_0$. The concentrated charge \eqref{eq:small-side-six} is then on the point $01$ and its missing vertices in $K_0$. Of the two triple points, use the one supported on $\{1,2,3\}$: its three-clique local charge is at least three by the preceding paragraph and is disjoint from the pair charge, since it uses only its own support point and $K_1,K_2,K_3$. Thus $T\geq9>8$.
+
+For $h=4$, consider first $\{01,01,023,23\}$. The incidence counts are $(d_0,d_1,d_2,d_3)=(3,2,2,2)$, so $(|K_0|,|K_1|,|K_2|,|K_3|)=(10,11,11,11)$. The $K_{11}$ pair $23$ costs at least six. For either $01$ point $z$, the missing set in $K_1$ is nonempty: otherwise $K_1\cup\{z\}$ is a forbidden $K_{12}$. Hence, if $z$ does not miss both supported cliques, it must be complete to $K_0$. If either $01$ point misses both cliques, its disjoint mixed blocker costs at least four, giving $T\geq10$. Otherwise both points, say $z,z'$, are complete to $K_0$. They are nonadjacent, since an edge $zz'$ would make $K_0\cup\{z,z'\}$ a $K_{12}$. Thus $c(z,z')\geq10$, and \eqref{eq:common-excess-8} gives $\epsilon(z)+\epsilon(z')\geq7$. These two excess charges are disjoint from the six-unit $23$ blocker, so $T\geq13>8$. In particular, the apparent opposite-completion case is impossible because no vertex can complete the $K_{11}$ clique $K_1$.
+
+For $\{01,012,03,23\}$, the pair $01$ must complete $K_0$, since otherwise its cost four is disjoint from the six-unit $23$ blocker. If $03$ also completes $K_0$, the two completing points cost at least seven, disjoint from the $23$ charge. Otherwise $03$ has positive missing sets; its missing vertices in $K_0$ have an additional neighbor at the completing $01$ point, so \eqref{eq:mixed-diamond} gives a five-unit charge. Shared-leaf accounting on $K_3$ makes this additive to the $23$ blocker, again exceeding eight.
+
+For the star pattern $\{01,02,03,123\}$, write $x_i$ for the point supported on $\{0,i\}$, and put
+\[
+A_i=K_0\setminus N(x_i),\quad B_i=K_i\setminus N(x_i),\quad
+a_i=|A_i|,\quad b_i=|B_i| \qquad (i=1,2,3).
+\]
+Each $b_i\geq1$, since $K_i$ is a $K_{11}$ and $x_i$ cannot complete it. The blocker property gives every edge between $A_i$ and $B_i$. For $v\in K_0$, let $S(v)=\{i:v\in A_i\}$. It has nine neighbors inside $K_0$, is adjacent to the $3-|S(v)|$ points $x_i$ for which $v\notin A_i$, and is adjacent to every $B_i$ with $i\in S(v)$. The sets $B_i$ lie in distinct leaf cliques. Consequently
+\[
+d(v)\geq9+3-|S(v)|+\sum_{i\in S(v)}b_i
+=12+\sum_{i\in S(v)}(b_i-1).
+\]
+Summing over $K_0$ yields
+\[
+\sum_{v\in K_0}\epsilon(v)\geq\sum_{i=1}^3a_i(b_i-1).
+\]
+Also $d(x_i)\geq21-a_i-b_i$, while every vertex of $B_i$ has at least $10+a_i$ neighbors. These vertex sets are disjoint across the three types of charges, so
+\[
+T\geq\sum_{i=1}^3
+\left[
+\max(0,9-a_i-b_i)+a_i(b_i-1)+b_i\max(0,a_i-2)
+\right].
+\]
+For positive integers $a,b$, the summand is at least six: if $a=1$ it is at least seven; if $a=2$ it is at least six; if $a\geq3,b=1$ it is at least six; and if $a\geq3,b\geq2$, then $a(b-1)\geq a$ and $b(a-2)\geq b$, making the summand at least nine. Thus two or more nonempty $A_i$ would force $T\geq12$, impossible. This proves that at most one pair point can have a positive missing set in $K_0$.
+
+If exactly one $A_i$ is nonempty, its summand costs at least six. The other two points complete $K_0$; they must be nonadjacent, and their ten common neighbors in $K_0$ force their combined excess to be at least seven by \eqref{eq:common-excess-8}. These two point charges are disjoint from the six-unit charge above, so $T\geq13$. If no $A_i$ is nonempty, all three points complete $K_0$ and are pairwise nonadjacent. Each pair has combined excess at least seven; summing the three pair inequalities gives total excess at least eleven. All cases contradict $T=8$.
+
+For $h=5$ with clique sizes $(9,11,11,11)$, the supports are $\{01,01,02,03,23\}$. The $K_{11}$ pair $23$ costs six, leaving at most two units on the other support points and clique vertices. The small-budget double-pair lemma below forces both $01$ points to complete $K_0=K_9$.
+
+Write $x_2,x_3$ for the points supported on $02,03$, and let $A_i=K_0\setminus N(x_i)$, $B_i=K_i\setminus N(x_i)$, with sizes $a_i,b_i$. Both $b_i$ are positive. If both $A_2,A_3$ were nonempty, then for $v\in K_0$, with $S(v)=\{i\in\{2,3\}:v\in A_i\}$, the two completing $01$ points, the other mixed point when $v\notin A_i$, and the blocker edges $A_i\times B_i$ give
+\[
+d(v)\geq8+2+(2-|S(v)|)+\sum_{i\in S(v)}b_i
+=12+\sum_{i\in S(v)}(b_i-1).
+\]
+Thus $\sum_{K_0}\epsilon\geq a_2(b_2-1)+a_3(b_3-1)$. The support-point and leaf-missing-set charges are disjoint, and give
+\[
+T\geq\sum_{i=2}^3\left[
+\max(0,8-a_i-b_i)+a_i(b_i-1)+b_i\max(0,a_i-2)
+\right].
+\]
+Each nonempty $A_i$ contributes at least five by \eqref{eq:two-mixed-K9}; hence two nonempty sets would force $T\geq10$, impossible. Therefore at most one of $A_2,A_3$ is nonempty.
+
+If exactly one is nonempty, the other mixed point also completes $K_0$. The two $01$ points and this other mixed point are three further $K_0$-completers, so \eqref{eq:two-mixed-K9} charges at least five on the noncompleting point and its missing sets. This charge is additive to the six-unit $23$ blocker: the only shared clique is the corresponding $K_i$, where the two opposite missing sets lie in the distinct cliques $K_0$ and $K_j$. At a vertex missing both support points, the forced neighbors from those two opposite missing sets are disjoint, and
+\[
+\max(0,(a-1)+(c-1))\geq\max(0,a-2)+\max(0,c-2);
+\]
+at a vertex missing only one point, the other support-point adjacency supplies the additional baseline neighbor. Thus $T\geq5+6>8$.
+
+If neither $A_2$ nor $A_3$ is nonempty, all four points $01,01,02,03$ complete $K_9$. The $23$ blocker leaves at most two excess units on these four points. Any nonadjacent pair among them has at least nine common neighbors in $K_9$, so \eqref{eq:common-excess-8} would require at least six excess units on that pair. Hence all four points would have to be pairwise adjacent, making a $K_{13}$ with $K_9$, impossible.
+
+For clique sizes $(10,10,11,11)$, the four support patterns are $P,D,B,C$ from the table. Pattern $P$ is eliminated as follows. Each doubled mixed pair contains a noncompleting point: if both points in one pair completed its $K_{10}$, they would be nonadjacent and their ten common neighbors would force combined excess at least seven; the other doubled pair costs at least four if it has a noncompleting point, or at least seven if both complete its $K_{10}$. These charges are disjoint, so this would already exceed eight. Choose one noncompleting point from each doubled pair. Their $f_{10,11}$ blockers are disjoint (they use $K_0,K_2$ and $K_1,K_3$, respectively) and cost at least $4+4=8$. Equality forces missing-set sizes $(2,3)$ for each selected point, with all four units on each selected support point and zero excess on its missing-set vertices and companion. The companion in each doubled pair must complete its $K_{10}$, since it cannot complete the $K_{11}$ and cannot miss both cliques with zero excess. A missing vertex in the selected point's $K_{10}$ set then has at least $9+3+1=13$ neighbors, contradiction.
+
+For pattern $D$, at each clique vertex the pointwise shared-incidence inequality above controls all missing sets before summation. Consider either $K_{10}$ and its two incident mixed points. If both complete this $K_{10}$, they are nonadjacent and their ten common neighbors force combined excess at least seven. If exactly one completes it, the other noncompleting point has an additional $K_{10}$-completer, so the mixed-diamond inequality \eqref{eq:mixed-diamond} charges at least five. If neither completes it, each has a positive missing set on this $K_{10}$ and a positive missing set in its $K_{11}$; the $f_{10,11}\geq4$ charges add by the pointwise shared-incidence inequality, giving at least eight. Thus each $K_{10}$ contributes at least five. The contributions from the two $K_{10}$s are additive on the shared $K_{11}$ leaves by the shared-leaf inequality, since their opposite missing sets lie in the distinct cliques $K_0,K_1$. Hence $T\geq5+5=10>8$, and $D$ is impossible.
+
+For pattern $B=\{01,01,02,13,23\}$, the $K_{11}$ pair $23$ costs six. The doubled $10$--$10$ pair $01$ has local budget at most two, so the small-budget double-pair lemma forces its points to complete opposite $K_{10}$s. The mixed point $02$ either misses $K_0$, in which case its missing vertices in $K_0$ have the additional neighbor at the $01$ point completing $K_0$. The mixed-diamond inequality \eqref{eq:mixed-diamond} and shared-leaf accounting on $K_2$ then combine its five-unit charge with the six-unit $23$ charge. Or $02$ completes $K_0$, in which case it and the $01$ completer cost at least seven, disjoint from the $23$ charge. Both alternatives contradict $T\leq8$.
+
+Pattern $C=\{01,01,01,23,23\}$ contains two points on the same $K_{11}$ pair $23$ and is eliminated by the subsequent dedicated $K_{11}$--$K_{11}$ pair analysis. The full disjoint-charge arguments for patterns $P$ and $B$, including the zero-excess equality case in $P$ and the shared-leaf additivity in $B$, are written out in \path{supplement/root/frozen/eq286/H5_P_AND_B_RESOLUTION.md}.
+
+\paragraph{Small-budget double-pair lemma.}
+Two points supported on the same $K_9$--$K_{11}$ or $K_{10}$--$K_{10}$ pair cannot have total excess at most two on the two cliques and the two points. No point can miss both cliques: the corresponding scalar charge would be two at its unique minimum, placing all excess on that point and zero on both cliques and its companion. The companion must then complete at least one clique. A missing vertex in the first point's completed clique has internal neighbors, the forced opposite missing set, and the completing companion, giving degree at least $13$ (for $9/11$ the count is $8+4+1$, and for $10/10$ it is $9+3+1$), a contradiction. Thus in the $9/11$ case both points complete the $K_9$; in the $10/10$ case they complete opposite $K_{10}$s.
+
+It remains to exclude two points on the same $K_{11}$--$K_{11}$ pair. Let their missing sets be $A,B$ and $A',B'$ in the two cliques, with sizes $a,b,a',b'$. Each point has $f_{11}\leq8$, so its missing sets have a side of size at most two; a size-two side forces the opposite size at most four. If the small sides are opposite, \eqref{eq:small-side-six} gives two disjoint six-unit charges. Otherwise relabel so $a,a'\leq2$ and $a\leq a'$.
+
+If $a=a'=2$, the first point and its small-side clique cost at least six, while the second point has excess at least $10-2-b'\geq4$, for total at least ten. If $a=1,a'=2$ and $A,A'$ are disjoint, the vertex in $A$ sees the second support point and all of $B$, so its excess together with the first support point is at least eight; the second support point contributes at least four more. If $a=1,a'=2$ and $A\subseteq A'$, let $x$ be the common vertex and $y$ the other vertex of $A'$. The union $B\cup B'$ forces excess at least seven on $x$ and the first support point; $y$ sees the first support point and $B'$, forcing at least seven on $y$ and the second support point. These four charged vertices are distinct.
+
+If $a=a'=1$ and $A,A'$ are distinct, each missing vertex sees the other support point and its own opposite missing set, giving two disjoint charges of at least eight. If $A=A'=\{x\}$, the two support points cannot be adjacent, since they share ten neighbors in the first clique and would form a $K_{12}$. Let $B_0=|B\cup B'|$. Their common neighborhood has at least $21-B_0$ vertices, so \eqref{eq:common-excess-8} forces
+\[
+\epsilon(z)+\epsilon(z')\geq18-B_0.
+\]
+The vertex $x$ has excess at least $\max(0,B_0-2)$, giving total excess at least $16$. All cases exceed eight. A standalone case-by-case version of this same-pair obstruction, with the disjoint charge sets identified explicitly, is provided in \path{supplement/root/frozen/eq286/SAME_K11_PAIR_OBSTRUCTION.md}.
+
+This eliminates every support orbit and proves \cref{thm:E286}.
+\end{proof}
+
+\begin{corollary}[The $47$-vertex hereditary floor]
+\label{cor:floor47}
+Every $J\in\mathcal R(4,47)$ has at least $287$ edges.
+\end{corollary}
+
+\begin{proof}
+If $e(J)\leq286$, then \cref{lem:gate47} gives $\delta(J)\geq12$. Theorem~\ref{thm:low-edge} excludes $e(J)\leq285$, and \cref{thm:E286} excludes equality at $286$. Hence $e(J)\geq287$.
+\end{proof}
+

@@ -1,4 +1,6 @@
-# Preliminary repository security scan — 2026-10-31
+# Preliminary repository security scan — historical snapshot from 2026-10-31
+
+> **Historical limitation:** this scan was performed while the repository was Private. GitHub API confirmed on 2026-12-08 that the repository is now Public. This preliminary scan is not a current security clearance and must not be used to imply that a full-history review has passed.
 
 ## Repository state
 
@@ -31,6 +33,6 @@ This is **not** a full public-release security clearance. GitHub code search is 
 
 Before changing repository visibility to Public, run a dedicated full-history secret scanner (for example, Gitleaks or TruffleHog) over a mirror clone containing all refs and tags, review every finding, rotate any credential ever exposed, and obtain collaborator/licensing approval.
 
-**Current decision: NOT CLEARED FOR PUBLIC VISIBILITY.**
+**Decision at scan time (2026-10-31): NOT CLEARED FOR PUBLIC VISIBILITY.** The full-history security, privacy, and licensing review remains open.
 
 No repository visibility, history, branch or release setting was changed during this preliminary scan.

@@ -1,4 +1,4 @@
-# Canonical state — 2026-10-31
+# Canonical state — 2026-12-08
 
 ## Fixed-r12 theorem
 
@@ -31,18 +31,22 @@ Read `PUBLICATION/PROOF_STATUS.md` and `PUBLICATION/WORKSTREAM_INDEX.md` for exa
 
 The complete proof is in the pinned integration branch, not reconstructed by reading the historical local workstreams in isolation.
 
+## Lean 4 formalization update — 2026-12-07
+
+The fixed-r12 root theorem is now formalized in Lean 4. The audited theorem is EG617.eg617_r12 at proof-source commit 144a197af947420a0ef57d2bfe0866abe2d67d0f. The root theorem's audited transitive axioms are propext, Classical.choice, and Quot.sound. Two clean Linux validations cover a fixed source export and the final ZIP; an independent replay recomputed all 1,752 recurrence entries and 144 outer-stop comparisons. See audit-final/FINAL_AUDIT.md at delivery commit 81ca1023751a3961f2abf69d100e4b7d03162522.
+
 ## Certification boundary
 
-The independent audit is AI-assisted and informal. It includes analytic derivations, finite replay, provenance checks and a 58-obligation matrix. It is not Lean/Coq formalization, external human peer review, or journal acceptance.
+The earlier independent audit is AI-assisted and informal. It includes analytic derivations, finite replay, provenance checks and a 58-obligation matrix. It is not itself a proof-assistant certificate or external human peer review. The separate Lean formalization certifies the fixed-r12 root theorem only; the full manuscript is not claimed to be line-by-line formalized. Journal peer review and acceptance remain pending.
 
 ## Open items outside the fixed-r12 theorem
 
 - Abstract uncolored high-energy $R(4,49)$ layers E333–E340 remain outside the scope of this theorem and are not claimed solved.
 - The general Erdős–Gyárfás conjecture for all $r$ remains open.
-- Lean 4/Mathlib formalization remains future work.
+- Full manuscript line-by-line formalization is not claimed; the fixed-r12 Lean root theorem is formalized and audited.
 - External human specialist review and journal peer review remain future work.
-- Preprint and journal submission have not yet occurred.
+- Zenodo v1 was published on 2026-11-01 (version DOI 10.5281/zenodo.23856032); v2 is being prepared but is not yet published. No arXiv identifier or journal acceptance is claimed.
 
 ## Repository state
 
-The old Global Root and historical workstream branches are preserved. The integrated proof is a separate frozen source; the independent certification PR is open and draft. The publication-preparation branch is documentation-only and does not silently promote or merge the historical root.
+The repository is Public. The final independent Lean/audit delivery is preserved at commit 81ca1023751a3961f2abf69d100e4b7d03162522 on workstream/r12-final-independent-audit-144a197a-20261207. The v2 publication-preparation work is isolated on workstream/r12-v2-release-prep-20261208 and PR #3; it has not been merged or published to Zenodo. Historical branches remain preserved for provenance.

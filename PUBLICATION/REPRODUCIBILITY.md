@@ -1,52 +1,56 @@
 # Reproducibility and verification
 
-## Frozen source objects
+## A. Lean 4 root theorem — audited release package
 
-- Integrated proof: `c5f05f5868ed4d1347dc6d16f9d5b5be230ac7e2`
-- Independent certification: `09a88cc4fe1e2cf1f3a87475d6484f681910b23e`
+The final audited delivery is pinned at commit **81ca1023751a3961f2abf69d100e4b7d03162522**; the Lean proof source is pinned at **144a197af947420a0ef57d2bfe0866abe2d67d0f**.
 
-Use a full clone of the repository so Git object provenance checks can access the pinned source commits.
+Download the exact archive:
 
-## Independent certification replay
+**audit-final/EG617_r12_Lean_Verified_144a197af947420a0ef57d2bfe0866abe2d67d0f.zip**
 
-The certification report records Python 3.12.14 and the standard library only.
+Verify its SHA-256 before extraction:
 
-From the repository root, after checking out the certification commit or its branch:
+    cd audit-final
+    sha256sum -c EG617_r12_Lean_Verified_144a197af947420a0ef57d2bfe0866abe2d67d0f.zip.sha256
+    mkdir -p /tmp/eg617-r12-lean
+    unzip EG617_r12_Lean_Verified_144a197af947420a0ef57d2bfe0866abe2d67d0f.zip -d /tmp/eg617-r12-lean
+    cd /tmp/eg617-r12-lean
+    bash verify.sh
 
-```bash
-python -B r12_master/workstreams/r12-final-certification-chat-20261031/INDEPENDENT_REPLAY.py
-```
+The audited environment used Lean 4.35.0, compiler commit **eb6cafb7290e8bd5f2937522d8d804f58f02bafc**, and Mathlib commit **56a005855ea17e0b0958f73ec801ae140b0a1679**. The archive contains its own verification entry point and dependency lock.
 
-The script computes its independent finite tables and checks the recorded certificates. It does not import the original verifier or reuse the original enumeration helper. It records the finite arrays, all 1,752 recurrence entries and all 144 outer stops. Runtime/environment fields may vary; compare mathematical arrays and state keys.
+The root theorem is **EG617.eg617_r12**. The audited transitive axioms are exactly **propext**, **Classical.choice**, and **Quot.sound**.
 
-The script's scope is not an exhaustive search over all 61-vertex graphs. It replays the bounded finite obligations after the analytic reductions and completeness mappings documented in the certification report.
+The final audit records two clean Linux validations: one from a fixed source export and one after extracting the final ZIP into a new temporary directory. It independently recomputes all 1,752 recurrence entries and 144 outer-stop comparisons.
 
-## Integrated verifier
+## B. Paper source and v2 build
 
-From a full clone with the integrated proof branch fetched:
+The v2 manuscript source is in **release-v2/paper/**. It differs from the 7 December audited manuscript only in publication metadata (author name and ORCID; no affiliation is listed). The mathematical text, references, sections, and paper-to-Lean map are copied from the audited source snapshot.
 
-```bash
-python -B r12_master/workstreams/astra-global-root-integration-chat-20261031/INDEPENDENT_VERIFIER.py
-```
+Build with TeX Live 2025:
 
-Read the corresponding `VERIFICATION_RESULT.json`, `FRONTEND_REPLAY.json`, `SHA256SUMS.txt`, and `SOURCE_MANIFEST.json`. The independent certification report explains precisely which checks are replayed and which graph searches are not rerun.
+    bash release-v2/build.sh
 
-## What a successful replay means
+The script creates **release-v2/dist/** with the rebuilt PDF, paper source ZIP, Lean proof archive, audit baseline archive, release note, and SHA-256 manifest. The corresponding GitHub Actions workflow runs this build in a pinned TeX Live 2025 container and uploads the candidate bundle as a workflow artifact.
 
-A successful run confirms the specified finite arithmetic/state checks and file provenance. It does not by itself prove the analytic reductions, replace human mathematical review, or create a Lean proof. The analytic derivations and the graph-to-state completeness arguments must be read in the frozen proof and certification documents.
+A successful manuscript build verifies document generation and metadata only; it does not certify the mathematics, replace the Lean proof, or constitute external peer review.
 
-## Suggested clean-checkout procedure
+## C. Historical informal-proof replay
 
-```bash
-git clone https://github.com/Icarus-K-Laplace/EG617-r12-proof.git
-cd EG617-r12-proof
-git fetch origin workstream/r12-final-certification-chat-20261031
-git checkout 09a88cc4fe1e2cf1f3a87475d6484f681910b23e
-python -B r12_master/workstreams/r12-final-certification-chat-20261031/INDEPENDENT_REPLAY.py
-```
+The earlier independent certification package can be replayed separately. It records Python 3.12.14 and the standard library only.
 
-If the repository is still private, the GitHub account must have access. After a public release, the same pinned commit remains the reproducibility target.
+From a full repository clone, after fetching the certification branch:
 
-## Provenance
+    git fetch origin workstream/r12-final-certification-chat-20261031
+    git checkout 09a88cc4fe1e2cf1f3a87475d6484f681910b23e
+    python -B r12_master/workstreams/r12-final-certification-chat-20261031/INDEPENDENT_REPLAY.py
 
-The integrated proof's `SOURCE_MANIFEST.json` records frozen source commits, paths and Git blob identities. The certification package records raw Git object checks and SHA256 manifests. Always cite the pinned commit rather than a moving branch head.
+The script recomputes its finite tables and checks the recorded certificates. It records the finite arrays, all 1,752 recurrence entries and all 144 outer stops. Runtime/environment fields may vary; compare mathematical arrays and state keys.
+
+The replay scope is not an exhaustive search over all 61-vertex graphs. It checks bounded finite obligations after the analytic reductions and completeness mappings documented in the certification report.
+
+## D. Trust boundary and interpretation
+
+A successful Lean build checks the formalized root theorem under the Lean kernel and pinned dependencies. The audit used the official Mathlib precompiled cache; it did not rebuild every dependency from source. The finite replay checks specified arithmetic/state obligations and provenance; it does not independently prove the analytic reductions. Read the fixed proof, audit report, and paper-to-Lean map for exact scope.
+
+External human specialist review and journal peer review remain pending.

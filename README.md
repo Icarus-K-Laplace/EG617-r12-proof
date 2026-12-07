@@ -1,70 +1,64 @@
 # EG617-R12 — The Twelve-Color Case of Erdős Problem 617
 
-> **STATUS: PROVED — fixed parameter $r=12$, by an informal mathematical proof with finite computational verification and an independent AI-assisted certification PASS.**
+> **Status: the fixed \(r=12\) theorem is proved in the pinned mathematical argument and the root theorem is formalized in Lean 4.** The final independent build and archive audit passed. External human specialist review remains pending.
 
 ## Main theorem
 
-**Theorem.** There is no edge-coloring
+There is no edge-coloring
 \[
 c:E(K_{145})\longrightarrow\{1,2,\ldots,12\}
 \]
-such that every 13-vertex subset of $K_{145}$ contains an edge of every one of the 12 colors.
+such that every 13-vertex subset of \(K_{145}\) contains an edge of every one of the 12 colors.
 
-Equivalently, every 12-edge-coloring of $K_{145}$ has a 13-vertex subset whose induced edges omit at least one color.
+Equivalently, every 12-edge-coloring of \(K_{145}\) has a 13-vertex subset whose induced edges omit at least one color.
 
-This proves the fixed $r=12$ case of the Erdős–Gyárfás balanced-coloring conjecture.
+This establishes the fixed \(r=12\) case of the Erdős–Gyárfás balanced-coloring conjecture. **It does not solve the conjecture for all \(r\geq3\).**
 
-**Scope:** This repository claims the fixed $r=12$ instance only. It does not claim that the full conjecture for all $r\ge3$ is solved.
+## Current verified proof package
 
-## Start here
+The final audit snapshot is pinned at commit [81ca1023751a3961f2abf69d100e4b7d03162522](https://github.com/Icarus-K-Laplace/EG617-r12-proof/tree/81ca1023751a3961f2abf69d100e4b7d03162522).
 
-1. **Integrated proof:** [FINAL_GLOBAL_PROOF.md](https://github.com/Icarus-K-Laplace/EG617-r12-proof/blob/c5f05f5868ed4d1347dc6d16f9d5b5be230ac7e2/r12_master/workstreams/astra-global-root-integration-chat-20261031/FINAL_GLOBAL_PROOF.md)
-2. **Independent certification:** [FINAL_CERTIFICATION_REPORT.md](https://github.com/Icarus-K-Laplace/EG617-r12-proof/blob/09a88cc4fe1e2cf1f3a87475d6484f681910b23e/r12_master/workstreams/r12-final-certification-chat-20261031/FINAL_CERTIFICATION_REPORT.md)
-3. **Branch and workstream map:** [PUBLICATION/WORKSTREAM_INDEX.md](PUBLICATION/WORKSTREAM_INDEX.md)
-4. **Precise theorem status:** [PUBLICATION/PROOF_STATUS.md](PUBLICATION/PROOF_STATUS.md)
-5. **Reproducibility:** [PUBLICATION/REPRODUCIBILITY.md](PUBLICATION/REPRODUCIBILITY.md)
-6. **Public-release checklist:** [PUBLICATION/RELEASE_CHECKLIST.md](PUBLICATION/RELEASE_CHECKLIST.md)
-7. **Preliminary security scan:** [PUBLICATION/PRELIMINARY_SECURITY_SCAN.md](PUBLICATION/PRELIMINARY_SECURITY_SCAN.md)
-7. **Manuscript draft:** [PAPER/main.tex](PAPER/main.tex) and [PAPER/README.md](PAPER/README.md)
-8. **Manuscript source map:** [PAPER/PROOF_SOURCE_MAP.md](PAPER/PROOF_SOURCE_MAP.md)
+- Lean root theorem: **EG617.eg617_r12**.
+- The root theorem has no additional hypotheses; the original positive formulation is checked separately through the equivalence recorded in the audit.
+- The audited transitive axioms are exactly **propext**, **Classical.choice**, and **Quot.sound**.
+- Two clean Linux validations cover the fixed source export and the final Lean ZIP; the final ZIP was extracted and rebuilt independently.
+- An independent Python replay recomputed all 1,752 recurrence entries and 144 outer-stop comparisons with zero discrepancies.
+- The 7 December audit manuscript was 38 pages. The v2 preparation branch corrects the author line and rebuilds the manuscript; its new PDF is a release candidate until its build workflow passes.
 
-## Frozen proof and audit versions
+### Start here
 
-| Artifact | Pinned commit | Status |
-|---|---|---|
-| Integrated K145 proof | c5f05f5868ed4d1347dc6d16f9d5b5be230ac7e2 | Main theorem stated PROVED |
-| Independent certification | 09a88cc4fe1e2cf1f3a87475d6484f681910b23e | CERTIFICATION = PASS |
-| Q30 adversarial report | a0f922ad09af99575bae581864b673aa4d41f00d | Q30 = PROVED under its exact E408 parent contract |
+1. [V2 release-preparation notes](release-v2/README.md)
+2. [Zenodo v2 upload and draft-verification procedure](PUBLICATION/ZENODO_V2_UPLOAD.md)
+2. [Final independent audit report](audit-final/FINAL_AUDIT.md)
+3. [Paper-to-Lean correspondence map](audit-final/PAPER_LEAN_MAP.md)
+4. [Reproducible Lean source ZIP](audit-final/EG617_r12_Lean_Verified_144a197af947420a0ef57d2bfe0866abe2d67d0f.zip)
+5. [Audit evidence and checksums](audit-final/SHA256SUMS)
+6. [Exact proof source commit](https://github.com/Icarus-K-Laplace/EG617-r12-proof/tree/144a197af947420a0ef57d2bfe0866abe2d67d0f)
 
-The certification is an AI-assisted informal mathematical audit with independent analytic derivations and finite replay. It is not proof-assistant formalization, external human peer review, or journal acceptance. The certification PR is currently an open PR (#1) inviting human review; it has not been merged.
+## Formalization scope and trust boundary
 
-## Proof architecture
+The Lean 4 package formalizes the fixed-\(r=12\) root theorem. It does **not** mean that every sentence, alternative argument, or expository claim in the 38-page manuscript has been formalized. The audit records the correspondence and marks declarations outside the root-only dependency closure.
 
-The integrated argument proceeds through:
+The proof uses the Lean kernel and pinned Mathlib dependencies; the recorded clean builds use the locked Mathlib precompiled cache. See the final audit for the precise environment and trust boundary.
 
-1. The original coloring-to-graph reduction and contextual 61-vertex residual.
-2. The 47-vertex universal low-edge obstruction and 286-edge equality analysis.
-3. The 48-vertex floor and h12 terminal.
-4. The h13 repivot/charge argument and the unified COVER theorem.
-5. The complete front-end recurrence and elimination of the unique T61 stop.
+## Publication and version history
 
-The precise dependency domains and frozen source provenance are recorded in the integrated proof package and certification report.
+- Zenodo initial record (v1, 1 November 2026): [10.5281/zenodo.23856032](https://zenodo.org/records/23856032).
+- Zenodo Concept DOI: [10.5281/zenodo.23856031](https://doi.org/10.5281/zenodo.23856031).
+- The v1 record predates the final Lean audit. A corrected v2 candidate is being prepared; **v2 has not yet been published**. Cite a version DOI for a fixed release and use the Concept DOI for the evolving project.
+
+## Author
+
+Qiankai Tong — [ORCID 0009-0000-7558-3296](https://orcid.org/0009-0000-7558-3296).
+
+No institutional affiliation is listed.
 
 ## What is not claimed
 
-- The full conjecture for all $r\ge3$ is not solved here.
-- The abstract uncolored high-energy $R(4,49)$ problem is not claimed solved; it is not a load-bearing dependency of the fixed-$r=12$ proof.
-- No Lean 4/Mathlib or other proof-assistant formalization is claimed complete.
-- No external human specialist review or journal acceptance is claimed.
+- The full conjecture for all \(r\geq3\) is not solved.
+- The abstract uncolored high-energy \(R(4,49)\) problem is not claimed solved.
+- The Lean root theorem audit does not certify every manuscript sentence or every alternative proof route.
+- The automated/AI-assisted audit is not external human peer review.
+- No journal acceptance or external specialist endorsement is claimed.
 
-## AI-assisted research and writing
-
-AI systems assisted with mathematical exploration, proof development, computational implementation, independent auditing, and manuscript preparation. AI systems are not authors. The human author(s) remain responsible for mathematical correctness, source attribution, reproducibility, and the final submitted text. Tool-use disclosure will follow the target journal's policy.
-
-## Repository organization
-
-Historical branches are retained for provenance. No historical research line is silently treated as the current canonical proof. See [PUBLICATION/WORKSTREAM_INDEX.md](PUBLICATION/WORKSTREAM_INDEX.md) for the complete remote branch snapshot and exact HEADs.
-
-## Visibility and release
-
-The documentation and manuscript-preparation changes have been merged into main, but repository visibility remains Private. Before making the repository public, complete the security and licensing checklist in [PUBLICATION/RELEASE_CHECKLIST.md](PUBLICATION/RELEASE_CHECKLIST.md).
+AI systems assisted with mathematical exploration, proof development, computational implementation, auditing, and manuscript preparation. AI systems are not authors. The human author remains responsible for the mathematics, attribution, reproducibility, and submitted text.

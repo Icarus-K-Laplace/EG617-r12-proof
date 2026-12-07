@@ -1,0 +1,16 @@
+{
+  "revision": "144a197af947420a0ef57d2bfe0866abe2d67d0f",
+  "source_files_equal_to_git_blobs": 115,
+  "sha256_matched_to_clean_runner": 109,
+  "extra_raw_source_scan": "\\b(?:sorryAx|ofReduceBool|trustCompiler|extern|mkSorry|setEnv|addDecl|run_tac|native_decide|implemented_by|unsafe|axiom|sorry|admit|constant)\\b",
+  "hits": [],
+  "reviewed_comment_matches": [
+    [
+      "package/lean/EG617/Core/C5MissingTypeFibers.lean",
+      12,
+      "constant"
+    ]
+  ],
+  "original_scan_and_axiom_audit": "see clean-build.log",
+  "audited_declarations": 557
+}

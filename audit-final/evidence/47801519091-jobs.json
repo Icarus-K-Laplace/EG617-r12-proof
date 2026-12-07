@@ -1,0 +1,89 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 146568515482,
+      "run_id": 47801519091,
+      "workflow_name": "EG617 Lean front-end diagnostics",
+      "head_branch": "workstream/r12-lean-short-recurrence-20261207",
+      "run_url": "https://api.github.com/repos/Icarus-K-Laplace/EG617-r12-proof/actions/runs/47801519091",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVSQ8Sc8AAAAiICoPmg",
+      "head_sha": "144a197af947420a0ef57d2bfe0866abe2d67d0f",
+      "url": "https://api.github.com/repos/Icarus-K-Laplace/EG617-r12-proof/actions/jobs/146568515482",
+      "html_url": "https://github.com/Icarus-K-Laplace/EG617-r12-proof/actions/runs/47801519091/job/146568515482",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T10:34:38Z",
+      "started_at": "2026-12-07T10:34:40Z",
+      "completed_at": "2026-12-07T10:39:57Z",
+      "name": "kernel",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T10:34:41Z",
+          "completed_at": "2026-12-07T10:34:42Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T10:34:42Z",
+          "completed_at": "2026-12-07T10:34:45Z"
+        },
+        {
+          "name": "Install pinned Lean 4.35.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T10:34:45Z",
+          "completed_at": "2026-12-07T10:34:53Z"
+        },
+        {
+          "name": "Standalone build with compiler annotations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T10:34:53Z",
+          "completed_at": "2026-12-07T10:39:53Z"
+        },
+        {
+          "name": "Record exact original theorem and transitive axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T10:39:53Z",
+          "completed_at": "2026-12-07T10:39:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-07T10:39:53Z",
+          "completed_at": "2026-12-07T10:39:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-07T10:39:53Z",
+          "completed_at": "2026-12-07T10:39:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Icarus-K-Laplace/EG617-r12-proof/check-runs/146568515482",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003013,
+      "runner_name": "GitHub Actions 1000003013",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

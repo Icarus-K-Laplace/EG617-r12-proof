@@ -1,36 +1,15 @@
-# EG617(r=12) manuscript workspace
+# Manuscript workspace — status and canonical source
 
-**Status: working draft; not submission-ready.**
+The original **PAPER/** directory is a historical manuscript workspace and is not the v2 release source.
 
-- `main.tex` contains the title, abstract, main theorem, introduction draft, proof architecture and initial reproducibility/limitations sections.
-- `references.bib` contains verified bibliographic records for the foundational and directly relevant papers currently cited.
-- The detailed proof sections still need a line-by-line transcription and editorial pass against the pinned integrated proof and certification package.
+**Current canonical v2 manuscript source:** **release-v2/paper/**.
 
-## Build status
+The v2 source is based on the final audited nine-section manuscript in the 7 December 2026 delivery. The only intended manuscript change in the v2 preparation is the author metadata:
 
-The LaTeX source has **not yet been compiled** in a clean TeX environment. Once a TeX Live installation with BibTeX is available, build from this directory with:
+- Author: Qiankai Tong
+- ORCID: https://orcid.org/0009-0000-7558-3296
+- Institutional affiliation: none listed
 
-```bash
-pdflatex main.tex
-bibtex main
-pdflatex main.tex
-pdflatex main.tex
-```
+The fixed \(r=12\) Lean root theorem has been audited and built. This does not mean every sentence or alternative proof route in the manuscript is formalized. External human specialist review remains pending.
 
-A successful build will only establish document compilation; it will not certify the mathematical proof or make this draft submission-ready.
-
-## Frozen mathematical sources
-
-- Integrated proof: `c5f05f5868ed4d1347dc6d16f9d5b5be230ac7e2`
-- Independent certification: `09a88cc4fe1e2cf1f3a87475d6484f681910b23e`
-
-## Important authoring rules
-
-1. Do not add a theorem or quantitative claim unless it is supported by the pinned proof files.
-2. Keep all exact hypotheses visible when stating graph lemmas.
-3. Distinguish analytic proof from finite computation.
-4. Do not claim Lean formalization, external human peer review or journal acceptance.
-5. Verify every reference and every attribution before arXiv submission.
-6. Final human author(s) must approve the complete manuscript and assume responsibility for it.
-
-The manuscript is produced with AI assistance under human author supervision; AI systems are not authors.
+Use **bash release-v2/build.sh** to build the v2 candidate package in the pinned TeX Live 2025 environment. Do not use this historical directory to generate a public release.

@@ -1,0 +1,1209 @@
+pdfTeX 3.141592653-2.6-1.40.27 (TeX Live 2025)
+BibTeX 0.99d (TeX Live 2025)
+COMMAND ['pdflatex', '-interaction=nonstopmode', '-halt-on-error', 'main.tex']
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(d:/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(d:/texlive/2025/texmf-dist/tex/latex/base/size11.clo))
+(d:/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/lmodern.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amscls/amsthm.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/mathtools/mathtools.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/tools/calc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype.sty
+(d:/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg))
+(d:/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/tools/array.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
+(d:/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+(d:/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/natbib/natbib.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+(d:/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(d:/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(d:/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+(d:/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(d:/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(d:/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(d:/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def)
+(d:/texlive/2025/texmf-dist/tex/latex/url/url.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+(d:/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+(d:/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(d:/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/cleveref/cleveref.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/t1lmr.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+No file main.aux.
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
+(d:/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+))) (d:/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(d:/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)))
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/color.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(d:/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+No file main.toc.
+(./sections/01-introduction.tex
+
+Package natbib Warning: Citation `ErdosGyarfas1999' on page 1 undefined on inpu
+t line 4.
+
+
+Package natbib Warning: Citation `XiaSzeider2026' on page 1 undefined on input 
+line 4.
+
+
+Package natbib Warning: Citation `SneidermanFixedCases2026' on page 1 undefined
+ on input line 4.
+
+
+Package natbib Warning: Citation `Terpstra2026FixedCases' on page 1 undefined o
+n input line 4.
+
+
+Package natbib Warning: Citation `Erdos617Claims2026' on page 1 undefined on in
+put line 4.
+
+
+[1{d:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{d:/texlive/202
+5/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{d:/texlive/2025/texmf-dist/fonts/enc
+/dvips/lm/lm-mathit.enc}{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.en
+c}{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
+
+LaTeX Warning: Reference `thm:main' on page 2 undefined on input line 17.
+
+) (./sections/02-setup.tex
+[2]
+
+Package natbib Warning: Citation `Turan1941' on page 3 undefined on input line 
+8.
+
+
+[3{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+
+Package natbib Warning: Citation `KangPikhurko2005' on page 4 undefined on inpu
+t line 58.
+
+) (./sections/03-frontend.tex
+
+LaTeX Warning: Reference `lem:caps' on page 1 undefined on input line 6.
+
+
+Package natbib Warning: Citation `Brooks1941' on page 4 undefined on input line
+ 6.
+
+
+[4]
+
+LaTeX Warning: Reference `eq:frontend-budget' on page 5 undefined on input line
+ 53.
+
+
+LaTeX Warning: Reference `lem:R336' on page 1 undefined on input line 69.
+
+
+[5]
+
+LaTeX Warning: Reference `lem:core211' on page 1 undefined on input line 85.
+
+
+[6]) (./sections/04-lower-order.tex
+
+LaTeX Warning: Reference `sec:setup' on page 1 undefined on input line 4.
+
+
+LaTeX Warning: Reference `sec:low-edge' on page 1 undefined on input line 4.
+
+
+Package natbib Warning: Citation `Mantel1907' on page 7 undefined on input line
+ 18.
+
+
+[7]
+
+LaTeX Warning: Reference `lem:odd-cycle' on page 1 undefined on input line 53.
+
+
+LaTeX Warning: Reference `lem:odd-cycle' on page 1 undefined on input line 75.
+
+
+LaTeX Warning: Reference `lem:odd-cycle' on page 1 undefined on input line 79.
+
+
+[8]
+
+LaTeX Warning: Reference `lem:TF23' on page 1 undefined on input line 100.
+
+
+[9]
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 137.
+
+
+LaTeX Warning: Reference `lem:TF23' on page 1 undefined on input line 141.
+
+
+LaTeX Warning: Reference `lem:cost12' on page 1 undefined on input line 141.
+
+
+LaTeX Warning: Reference `lem:cost12' on page 1 undefined on input line 145.
+
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 160.
+
+
+LaTeX Warning: Reference `lem:R335' on page 1 undefined on input line 160.
+
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 162.
+
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 181.
+
+
+[10]
+
+LaTeX Warning: Reference `lem:R335' on page 1 undefined on input line 200.
+
+
+Package natbib Warning: Citation `AndrasfaiErdosSos1974' on page 11 undefined o
+n input line 200.
+
+
+Package natbib Warning: Citation `KangPikhurko2005' on page 11 undefined on inp
+ut line 229.
+
+
+[11]) (./sections/05-low-edge.tex
+
+LaTeX Warning: Reference `sec:equality' on page 1 undefined on input line 4.
+
+
+Package natbib Warning: Citation `Brooks1941' on page 12 undefined on input lin
+e 23.
+
+
+[12]
+
+LaTeX Warning: Reference `lem:common-neighbor' on page 1 undefined on input lin
+e 54.
+
+
+LaTeX Warning: Reference `eq:pair-charge-11' on page 13 undefined on input line
+ 75.
+
+
+LaTeX Warning: Reference `eq:pair-charge-11' on page 13 undefined on input line
+ 79.
+
+
+[13]
+
+LaTeX Warning: Reference `lem:common-neighbor' on page 1 undefined on input lin
+e 103.
+
+
+[14]) (./sections/06-equality.tex
+
+Package natbib Warning: Citation `Brooks1941' on page 15 undefined on input lin
+e 80.
+
+
+[15]
+
+LaTeX Warning: Reference `lem:private-neighbor-decomposition-e286' on page 1 un
+defined on input line 85.
+
+
+[16]
+
+LaTeX Warning: Reference `eq:common-excess-8' on page 17 undefined on input lin
+e 127.
+
+
+[17]
+
+LaTeX Warning: Reference `eq:star-three' on page 18 undefined on input line 181
+.
+
+
+LaTeX Warning: Reference `eq:two-mixed-K9' on page 18 undefined on input line 1
+82.
+
+
+LaTeX Warning: Reference `eq:mixed-diamond' on page 18 undefined on input line 
+183.
+
+(d:/texlive/2025/texmf-dist/tex/latex/lm/t1lmtt.fd)
+
+LaTeX Warning: Reference `eq:two-mixed-K9' on page 18 undefined on input line 1
+86.
+
+
+[18]
+
+LaTeX Warning: Reference `eq:common-excess-8' on page 19 undefined on input lin
+e 226.
+
+
+LaTeX Warning: Reference `eq:small-side-six' on page 19 undefined on input line
+ 236.
+
+
+LaTeX Warning: Reference `eq:common-excess-8' on page 19 undefined on input lin
+e 238.
+
+
+LaTeX Warning: Reference `eq:mixed-diamond' on page 19 undefined on input line 
+240.
+
+
+[19]
+
+LaTeX Warning: Reference `eq:common-excess-8' on page 20 undefined on input lin
+e 265.
+
+
+LaTeX Warning: Reference `eq:two-mixed-K9' on page 20 undefined on input line 2
+80.
+
+
+[20]
+
+LaTeX Warning: Reference `eq:two-mixed-K9' on page 21 undefined on input line 2
+82.
+
+
+LaTeX Warning: Reference `eq:common-excess-8' on page 21 undefined on input lin
+e 288.
+
+
+LaTeX Warning: Reference `eq:mixed-diamond' on page 21 undefined on input line 
+292.
+
+
+LaTeX Warning: Reference `eq:mixed-diamond' on page 21 undefined on input line 
+294.
+
+
+[21]
+
+LaTeX Warning: Reference `eq:small-side-six' on page 22 undefined on input line
+ 301.
+
+
+LaTeX Warning: Reference `eq:common-excess-8' on page 22 undefined on input lin
+e 305.
+
+
+LaTeX Warning: Reference `thm:E286' on page 1 undefined on input line 311.
+
+
+LaTeX Warning: Reference `lem:gate47' on page 1 undefined on input line 320.
+
+
+LaTeX Warning: Reference `thm:low-edge' on page 22 undefined on input line 320.
+
+
+
+LaTeX Warning: Reference `thm:E286' on page 1 undefined on input line 320.
+
+) (./sections/07-h12.tex
+
+LaTeX Warning: Reference `lem:R336' on page 1 undefined on input line 14.
+
+
+[22]
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 16.
+
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 33.
+
+
+LaTeX Warning: Reference `prop:h12-empty' on page 1 undefined on input line 35.
+
+
+
+LaTeX Warning: Reference `lem:R336' on page 1 undefined on input line 35.
+
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 35.
+
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 35.
+
+
+LaTeX Warning: Reference `eq:q20-conditions' on page 23 undefined on input line
+ 35.
+
+
+LaTeX Warning: Reference `eq:q20-conditions' on page 23 undefined on input line
+ 38.
+
+
+LaTeX Warning: Reference `eq:q20-conditions' on page 23 undefined on input line
+ 46.
+
+
+[23]
+
+LaTeX Warning: Reference `lem:q20' on page 1 undefined on input line 63.
+
+
+LaTeX Warning: Reference `lem:R448-degree' on page 1 undefined on input line 78
+.
+
+
+LaTeX Warning: Reference `lem:core211' on page 1 undefined on input line 78.
+
+
+LaTeX Warning: Reference `lem:q20' on page 1 undefined on input line 80.
+
+
+LaTeX Warning: Reference `lem:R335' on page 1 undefined on input line 82.
+
+
+LaTeX Warning: Reference `lem:inserted-center' on page 1 undefined on input lin
+e 82.
+
+
+[24]
+
+LaTeX Warning: Reference `eq:T61-contract' on page 25 undefined on input line 9
+2.
+
+
+LaTeX Warning: Reference `thm:floor48' on page 1 undefined on input line 96.
+
+
+LaTeX Warning: Reference `lem:R336' on page 1 undefined on input line 96.
+
+
+LaTeX Warning: Reference `lem:q20' on page 1 undefined on input line 96.
+
+
+LaTeX Warning: Reference `lem:R448-degree' on page 1 undefined on input line 10
+0.
+
+
+LaTeX Warning: Reference `lem:inserted-center' on page 1 undefined on input lin
+e 100.
+
+
+LaTeX Warning: Reference `eq:T61-contract' on page 25 undefined on input line 1
+03.
+
+
+LaTeX Warning: Reference `lem:context49' on page 1 undefined on input line 103.
+
+
+) (./sections/08-cover.tex
+[25]
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 53.
+
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 53.
+
+
+LaTeX Warning: Reference `lem:R335' on page 1 undefined on input line 55.
+
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 62.
+
+
+LaTeX Warning: Reference `eq:charge-subset' on page 1 undefined on input line 6
+8.
+
+
+LaTeX Warning: Reference `eq:triangle-K4-rows' on page 1 undefined on input lin
+e 68.
+
+
+[26]
+
+LaTeX Warning: Reference `eq:repivot-eta' on page 27 undefined on input line 10
+5.
+
+
+LaTeX Warning: Reference `eq:repivot-difference' on page 27 undefined on input 
+line 110.
+
+
+LaTeX Warning: Reference `eq:repivot-q' on page 27 undefined on input line 110.
+
+
+
+LaTeX Warning: Reference `eq:EDGE12' on page 1 undefined on input line 123.
+
+
+[27]
+
+LaTeX Warning: Reference `eq:charge-subset' on page 1 undefined on input line 1
+33.
+
+
+LaTeX Warning: Reference `eq:triangle-K4-rows' on page 1 undefined on input lin
+e 133.
+
+
+LaTeX Warning: Reference `eq:EDGE12' on page 1 undefined on input line 137.
+
+
+LaTeX Warning: Reference `eq:INS11' on page 1 undefined on input line 139.
+
+
+LaTeX Warning: Reference `eq:EDGE12' on page 1 undefined on input line 147.
+
+
+[28]
+
+LaTeX Warning: Reference `eq:EDGE12' on page 1 undefined on input line 152.
+
+
+LaTeX Warning: Reference `eq:EDGE12' on page 1 undefined on input line 154.
+
+
+LaTeX Warning: Reference `eq:INS11' on page 1 undefined on input line 158.
+
+
+LaTeX Warning: Reference `eq:EDGE12' on page 1 undefined on input line 172.
+
+
+LaTeX Warning: Reference `eq:INS11' on page 1 undefined on input line 172.
+
+
+LaTeX Warning: Reference `eq:repivot-q' on page 29 undefined on input line 192.
+
+
+
+[29]
+
+LaTeX Warning: Reference `eq:repivot-q' on page 1 undefined on input line 208.
+
+
+[30]
+
+LaTeX Warning: Reference `lem:core211' on page 1 undefined on input line 235.
+
+
+LaTeX Warning: Reference `lem:R224' on page 1 undefined on input line 235.
+
+
+LaTeX Warning: Reference `eq:core288' on page 1 undefined on input line 249.
+
+
+LaTeX Warning: Reference `eq:Q29' on page 1 undefined on input line 261.
+
+
+LaTeX Warning: Reference `eq:core288' on page 1 undefined on input line 261.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 261.
+
+
+LaTeX Warning: Reference `eq:charge-subset' on page 1 undefined on input line 2
+63.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 263.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 265.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 265.
+
+
+[31]
+
+LaTeX Warning: Reference `eq:repivot-q' on page 1 undefined on input line 267.
+
+
+LaTeX Warning: Reference `eq:core288' on page 1 undefined on input line 275.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 275.
+
+
+LaTeX Warning: Reference `eq:repivot-q' on page 1 undefined on input line 277.
+
+
+LaTeX Warning: Reference `eq:repivot-eta' on page 1 undefined on input line 281
+.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 283.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 291.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 291.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 305.
+
+
+[32] (d:/texlive/2025/texmf-dist/tex/latex/lm/ts1lmr.fd)
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 309.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 310.
+
+
+LaTeX Warning: Reference `eq:EDGE13' on page 1 undefined on input line 312.
+
+
+LaTeX Warning: Reference `eq:repivot-q' on page 1 undefined on input line 312.
+
+
+LaTeX Warning: Reference `eq:repivot-q' on page 1 undefined on input line 324.
+
+
+[33{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+
+LaTeX Warning: Reference `eq:repivot-q' on page 1 undefined on input line 336.
+
+
+LaTeX Warning: Reference `thm:COVER' on page 1 undefined on input line 346.
+
+) (./sections/09-global-and-computation.tex
+[34]
+
+LaTeX Warning: Reference `sec:frontend' on page 1 undefined on input line 14.
+
+
+LaTeX Warning: Reference `eq:T61-contract' on page 35 undefined on input line 1
+4.
+
+
+LaTeX Warning: Reference `prop:h12-empty' on page 1 undefined on input line 18.
+
+
+
+LaTeX Warning: Reference `prop:h12-empty' on page 1 undefined on input line 18.
+
+
+
+LaTeX Warning: Reference `cor:floor47' on page 1 undefined on input line 20.
+
+
+LaTeX Warning: Reference `eq:charge-energy' on page 35 undefined on input line 
+20.
+
+
+LaTeX Warning: Reference `sec:frontend' on page 1 undefined on input line 64.
+
+
+LaTeX Warning: Reference `sec:cover' on page 1 undefined on input line 65.
+
+
+LaTeX Warning: Reference `sec:h12' on page 1 undefined on input line 65.
+
+
+LaTeX Warning: Reference `sec:equality' on page 1 undefined on input line 65.
+
+
+LaTeX Warning: Reference `sec:low-edge' on page 1 undefined on input line 65.
+
+
+LaTeX Warning: Reference `sec:lower-order' on page 1 undefined on input line 65
+.
+
+)
+[35]
+No file main.bbl.
+
+Package natbib Warning: There were undefined citations.
+
+
+[36] (./main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )<d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><d:/texlive/2025
+/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><d:/texlive/2025/texmf-dist/fonts/
+type1/public/lm/lmex10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lm
+mi10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi6.pfb><d:/texliv
+e/2025/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><d:/texlive/2025/texmf-dist/f
+onts/type1/public/lm/lmmi8.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/l
+m/lmr10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb><d:/tex
+live/2025/texmf-dist/fonts/type1/public/lm/lmr17.pfb><d:/texlive/2025/texmf-dis
+t/fonts/type1/public/lm/lmr5.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public
+/lm/lmr6.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb><d:/tex
+live/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb><d:/texlive/2025/texmf-dist
+/fonts/type1/public/lm/lmri10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/publi
+c/lm/lmsy10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><d:
+/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><d:/texlive/2025/texm
+f-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (36 pages, 511750 bytes).
+Transcript written on main.log.
+EXIT 0
+COMMAND ['bibtex', 'main']
+This is BibTeX, Version 0.99d (TeX Live 2025)
+The top-level auxiliary file: main.aux
+The style file: plainnat.bst
+Database file #1: references.bib
+EXIT 0
+COMMAND ['pdflatex', '-interaction=nonstopmode', '-halt-on-error', 'main.tex']
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(d:/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(d:/texlive/2025/texmf-dist/tex/latex/base/size11.clo))
+(d:/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/lmodern.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amscls/amsthm.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/mathtools/mathtools.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/tools/calc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype.sty
+(d:/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg))
+(d:/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/tools/array.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
+(d:/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+(d:/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/natbib/natbib.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+(d:/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(d:/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(d:/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+(d:/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(d:/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(d:/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(d:/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def)
+(d:/texlive/2025/texmf-dist/tex/latex/url/url.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+(d:/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+(d:/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(d:/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/cleveref/cleveref.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/t1lmr.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./main.aux) (d:/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
+(d:/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+))) (d:/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(d:/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)))
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/color.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (./main.out)
+(./main.out) (d:/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-msb.cfg) (./main.toc
+[1{d:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{d:/texlive/202
+5/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{d:/texlive/2025/texmf-dist/fonts/enc
+/dvips/lm/lm-mathit.enc}{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.en
+c}{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}])
+(./sections/01-introduction.tex
+
+Package natbib Warning: Citation `ErdosGyarfas1999' on page 2 undefined on inpu
+t line 4.
+
+
+Package natbib Warning: Citation `XiaSzeider2026' on page 2 undefined on input 
+line 4.
+
+
+Package natbib Warning: Citation `SneidermanFixedCases2026' on page 2 undefined
+ on input line 4.
+
+
+Package natbib Warning: Citation `Terpstra2026FixedCases' on page 2 undefined o
+n input line 4.
+
+
+Package natbib Warning: Citation `Erdos617Claims2026' on page 2 undefined on in
+put line 4.
+
+
+[2]) (./sections/02-setup.tex
+[3]
+
+Package natbib Warning: Citation `Turan1941' on page 4 undefined on input line 
+8.
+
+
+[4{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+
+Package natbib Warning: Citation `KangPikhurko2005' on page 5 undefined on inpu
+t line 58.
+
+) (./sections/03-frontend.tex
+
+Package natbib Warning: Citation `Brooks1941' on page 5 undefined on input line
+ 6.
+
+
+[5]
+[6]
+[7]) (./sections/04-lower-order.tex
+
+Package natbib Warning: Citation `Mantel1907' on page 8 undefined on input line
+ 18.
+
+
+[8]
+[9]
+[10]
+[11]
+
+Package natbib Warning: Citation `AndrasfaiErdosSos1974' on page 12 undefined o
+n input line 200.
+
+
+Package natbib Warning: Citation `KangPikhurko2005' on page 12 undefined on inp
+ut line 229.
+
+
+[12]) (./sections/05-low-edge.tex
+
+Package natbib Warning: Citation `Brooks1941' on page 13 undefined on input lin
+e 23.
+
+
+[13]
+[14]
+[15]) (./sections/06-equality.tex
+
+Package natbib Warning: Citation `Brooks1941' on page 16 undefined on input lin
+e 80.
+
+
+[16]
+[17]
+[18] (d:/texlive/2025/texmf-dist/tex/latex/lm/t1lmtt.fd)
+[19]
+[20]
+[21]
+[22]) (./sections/07-h12.tex
+[23]
+[24]
+[25]) (./sections/08-cover.tex
+[26]
+[27]
+[28]
+[29]
+[30]
+[31]
+[32]
+[33] (d:/texlive/2025/texmf-dist/tex/latex/lm/ts1lmr.fd)
+[34{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+[35]) (./sections/09-global-and-computation.tex
+[36]) (./main.bbl
+[37])
+
+Package natbib Warning: There were undefined citations.
+
+
+[38] (./main.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )<d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><d:/texlive/2025
+/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><d:/texlive/2025/texmf-dist/fonts/
+type1/public/lm/lmex10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lm
+mi10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi6.pfb><d:/texliv
+e/2025/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><d:/texlive/2025/texmf-dist/f
+onts/type1/public/lm/lmmi8.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/l
+m/lmr10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb><d:/tex
+live/2025/texmf-dist/fonts/type1/public/lm/lmr17.pfb><d:/texlive/2025/texmf-dis
+t/fonts/type1/public/lm/lmr5.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public
+/lm/lmr6.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb><d:/tex
+live/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb><d:/texlive/2025/texmf-dist
+/fonts/type1/public/lm/lmri10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/publi
+c/lm/lmsy10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><d:
+/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><d:/texlive/2025/texm
+f-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (38 pages, 530021 bytes).
+Transcript written on main.log.
+EXIT 0
+COMMAND ['pdflatex', '-interaction=nonstopmode', '-halt-on-error', 'main.tex']
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(d:/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(d:/texlive/2025/texmf-dist/tex/latex/base/size11.clo))
+(d:/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/lmodern.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amscls/amsthm.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/mathtools/mathtools.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/tools/calc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype.sty
+(d:/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg))
+(d:/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/tools/array.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
+(d:/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+(d:/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/natbib/natbib.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+(d:/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(d:/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(d:/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+(d:/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(d:/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(d:/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(d:/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def)
+(d:/texlive/2025/texmf-dist/tex/latex/url/url.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+(d:/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+(d:/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(d:/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/cleveref/cleveref.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/t1lmr.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./main.aux) (d:/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
+(d:/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+))) (d:/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(d:/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)))
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/color.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (./main.out)
+(./main.out) (d:/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-msb.cfg) (./main.toc
+[1{d:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{d:/texlive/202
+5/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{d:/texlive/2025/texmf-dist/fonts/enc
+/dvips/lm/lm-mathit.enc}{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.en
+c}{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}])
+(./sections/01-introduction.tex
+[2]) (./sections/02-setup.tex
+[3]
+[4{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}])
+(./sections/03-frontend.tex
+[5]
+[6]
+[7]) (./sections/04-lower-order.tex
+[8]
+[9]
+[10]
+[11]
+[12]) (./sections/05-low-edge.tex
+[13]
+[14]
+[15]) (./sections/06-equality.tex
+[16]
+[17]
+[18] (d:/texlive/2025/texmf-dist/tex/latex/lm/t1lmtt.fd)
+[19]
+[20]
+[21]
+[22]) (./sections/07-h12.tex
+[23]
+[24]
+[25]) (./sections/08-cover.tex
+[26]
+[27]
+[28]
+[29]
+[30]
+[31]
+[32]
+[33] (d:/texlive/2025/texmf-dist/tex/latex/lm/ts1lmr.fd)
+[34{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+[35]) (./sections/09-global-and-computation.tex
+[36]) (./main.bbl
+[37])
+[38] (./main.aux) )<d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb
+><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><d:/texlive/2025/
+texmf-dist/fonts/type1/public/lm/lmex10.pfb><d:/texlive/2025/texmf-dist/fonts/t
+ype1/public/lm/lmmi10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmm
+i6.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><d:/texlive/
+2025/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><d:/texlive/2025/texmf-dist/fon
+ts/type1/public/lm/lmr10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/
+lmr12.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr17.pfb><d:/texli
+ve/2025/texmf-dist/fonts/type1/public/lm/lmr5.pfb><d:/texlive/2025/texmf-dist/f
+onts/type1/public/lm/lmr6.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm
+/lmr7.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb><d:/texliv
+e/2025/texmf-dist/fonts/type1/public/lm/lmri10.pfb><d:/texlive/2025/texmf-dist/
+fonts/type1/public/lm/lmsy10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public
+/lm/lmsy8.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><d:/
+texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (38 pages, 530672 bytes).
+Transcript written on main.log.
+EXIT 0
+COMMAND ['pdflatex', '-interaction=nonstopmode', '-halt-on-error', 'main.tex']
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(d:/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(d:/texlive/2025/texmf-dist/tex/latex/base/size11.clo))
+(d:/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/lmodern.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/amscls/amsthm.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/mathtools/mathtools.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/tools/calc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype.sty
+(d:/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg))
+(d:/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/tools/array.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
+(d:/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+(d:/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/natbib/natbib.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+(d:/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(d:/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(d:/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+(d:/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(d:/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(d:/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(d:/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def)
+(d:/texlive/2025/texmf-dist/tex/latex/url/url.sty)
+(d:/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+(d:/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(d:/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+(d:/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(d:/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(d:/texlive/2025/texmf-dist/tex/latex/cleveref/cleveref.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/t1lmr.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./main.aux) (d:/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
+(d:/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+))) (d:/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(d:/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)))
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/color.sty
+(d:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (./main.out)
+(./main.out) (d:/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(d:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(d:/texlive/2025/texmf-dist/tex/latex/microtype/mt-msb.cfg) (./main.toc
+[1{d:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{d:/texlive/202
+5/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{d:/texlive/2025/texmf-dist/fonts/enc
+/dvips/lm/lm-mathit.enc}{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.en
+c}{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}])
+(./sections/01-introduction.tex
+[2]) (./sections/02-setup.tex
+[3]
+[4{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}])
+(./sections/03-frontend.tex
+[5]
+[6]
+[7]) (./sections/04-lower-order.tex
+[8]
+[9]
+[10]
+[11]
+[12]) (./sections/05-low-edge.tex
+[13]
+[14]
+[15]) (./sections/06-equality.tex
+[16]
+[17]
+[18] (d:/texlive/2025/texmf-dist/tex/latex/lm/t1lmtt.fd)
+[19]
+[20]
+[21]
+[22]) (./sections/07-h12.tex
+[23]
+[24]
+[25]) (./sections/08-cover.tex
+[26]
+[27]
+[28]
+[29]
+[30]
+[31]
+[32]
+[33] (d:/texlive/2025/texmf-dist/tex/latex/lm/ts1lmr.fd)
+[34{d:/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+[35]) (./sections/09-global-and-computation.tex
+[36]) (./main.bbl
+[37])
+[38] (./main.aux) )<d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb
+><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><d:/texlive/2025/
+texmf-dist/fonts/type1/public/lm/lmex10.pfb><d:/texlive/2025/texmf-dist/fonts/t
+ype1/public/lm/lmmi10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmm
+i6.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><d:/texlive/
+2025/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><d:/texlive/2025/texmf-dist/fon
+ts/type1/public/lm/lmr10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/
+lmr12.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr17.pfb><d:/texli
+ve/2025/texmf-dist/fonts/type1/public/lm/lmr5.pfb><d:/texlive/2025/texmf-dist/f
+onts/type1/public/lm/lmr6.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm
+/lmr7.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb><d:/texliv
+e/2025/texmf-dist/fonts/type1/public/lm/lmri10.pfb><d:/texlive/2025/texmf-dist/
+fonts/type1/public/lm/lmsy10.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public
+/lm/lmsy8.pfb><d:/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><d:/
+texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (38 pages, 530672 bytes).
+Transcript written on main.log.
+EXIT 0
