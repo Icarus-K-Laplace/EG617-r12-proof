@@ -1,0 +1,31 @@
+{
+  "commit": "144a197af947420a0ef57d2bfe0866abe2d67d0f",
+  "statement": "EG617.eg617_r12 : EG617.EG617R12Statement",
+  "transitiveAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sourceDeclarations": 557,
+  "auditedDeclarations": 557,
+  "proofSourceHashes": [
+    {
+      "path": "EG617/Frontend/ResidualBounds.lean",
+      "sha256": "dfb42bb1ddce8d1ef0f65ee6c986bcd9b1749314c5099e62ac4bdf979ea9ac64"
+    },
+    {
+      "path": "EG617/Frontend/RecurrenceData.lean",
+      "sha256": "7c9809b51b8191c8f77685cccdf2ddf7af5316dd24ce7284de3315eba6e8d520"
+    },
+    {
+      "path": "EG617/Frontend/RecurrenceCheck.lean",
+      "sha256": "1de6947c65d932c24bdac80701e13918f8d1c5eb13c6ffe50223e70a45f40eed"
+    }
+  ],
+  "firstProofCommit": "7e2cd9003b0acb82b72cdf26da9300a130963d5f",
+  "firstCleanRun": 47799668675,
+  "secondCleanRun": 47801519091,
+  "secondJob": 146568515482,
+  "secondRunFinishedUTC": "2026-12-07T10:39:57Z",
+  "scope": "Exact fixed-r=12 original predicate; two clean CI builds, no human peer review."
+}
