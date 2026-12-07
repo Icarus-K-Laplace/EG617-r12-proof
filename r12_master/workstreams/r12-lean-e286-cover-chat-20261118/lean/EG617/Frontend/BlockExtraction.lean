@@ -304,8 +304,11 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
           colorEdgeCount c i R + 66*j + (d+1).choose 2 ≤ 870) ∨
        (a=11 ∧ R.card=132 ∧ colorEdgeCount c i R ≤ 781)) := by
   classical
+  letI : DecidableEq Vertex := fun x y => Classical.propDecidable (x = y)
   obtain ⟨i,edge⟩ := exists_colorGraph_card_edgeFinset_le_870 c
   let G := colorGraph c i
+  letI : DecidableRel G.Adj := fun x y => Classical.propDecidable (G.Adj x y)
+  letI : DecidableRel (Gᶜ).Adj := fun x y => Classical.propDecidable ((Gᶜ).Adj x y)
   have hv : Fintype.card Vertex = 145 := by decide
   change G.edgeFinset.card ≤ 870 at edge
   have caps (U : Finset Vertex) : coreInducedEdgeCount G U ≤ D U.card := hereditary_color_cap c hc i U
@@ -346,7 +349,8 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
   · have eu : coreInducedEdgeCount G U + (d+1).choose 2 ≤ 870 := by
       have budget (E b m x t : ℕ) (h : E = b + m + x + t) (e : E ≤ 870) :
           t + b ≤ 870 := by omega
-      exact budget _ _ _ _ _ led edge
+      have h := budget _ _ _ _ _ led edge
+      simpa only [U, d] using h
     obtain ⟨R,a,ha,alt⟩ := pack U d low cu eu iu
     exact ⟨i,R,a,ha,Or.inl alt⟩
   have hs := G.sum_degrees_eq_twice_card_edges
@@ -369,12 +373,11 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
     have ke : coreInducedEdgeCount G Kᶜ + (11+1).choose 2 ≤ 870 := by
       have budget (E k x t : ℕ) (h : E = k + x + t) (hk : k = 66) (e : E ≤ 870) :
           t + 66 ≤ 870 := by omega
-      exact budget _ _ _ _ split ek edge
+      have h := budget _ _ _ _ split ek edge
+      exact h
     have ki (I : Finset Vertex) (sub : I ⊆ Kᶜ) (indI : G.IsIndepSet (I : Set Vertex)) :
         I.card ≤ 11 := by
-      refine front_regular_block_residual G hv caps (fun z => (reg z).le) ind K ck cl I ?_ indI
-      intro z hz
-      exact Finset.mem_compl.mpr (Finset.mem_compl.mp (sub hz))
+      exact front_regular_block_residual G hv caps (fun z => (reg z).le) ind K ck cl I sub indI
     obtain ⟨R,a,ha,alt⟩ := pack Kᶜ 11 (by decide) ku ke ki
     exact ⟨i,R,a,ha,Or.inl alt⟩
   · have clique : CoreCliqueBound 11 G := by
@@ -397,7 +400,8 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
       rw [choose] at led
       have budget (E m x t : ℕ) (h : E = 78 + m + x + t) (hm : 78 ≤ 67 + m)
           (e : E ≤ 870) : t ≤ 781 := by omega
-      exact budget _ _ _ _ led row edge
+      have h := budget _ _ _ _ led row edge
+      simpa only [U] using h
     exact ⟨i,U,11,adm,Or.inr ⟨rfl,by omega,ecu⟩⟩
 
 end EG617
