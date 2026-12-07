@@ -50,6 +50,9 @@ cp "$AUDIT/EG617_r12_Lean_Verified_144a197af947420a0ef57d2bfe0866abe2d67d0f.zip"
   find audit-baseline -type f -print | LC_ALL=C sort | zip -X -q "$DIST/EG617_r12_Audit_Baseline_20261207.zip" -@
 )
 cp "$DIST/EG617_r12_Audit_Baseline_20261207.zip" "$WORK/bundle/"
+cp "$DIST/PAPER.pdf" "$WORK/bundle/"
+cp "$DIST/EG617_r12_Paper_Source_v2.zip" "$WORK/bundle/"
+cp "$DIST/EG617_r12_Lean_Verified_144a197af947420a0ef57d2bfe0866abe2d67d0f.zip" "$WORK/bundle/"
 rm -rf "$WORK/bundle/audit-baseline"
 cat > "$WORK/bundle/RELEASE_NOTE_v2.md" <<'EOF'
 # EG617-r12 Zenodo v2 candidate
