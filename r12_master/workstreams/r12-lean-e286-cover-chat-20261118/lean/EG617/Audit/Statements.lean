@@ -541,3 +541,5 @@ public import EG617
 #check EG617.simpleStopGrid
 #check EG617.front_context_transport
 #check EG617.simpleResidualSingleSeed
+#check EG617.simpleShellFloor
+#check EG617.simplePivotRowSound

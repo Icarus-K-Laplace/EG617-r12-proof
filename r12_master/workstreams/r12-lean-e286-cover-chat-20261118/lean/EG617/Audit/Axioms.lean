@@ -541,3 +541,5 @@ public import EG617
 #print axioms EG617.simpleStopGrid
 #print axioms EG617.front_context_transport
 #print axioms EG617.simpleResidualSingleSeed
+#print axioms EG617.simpleShellFloor
+#print axioms EG617.simplePivotRowSound

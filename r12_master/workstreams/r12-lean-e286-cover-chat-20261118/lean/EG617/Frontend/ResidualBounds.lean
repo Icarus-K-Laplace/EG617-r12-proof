@@ -450,4 +450,77 @@ theorem front_recurrence_triangle_split (G : SimpleGraph V) (a M₂ M₃ : ℕ)
       dsimp only
       exact Or.inl (by omega)
 
+
+/-- Shell contribution in the single-seed recurrence. The core lower bound
+E is used only to rule out a triangle by its enlarged-core hereditary cap. -/
+def simpleShellFloor (a h m E M₂ M₃ : ℕ) : ℕ :=
+  let defect := (h+1).choose 2 - D (h+1)
+  let one := if 11 ≤ h then m - M₂ - 1 else 0
+  let base := max defect one
+  if 12 ≤ h then
+    let pair := max base (2 * (m - M₂ - 2))
+    if 3 ≤ a ∧ E + (m - M₃) ≤ D (m+3) then
+      min pair (max base (m - M₃ - 3))
+    else pair
+  else base
+
+/-- Soundness of one row of the simplified recurrence for an actual pivot. -/
+theorem simplePivotRowSound (G : SimpleGraph V) (a E M₂ M₃ : ℕ)
+    (ha : CoreAdmissible a G) (p : V) (hd : ∀ z, G.degree p ≤ G.degree z)
+    (coreFloor : E ≤ coreInducedEdgeCount G (Gᶜ.neighborFinset p))
+    (small₂ : ∀ U : Finset V, CoreAdmissible (a-2) (G.induce (U : Set V)) → U.card ≤ M₂)
+    (small₃ : ∀ U : Finset V, CoreAdmissible (a-3) (G.induce (U : Set V)) → U.card ≤ M₃) :
+    max ((Fintype.card V * G.degree p + 1) / 2)
+      (E + (G.degree p+1).choose 2 +
+        simpleShellFloor a (G.degree p) (Gᶜ.neighborFinset p).card E M₂ M₃) ≤ G.edgeFinset.card := by
+  classical
+  let h := G.degree p
+  let C := Gᶜ.neighborFinset p
+  let m := C.card
+  let q := coreInducedEdgeCount Gᶜ (G.neighborFinset p) +
+    ∑ z ∈ G.neighborFinset p, (G.degree z - G.degree p)
+  have d := front_closed_shell_defect G p ha.2.2
+  have dq : (h+1).choose 2 - D (h+1) ≤ q := by
+    dsimp only [h,q]
+    omega
+  let base := max ((h+1).choose 2 - D (h+1)) (if 11 ≤ h then m-M₂-1 else 0)
+  have baseQ : base ≤ q := by
+    dsimp only [base]
+    apply max_le dq
+    split
+    · rename_i hi
+      exact front_recurrence_one_pair G a M₂ ha p hd hi small₂
+    · exact Nat.zero_le _
+  have floorQ : simpleShellFloor a h m E M₂ M₃ ≤ q := by
+    unfold simpleShellFloor
+    change (if 12 ≤ h then
+      (if 3 ≤ a ∧ E + (m-M₃) ≤ D (m+3) then
+        min (max base (2*(m-M₂-2))) (max base (m-M₃-3))
+       else max base (2*(m-M₂-2))) else base) ≤ q
+    split
+    · rename_i hh
+      have channels := front_recurrence_triangle_split G a M₂ M₃ ha p hd hh small₂ small₃
+      rcases channels with pair | ⟨amin,tr,cap⟩
+      · have pairQ : max base (2*(m-M₂-2)) ≤ q := max_le baseQ pair
+        split
+        · exact (min_le_left _ _).trans pairQ
+        · exact pairQ
+      · have fit : E + (m-M₃) ≤ D (m+3) := by
+          have e : E ≤ coreInducedEdgeCount G C := coreFloor
+          omega
+        rw [if_pos ⟨amin,fit⟩]
+        exact (min_le_right _ _).trans (max_le baseQ tr)
+    · exact baseQ
+  have ledger := front_pivot_energy G p hd
+  have e : E ≤ coreInducedEdgeCount G C := coreFloor
+  have degree := front_minimum_degree_sum G p hd
+  have row : E+(h+1).choose 2+simpleShellFloor a h m E M₂ M₃ ≤ G.edgeFinset.card := by
+    have eq : G.edgeFinset.card = (h+1).choose 2 + q + coreInducedEdgeCount G C := by
+      dsimp only [h,q,C]
+      dsimp only at ledger
+      omega
+    omega
+  have half : (Fintype.card V * G.degree p + 1)/2 ≤ G.edgeFinset.card := by omega
+  exact max_le half row
+
 end EG617
