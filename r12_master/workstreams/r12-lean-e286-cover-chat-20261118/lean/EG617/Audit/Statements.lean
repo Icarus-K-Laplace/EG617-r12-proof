@@ -227,6 +227,11 @@ public import EG617
 #check EG617.front_regular_block_residual
 #check EG617.front_pivot_energy
 #check EG617.front_closed_shell_defect
+#check EG617.front_coloring_residual
+#check EG617.frontMaxOrder
+#check EG617.front_context_iso
+#check EG617.front_context_order
+#check EG617.front_context_row_capacity
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

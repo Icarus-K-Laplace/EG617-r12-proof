@@ -227,6 +227,11 @@ public import EG617
 #print axioms EG617.front_regular_block_residual
 #print axioms EG617.front_pivot_energy
 #print axioms EG617.front_closed_shell_defect
+#print axioms EG617.front_coloring_residual
+#print axioms EG617.frontMaxOrder
+#print axioms EG617.front_context_iso
+#print axioms EG617.front_context_order
+#print axioms EG617.front_context_row_capacity
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

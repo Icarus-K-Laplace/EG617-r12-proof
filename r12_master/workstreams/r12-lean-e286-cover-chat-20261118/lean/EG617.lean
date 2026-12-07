@@ -71,3 +71,4 @@ public import EG617.Core.CoverH12
 public import EG617.Core.CoverTerminal
 public import EG617.Frontend.Context49
 public import EG617.Frontend.BlockExtraction
+public import EG617.Frontend.ResidualBounds
