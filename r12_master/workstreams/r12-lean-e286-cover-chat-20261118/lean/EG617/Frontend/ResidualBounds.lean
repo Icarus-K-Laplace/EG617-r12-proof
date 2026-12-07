@@ -373,7 +373,7 @@ theorem front_recurrence_triangle_split (G : SimpleGraph V) (a M₂ M₃ : ℕ)
     let C := Gᶜ.neighborFinset p
     let q := coreInducedEdgeCount Gᶜ A + ∑ z ∈ A, (G.degree z - G.degree p)
     2 * (C.card - M₂ - 2) ≤ q ∨
-      ((C.card - M₃ - 3) ≤ q ∧
+      (3 ≤ a ∧ (C.card - M₃ - 3) ≤ q ∧
       coreInducedEdgeCount G C + (C.card - M₃) ≤ D (C.card + 3)) := by
   classical
   let A := G.neighborFinset p
@@ -388,7 +388,8 @@ theorem front_recurrence_triangle_split (G : SimpleGraph V) (a M₂ M₃ : ℕ)
     rw [ct] at tiny cap
     change coreInducedEdgeCount Gᶜ T ≤ 3 at tiny
     dsimp only
-    exact Or.inr ⟨by omega, by simpa only [Nat.add_comm] using cap⟩
+    have minA : 3 ≤ a := by simpa only [ct] using ha.1 T ind
+    exact Or.inr ⟨minA, by omega, by simpa only [Nat.add_comm] using cap⟩
   · have cardA : 12 ≤ A.card := by rw [SimpleGraph.card_neighborFinset_eq_degree]; exact hh
     obtain ⟨B,bs,bc⟩ := Finset.exists_subset_card_eq cardA
     rcases front_shell_triangle_or_matching G ha.2.1 p B bc bs with tr|mat

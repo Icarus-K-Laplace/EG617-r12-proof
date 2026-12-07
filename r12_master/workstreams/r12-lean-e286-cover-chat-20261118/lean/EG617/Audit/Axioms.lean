@@ -528,3 +528,6 @@ public import EG617
 #print axioms EG617.front_R12_of_residual_table
 #print axioms EG617.front_recurrence_one_pair
 #print axioms EG617.front_recurrence_triangle_split
+#print axioms EG617.simpleResidualOrdinaryStops
+#print axioms EG617.simpleResidualRegularStop
+#print axioms EG617.front_R12_of_simple_table_sound

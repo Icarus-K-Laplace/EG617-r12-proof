@@ -528,3 +528,6 @@ public import EG617
 #check EG617.front_R12_of_residual_table
 #check EG617.front_recurrence_one_pair
 #check EG617.front_recurrence_triangle_split
+#check EG617.simpleResidualOrdinaryStops
+#check EG617.simpleResidualRegularStop
+#check EG617.front_R12_of_simple_table_sound
