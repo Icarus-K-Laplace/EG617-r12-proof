@@ -65,6 +65,8 @@ The result is the fixed r=12 case only. The Lean formalization scope is the root
 EOF
 cp "$WORK/bundle/RELEASE_NOTE_v2.md" "$DIST/"
 cp "$ROOT/ZENODO_V2_METADATA_DRAFT.md" "$WORK/bundle/"
+cp "$REPO/PUBLICATION/ZENODO_V2_UPLOAD.md" "$WORK/bundle/"
+cp "$REPO/PUBLICATION/zenodo_v2_upload_draft.py" "$WORK/bundle/"
 (
   cd "$DIST"
   sha256sum PAPER.pdf EG617_r12_Paper_Source_v2.zip EG617_r12_Lean_Verified_144a197af947420a0ef57d2bfe0866abe2d67d0f.zip EG617_r12_Audit_Baseline_20261207.zip RELEASE_NOTE_v2.md > SHA256SUMS_v2.txt
