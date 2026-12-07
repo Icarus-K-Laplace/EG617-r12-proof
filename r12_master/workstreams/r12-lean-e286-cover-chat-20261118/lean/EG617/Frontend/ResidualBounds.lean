@@ -506,9 +506,9 @@ theorem simplePivotRowSound (G : SimpleGraph V) (a E M₂ M₃ : ℕ)
         · exact (min_le_left _ _).trans pairQ
         · exact pairQ
       · have fit : E + (m-M₃) ≤ D (m+3) := by
-          have e : E ≤ coreInducedEdgeCount G C := coreFloor
-          omega
-        rw [if_pos ⟨amin,fit⟩]
+          change E + ((Gᶜ.neighborFinset p).card - M₃) ≤ D ((Gᶜ.neighborFinset p).card + 3)
+          exact (Nat.add_le_add_right coreFloor _).trans cap
+        rw [ite_eq_left ⟨amin,fit⟩]
         exact (min_le_right _ _).trans (max_le baseQ tr)
     · exact baseQ
   have ledger := front_pivot_energy G p hd
