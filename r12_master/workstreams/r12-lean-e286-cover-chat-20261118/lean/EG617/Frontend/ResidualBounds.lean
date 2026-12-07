@@ -241,4 +241,39 @@ theorem front_shell_triangle_or_matching (G : SimpleGraph V) (cliques : CoreCliq
   subst t
   exact ⟨a,aa,b,bb,s,hs,ab,sb.symm,sa.symm,mab,mbs,mat⟩
 
+
+/-- Degree-sum lower bound in the minimum-pivot recurrence. -/
+theorem front_minimum_degree_sum (G : SimpleGraph V) (p : V)
+    (hd : ∀ v, G.degree p ≤ G.degree v) :
+    Fintype.card V * G.degree p ≤ 2 * G.edgeFinset.card := by
+  classical
+  have sum := Finset.sum_le_sum (s := (Finset.univ : Finset V))
+    (f := fun _ => G.degree p) (g := fun v => G.degree v) (fun v _ => hd v)
+  simp only [Finset.sum_const, Finset.card_univ, smul_eq_mul] at sum
+  rw [G.sum_degrees_eq_twice_card_edges] at sum
+  simpa only [SimpleGraph.edgeFinset_card, Set.fintypeCard_eq_ncard] using sum
+
+/-- In the triangle-free branch, two disjoint missing pairs pay two row
+charges, and Mantel's four-vertex bound loses at most four. -/
+theorem front_pivot_two_pair_mantel (G : SimpleGraph V) (p : V)
+    (hd : ∀ z, G.degree p ≤ G.degree z) (I J : Finset V)
+    (i2 : I.card = 2) (j2 : J.card = 2) (dis : Disjoint I J)
+    (sub : I ∪ J ⊆ G.neighborFinset p)
+    (cf : (Gᶜ.induce ((I ∪ J : Finset V) : Set V)).CliqueFree 3)
+    (b : ℕ) (li : b ≤ adjCount G I (Gᶜ.neighborFinset p))
+    (lj : b ≤ adjCount G J (Gᶜ.neighborFinset p)) :
+    2 * b ≤ coreInducedEdgeCount Gᶜ (G.neighborFinset p) +
+      (∑ z ∈ G.neighborFinset p, (G.degree z - G.degree p)) + 4 := by
+  classical
+  have ct : (I ∪ J).card = 4 := by rw [Finset.card_union_of_disjoint dis,i2,j2]
+  have mantel := cf.card_edgeFinset_le
+  rw [SimpleGraph.turanNumber_two] at mantel
+  simp only [SimpleGraph.edgeFinset_card, Set.fintypeCard_eq_ncard, Set.ncard_coe_finset, ct] at mantel
+  have bound : coreInducedEdgeCount Gᶜ (I ∪ J) ≤ 4 := by
+    simpa only [coreInducedEdgeCount,SimpleGraph.edgeFinset_card,Set.fintypeCard_eq_ncard] using mantel
+  have merge := adjCount_union_left G I J (Gᶜ.neighborFinset p) dis
+  have led := cover_pivot_subset_charge G p rfl hd (I ∪ J) sub
+  dsimp only at led
+  omega
+
 end EG617

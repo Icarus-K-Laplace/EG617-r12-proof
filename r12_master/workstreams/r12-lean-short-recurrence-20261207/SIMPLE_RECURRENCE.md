@@ -1,0 +1,3 @@
+# Reduced arithmetic obligations
+
+In the triangle-specific recurrence, drop every generic Turán partition lower bound (whole graph, missing subgraph, and matching endpoint set), the standalone shell density term, and the cap test on the core plus a pair. Retain the closed shell defect, minimum degree sum, one-pair charge beta−1, two-pair Mantel charge under the no-triangle branch, and the triangle charge plus cap on the core augmented by the triangle. The terminal 61-vertex alternative is unchanged. The 132-vertex bound weakens from 790 to **787**, still above 781. This is an exact integer JavaScript replay, not a proof of the Lean recurrence or a new graph theorem for unrelated instances.

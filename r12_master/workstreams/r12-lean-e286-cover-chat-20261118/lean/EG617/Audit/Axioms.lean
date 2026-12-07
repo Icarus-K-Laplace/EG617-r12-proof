@@ -523,3 +523,5 @@ public import EG617
 #print axioms EG617.front_row_capacity_of_induced_bound
 #print axioms EG617.front_shell_missing_edge
 #print axioms EG617.front_shell_triangle_or_matching
+#print axioms EG617.front_minimum_degree_sum
+#print axioms EG617.front_pivot_two_pair_mantel
