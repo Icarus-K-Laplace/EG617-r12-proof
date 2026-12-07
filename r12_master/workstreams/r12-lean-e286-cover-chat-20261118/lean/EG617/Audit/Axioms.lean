@@ -539,3 +539,5 @@ public import EG617
 #print axioms EG617.simpleResidualLower
 #print axioms EG617.simpleStopAt
 #print axioms EG617.simpleStopGrid
+#print axioms EG617.front_context_transport
+#print axioms EG617.simpleResidualSingleSeed

@@ -539,3 +539,5 @@ public import EG617
 #check EG617.simpleResidualLower
 #check EG617.simpleStopAt
 #check EG617.simpleStopGrid
+#check EG617.front_context_transport
+#check EG617.simpleResidualSingleSeed
