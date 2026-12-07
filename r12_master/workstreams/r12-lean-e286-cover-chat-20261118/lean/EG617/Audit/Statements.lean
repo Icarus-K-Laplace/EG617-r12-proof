@@ -518,3 +518,5 @@ public import EG617
 #check EG617.exists_colorGraph_card_edgeFinset_le_870
 #check EG617.inducedColorGraph_compl_cliqueFree
 #check EG617.tau12_le_colorEdgeCount
+#check EG617.front_context_row_constraints
+#check EG617.front_context_pivot_constraints

@@ -124,4 +124,49 @@ theorem front_context_row_capacity (c : EdgeColoring) (hc : ValidColoring c) (i 
   have eqn := Finset.card_sdiff_add_card_eq_card sub
   change U.card + R.card = _ at eqn
   omega
+
+/-- A small independent set consumes capacity in the core and forces enough
+cross-edges to be paid by the hereditary cap on the enlarged core. -/
+theorem front_context_row_constraints (c : EdgeColoring) (hc : ValidColoring c) (i : Color)
+    (G : SimpleGraph V) (f : V → Vertex) (inj : Function.Injective f)
+    (adj : ∀ x y, G.Adj x y ↔ (colorGraph c i).Adj (f x) (f y))
+    (a : ℕ) (ha : CoreAdmissible a G) (I C : Finset V) (dis : Disjoint I C)
+    (ind : G.IsIndepSet (I : Set V)) :
+    let b := C.card - frontMaxOrder (a - I.card)
+    b ≤ adjCount G I C ∧ coreInducedEdgeCount G C + b ≤ D (I.card + C.card) := by
+  classical
+  dsimp only
+  have row := front_context_row_capacity c hc i G f inj adj a ha I C dis ind
+  have lower : C.card - frontMaxOrder (a - I.card) ≤ adjCount G I C := by omega
+  have split := core_edge_count_union G I C dis
+  have cap := ha.2.2 (I ∪ C)
+  rw [Finset.card_union_of_disjoint dis] at cap
+  exact ⟨lower, by omega⟩
+
+/-- Recurrence input from a missing shell edge or triangle. The same theorem
+handles both sizes, preserving the original-colour embedding. -/
+theorem front_context_pivot_constraints (c : EdgeColoring) (hc : ValidColoring c) (i : Color)
+    (G : SimpleGraph V) (f : V → Vertex) (inj : Function.Injective f)
+    (adj : ∀ x y, G.Adj x y ↔ (colorGraph c i).Adj (f x) (f y))
+    (a : ℕ) (ha : CoreAdmissible a G) (p : V) (hd : ∀ z, G.degree p ≤ G.degree z)
+    (I : Finset V) (sub : I ⊆ G.neighborFinset p) (ind : G.IsIndepSet (I : Set V)) :
+    let A := G.neighborFinset p
+    let C := Gᶜ.neighborFinset p
+    let b := C.card - frontMaxOrder (a - I.card)
+    let q := coreInducedEdgeCount Gᶜ A + ∑ z ∈ A, (G.degree z - G.degree p)
+    b ≤ q + coreInducedEdgeCount Gᶜ I ∧
+      coreInducedEdgeCount G C + b ≤ D (I.card + C.card) := by
+  classical
+  dsimp only
+  let C := Gᶜ.neighborFinset p
+  have dis : Disjoint I C := Finset.disjoint_left.mpr (fun v hin hc' =>
+    ((SimpleGraph.compl_adj G p v).mp ((SimpleGraph.mem_neighborFinset Gᶜ p v).mp hc')).2
+      ((SimpleGraph.mem_neighborFinset G p v).mp (sub hin)))
+  obtain ⟨row, cap⟩ := front_context_row_constraints c hc i G f inj adj a ha I C dis ind
+  have charge := cover_pivot_subset_charge G p rfl hd I sub
+  dsimp only at charge row cap
+  refine ⟨?_, cap⟩
+  change C.card - frontMaxOrder (a - I.card) ≤ _
+  omega
+
 end EG617
