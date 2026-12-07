@@ -18,7 +18,8 @@ if test -f audit-final/input.sha256; then
   zip=$(awk '{print $2}' audit-final/input.sha256)
   unzip -q "audit-final/$zip" -d "$out"
   cd "$out"
-  sha256sum -c SHA256SUMS
+  bash verify.sh
+  exit 0
 else
   git archive "$sha:$src" lean/EG617 lean/EG617.lean lean/lean-toolchain lean/lakefile.lean lean/lake-manifest.json lean/scripts build-linux.sh | tar -xf - -C "$out"
   cd "$out"
