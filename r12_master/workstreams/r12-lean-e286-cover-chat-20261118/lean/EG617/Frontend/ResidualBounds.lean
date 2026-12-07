@@ -320,4 +320,133 @@ theorem front_R12_of_residual_table (lower : ℕ → ℕ → Option ℕ)
     have impossible := regular L entry
     omega
 
+
+private theorem front_independent_two (G : SimpleGraph V) (x y : V) (miss : ¬G.Adj x y) :
+    G.IsIndepSet (({x,y} : Finset V) : Set V) := by
+  classical
+  intro u hu v hv ne
+  simp only [Finset.mem_coe,Finset.mem_insert,Finset.mem_singleton] at hu hv
+  rcases hu with rfl|rfl <;> rcases hv with rfl|rfl <;>
+    first | contradiction | exact miss | exact fun e => miss e.symm
+
+/-- One missing pair gives the baseline charge for every shell of size at least 11. -/
+theorem front_recurrence_one_pair (G : SimpleGraph V) (a M : ℕ)
+    (ha : CoreAdmissible a G) (p : V) (hd : ∀ z, G.degree p ≤ G.degree z)
+    (hh : 11 ≤ G.degree p)
+    (small : ∀ U : Finset V, CoreAdmissible (a-2) (G.induce (U : Set V)) → U.card ≤ M) :
+    let b := (Gᶜ.neighborFinset p).card - M
+    let q := coreInducedEdgeCount Gᶜ (G.neighborFinset p) +
+      ∑ z ∈ G.neighborFinset p, (G.degree z - G.degree p)
+    b - 1 ≤ q := by
+  classical
+  let A := G.neighborFinset p
+  have cardA : 11 ≤ A.card := by
+    change 11 ≤ (G.neighborFinset p).card
+    rwa [SimpleGraph.card_neighborFinset_eq_degree]
+  obtain ⟨x,hx,y,hy,ne,miss⟩ := front_shell_missing_edge G ha.2.1 p A (fun _ h => h) cardA
+  let I : Finset V := {x,y}
+  have ci : I.card = 2 := Finset.card_pair ne
+  have si : I ⊆ A := by
+    intro u hu
+    simp only [I,Finset.mem_insert,Finset.mem_singleton] at hu
+    rcases hu with rfl|rfl <;> assumption
+  have subBound (U : Finset V) : CoreAdmissible (a-I.card) (G.induce (U : Set V)) → U.card ≤ M := by
+    rw [ci]
+    exact small U
+  have led := (front_pivot_constraints_of_induced_bound G a M ha p hd I si
+    (front_independent_two G x y miss) subBound).1
+  have tiny := core_induced_edges_le_choose Gᶜ I
+  rw [ci] at tiny
+  change coreInducedEdgeCount Gᶜ I ≤ 1 at tiny
+  dsimp only
+  omega
+
+/-- For shell size >=12, the two channels used by the simplified recurrence.
+The triangle channel keeps the enlarged-core hereditary cap; the other
+channel uses two disjoint pairs and Mantel on their four endpoints. -/
+theorem front_recurrence_triangle_split (G : SimpleGraph V) (a M₂ M₃ : ℕ)
+    (ha : CoreAdmissible a G) (p : V) (hd : ∀ z, G.degree p ≤ G.degree z)
+    (hh : 12 ≤ G.degree p)
+    (small₂ : ∀ U : Finset V, CoreAdmissible (a-2) (G.induce (U : Set V)) → U.card ≤ M₂)
+    (small₃ : ∀ U : Finset V, CoreAdmissible (a-3) (G.induce (U : Set V)) → U.card ≤ M₃) :
+    let A := G.neighborFinset p
+    let C := Gᶜ.neighborFinset p
+    let q := coreInducedEdgeCount Gᶜ A + ∑ z ∈ A, (G.degree z - G.degree p)
+    2 * (C.card - M₂ - 2) ≤ q ∨
+      ((C.card - M₃ - 3) ≤ q ∧
+      coreInducedEdgeCount G C + (C.card - M₃) ≤ D (C.card + 3)) := by
+  classical
+  let A := G.neighborFinset p
+  let C := Gᶜ.neighborFinset p
+  by_cases tri : ∃ T : Finset V, T ⊆ A ∧ T.card = 3 ∧ G.IsIndepSet (T : Set V)
+  · obtain ⟨T,ts,ct,ind⟩ := tri
+    have bound (U : Finset V) : CoreAdmissible (a-T.card) (G.induce (U : Set V)) → U.card ≤ M₃ := by
+      rw [ct]
+      exact small₃ U
+    obtain ⟨lb,cap⟩ := front_pivot_constraints_of_induced_bound G a M₃ ha p hd T ts ind bound
+    have tiny := core_induced_edges_le_choose Gᶜ T
+    rw [ct] at tiny cap
+    change coreInducedEdgeCount Gᶜ T ≤ 3 at tiny
+    dsimp only
+    exact Or.inr ⟨by omega, by simpa only [Nat.add_comm] using cap⟩
+  · have cardA : 12 ≤ A.card := by rw [SimpleGraph.card_neighborFinset_eq_degree]; exact hh
+    obtain ⟨B,bs,bc⟩ := Finset.exists_subset_card_eq cardA
+    rcases front_shell_triangle_or_matching G ha.2.1 p B bc bs with tr|mat
+    · obtain ⟨x,hx,y,hy,z,hz,xy,yz,xz,mxy,myz,mxz⟩ := tr
+      let T : Finset V := {x,y,z}
+      have ts : T ⊆ A := by
+        intro v vT
+        simp only [T,Finset.mem_insert,Finset.mem_singleton] at vT
+        rcases vT with rfl|rfl|rfl <;> exact bs (by assumption)
+      have ti : G.IsIndepSet (T : Set V) := by
+        intro u hu v hv ne
+        simp only [T,Finset.mem_coe,Finset.mem_insert,Finset.mem_singleton] at hu hv
+        rcases hu with rfl|rfl|rfl <;> rcases hv with rfl|rfl|rfl <;>
+          first | contradiction | assumption | exact fun e => mxy e.symm |
+            exact fun e => myz e.symm | exact fun e => mxz e.symm
+      exact (tri ⟨T,ts,by simp [T,xy,yz,xz],ti⟩).elim
+    · obtain ⟨x,hx,y,hy,z,hz,w,hw,xy,zw,dis,mxy,mzw⟩ := mat
+      let I : Finset V := {x,y}
+      let J : Finset V := {z,w}
+      have i2 : I.card = 2 := Finset.card_pair xy
+      have j2 : J.card = 2 := Finset.card_pair zw
+      have iA : I ⊆ A := by
+        intro v hv
+        simp only [I,Finset.mem_insert,Finset.mem_singleton] at hv
+        rcases hv with rfl|rfl <;> exact bs (by assumption)
+      have jA : J ⊆ A := by
+        intro v hv
+        simp only [J,Finset.mem_insert,Finset.mem_singleton] at hv
+        rcases hv with rfl|rfl <;> exact bs (by assumption)
+      have li := (front_row_constraints_of_induced_bound G a M₂ ha I C
+        (Finset.disjoint_left.mpr (fun v vi vc =>
+          ((SimpleGraph.compl_adj G p v).mp ((SimpleGraph.mem_neighborFinset Gᶜ p v).mp vc)).2
+            ((SimpleGraph.mem_neighborFinset G p v).mp (iA vi))))
+        (front_independent_two G x y mxy) (by simpa only [i2] using small₂)).1
+      have lj := (front_row_constraints_of_induced_bound G a M₂ ha J C
+        (Finset.disjoint_left.mpr (fun v vj vc =>
+          ((SimpleGraph.compl_adj G p v).mp ((SimpleGraph.mem_neighborFinset Gᶜ p v).mp vc)).2
+            ((SimpleGraph.mem_neighborFinset G p v).mp (jA vj))))
+        (front_independent_two G z w mzw) (by simpa only [j2] using small₂)).1
+      have cf : (Gᶜ.induce ((I ∪ J : Finset V) : Set V)).CliqueFree 3 := by
+        intro U hu
+        let T := U.image (fun v : (↑(I ∪ J) : Set V) => v.val)
+        have ct : T.card = 3 := (Finset.card_image_of_injective _ Subtype.val_injective).trans hu.card_eq
+        have ts : T ⊆ A := by
+          intro v vT
+          obtain ⟨u,_,rfl⟩ := Finset.mem_image.mp vT
+          exact (Finset.union_subset iA jA) u.property
+        have ti : G.IsIndepSet (T : Set V) := by
+          intro u hu' v hv' ne
+          obtain ⟨s,hs,rfl⟩ := Finset.mem_image.mp hu'
+          obtain ⟨t,ht,rfl⟩ := Finset.mem_image.mp hv'
+          exact ((SimpleGraph.compl_adj G s.val t.val).mp
+            (hu.isClique hs ht (fun e => ne (congrArg Subtype.val e)))).2
+        exact tri ⟨T,ts,ct,ti⟩
+      have lower := front_pivot_two_pair_mantel G p hd I J i2 j2 dis (Finset.union_subset iA jA)
+        cf (C.card-M₂) li lj
+      dsimp only [C] at lower
+      dsimp only
+      exact Or.inl (by omega)
+
 end EG617
