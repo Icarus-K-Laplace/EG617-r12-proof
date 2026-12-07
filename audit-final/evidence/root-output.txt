@@ -1,0 +1,4 @@
+EG617.eg617_r12 : EG617.EG617R12Statement
+'EG617.eg617_r12' depends on axioms: [propext, Classical.choice, Quot.sound]
+EG617.originalProblem_iff_missingColor.mp
+  EG617.eg617_r12 : ∀ (c : EG617.EdgeColoring), ∃ S, S.card = 13 ∧ ∃ i, ∀ (e : EG617.Edge), EG617.Inside e S → c e ≠ i

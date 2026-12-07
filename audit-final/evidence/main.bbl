@@ -1,0 +1,78 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Andr{\'a}sfai et~al.(1974)Andr{\'a}sfai, Erd{\H{o}}s, and
+  S{\'o}s]{AndrasfaiErdosSos1974}
+B.~Andr{\'a}sfai, P.~Erd{\H{o}}s, and V.~T. S{\'o}s.
+\newblock On the connection between chromatic number, maximal clique and
+  minimal degree of a graph.
+\newblock \emph{Discrete Mathematics}, 8\penalty0 (3):\penalty0 205--218, 1974.
+\newblock \doi{10.1016/0012-365X(74)90133-2}.
+
+\bibitem[Brooks(1941)]{Brooks1941}
+R.~L. Brooks.
+\newblock On colouring the nodes of a network.
+\newblock \emph{Mathematical Proceedings of the Cambridge Philosophical
+  Society}, 37\penalty0 (2):\penalty0 194--197, 1941.
+\newblock \doi{10.1017/S030500410002168X}.
+
+\bibitem[{Erd{\H{o}}s Problems project}(2026)]{Erdos617Claims2026}
+{Erd{\H{o}}s Problems project}.
+\newblock Claims on {Erd{\H{o}}s} problem 617, 2026.
+\newblock URL
+  \url{https://erdosproblems.ai/wiki/problems/extremal_graph_theory/E0617/claims}.
+\newblock Secondary index of public fixed-case claims; updated 8 October 2026,
+  accessed 1 November 2026.
+
+\bibitem[Erd{\H{o}}s and Gy{\'a}rf{\'a}s(1999)]{ErdosGyarfas1999}
+Paul Erd{\H{o}}s and Andr{\'a}s Gy{\'a}rf{\'a}s.
+\newblock Split and balanced colorings of complete graphs.
+\newblock \emph{Discrete Mathematics}, 200\penalty0 (1--3):\penalty0 79--86,
+  1999.
+\newblock \doi{10.1016/S0012-365X(98)00323-9}.
+
+\bibitem[Kang and Pikhurko(2005)]{KangPikhurko2005}
+M.~Kang and O.~Pikhurko.
+\newblock Maximum $k_{r+1}$-free graphs which are not $r$-partite.
+\newblock \emph{Matematychni Studii}, 24\penalty0 (1):\penalty0 12--20, 2005.
+\newblock \doi{10.30970/ms.24.1.12-20}.
+
+\bibitem[Mantel(1907)]{Mantel1907}
+W.~Mantel.
+\newblock Problem 28.
+\newblock \emph{Wiskundige Opgaven}, 10:\penalty0 60--61, 1907.
+\newblock Solution by H. Gouwentak, W. Mantel, J. Teixeira de Mattes, F. Schuh
+  and W. A. Wythoff.
+
+\bibitem[Sneiderman(2026)]{SneidermanFixedCases2026}
+Robert Sneiderman.
+\newblock Fixed-case proof claims for {Erd{\H{o}}s} problem 617: $r=5$ through
+  $r=9$.
+\newblock Public preprints and computational artifacts, 2026.
+\newblock URL \url{https://github.com/Robby955/erdos-617-fixed-cases}.
+\newblock Individual manuscripts and artifacts dated 17--24 July 2026;
+  unrefereed.
+
+\bibitem[{Terpstra Research}(2026)]{Terpstra2026FixedCases}
+{Terpstra Research}.
+\newblock The fixed cases $r=10$ and $r=11$ of {Erd{\H{o}}s} problem 617.
+\newblock Preprint draft and computational artifact, release v0.1.1, 2026.
+\newblock URL \url{https://github.com/terpstra-research/erdos-617-r10-r11}.
+\newblock Released 12 August 2026; AI-authored under Adam Lee Terpstra's
+  direction; not externally peer reviewed or proof-assistant formalized.
+
+\bibitem[Tur{\'a}n(1941)]{Turan1941}
+P.~Tur{\'a}n.
+\newblock On an extremal problem in graph theory.
+\newblock \emph{Mat. Fiz. Lapok}, 48:\penalty0 436--452, 1941.
+
+\bibitem[Xia and Szeider(2026)]{XiaSzeider2026}
+Hai Xia and Stefan Szeider.
+\newblock Erd{\H{o}}s--gy{\'a}rf{\'a}s balanced five-colorings, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.24484}.
+
+\end{thebibliography}

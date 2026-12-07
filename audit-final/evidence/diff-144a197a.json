@@ -1,0 +1,25 @@
+{
+  "base": "7e2cd9003b0acb82b72cdf26da9300a130963d5f",
+  "head": "144a197af947420a0ef57d2bfe0866abe2d67d0f",
+  "status": "ahead",
+  "commits": [
+    [
+      "144a197af947420a0ef57d2bfe0866abe2d67d0f",
+      "Record first EG617 root acceptance and independently log exact root axioms"
+    ]
+  ],
+  "files": [
+    [
+      ".github/workflows/eg617-r12-lean-short-recurrence.yml",
+      "modified",
+      32,
+      0
+    ],
+    [
+      "r12_master/workstreams/r12-lean-short-recurrence-20261207/LEAN_ROOT_CERTIFICATION.md",
+      "added",
+      15,
+      0
+    ]
+  ]
+}

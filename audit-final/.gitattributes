@@ -1,0 +1,15 @@
+# Preserve the exact delivered bytes for checksums on all platforms.
+*.zip binary
+*.gz binary
+*.pdf binary
+*.md -text
+*.txt -text
+*.json -text
+*.log -text
+*.blg -text
+*.bbl -text
+*.tex -text
+*.bib -text
+*.sha256 -text
+SOURCE_SHA256 -text
+SHA256SUMS -text

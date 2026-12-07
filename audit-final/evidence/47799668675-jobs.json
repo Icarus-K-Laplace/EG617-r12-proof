@@ -1,0 +1,81 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 146562185793,
+      "run_id": 47799668675,
+      "workflow_name": "EG617 Lean front-end diagnostics",
+      "head_branch": "workstream/r12-lean-short-recurrence-20261207",
+      "run_url": "https://api.github.com/repos/Icarus-K-Laplace/EG617-r12-proof/actions/runs/47799668675",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVSQ8Sc8AAAAiH8l6QQ",
+      "head_sha": "7e2cd9003b0acb82b72cdf26da9300a130963d5f",
+      "url": "https://api.github.com/repos/Icarus-K-Laplace/EG617-r12-proof/actions/jobs/146562185793",
+      "html_url": "https://github.com/Icarus-K-Laplace/EG617-r12-proof/actions/runs/47799668675/job/146562185793",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T10:23:34Z",
+      "started_at": "2026-12-07T10:23:37Z",
+      "completed_at": "2026-12-07T10:29:07Z",
+      "name": "kernel",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T10:23:37Z",
+          "completed_at": "2026-12-07T10:23:40Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T10:23:40Z",
+          "completed_at": "2026-12-07T10:23:44Z"
+        },
+        {
+          "name": "Install pinned Lean 4.35.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T10:23:44Z",
+          "completed_at": "2026-12-07T10:23:53Z"
+        },
+        {
+          "name": "Standalone build with compiler annotations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T10:23:53Z",
+          "completed_at": "2026-12-07T10:29:03Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-07T10:29:03Z",
+          "completed_at": "2026-12-07T10:29:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-07T10:29:04Z",
+          "completed_at": "2026-12-07T10:29:04Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Icarus-K-Laplace/EG617-r12-proof/check-runs/146562185793",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003012,
+      "runner_name": "GitHub Actions 1000003012",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
