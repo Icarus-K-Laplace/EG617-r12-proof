@@ -28,6 +28,7 @@ The final audit snapshot is pinned at commit [81ca1023751a3961f2abf69d100e4b7d03
 ### Start here
 
 1. [V2 release-preparation notes](release-v2/README.md)
+2. [Zenodo v2 upload and draft-verification procedure](PUBLICATION/ZENODO_V2_UPLOAD.md)
 2. [Final independent audit report](audit-final/FINAL_AUDIT.md)
 3. [Paper-to-Lean correspondence map](audit-final/PAPER_LEAN_MAP.md)
 4. [Reproducible Lean source ZIP](audit-final/EG617_r12_Lean_Verified_144a197af947420a0ef57d2bfe0866abe2d67d0f.zip)

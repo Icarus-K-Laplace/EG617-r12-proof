@@ -44,4 +44,4 @@ The GitHub Actions workflow runs this build in a pinned TeX Live 2025 container 
 - Concept DOI: [10.5281/zenodo.23856031](https://doi.org/10.5281/zenodo.23856031).
 - v2 DOI: not assigned; v2 is not yet published.
 
-See **ZENODO_V2_METADATA_DRAFT.md** for the proposed metadata. Preserve v1 unchanged and create a new version only after the user approves the exact built files and metadata.
+See **ZENODO_V2_METADATA_DRAFT.md** for the proposed metadata and [PUBLICATION/ZENODO_V2_UPLOAD.md](../PUBLICATION/ZENODO_V2_UPLOAD.md) for the guarded draft-upload procedure. The helper never publishes; final publication remains an explicit Zenodo UI action after preview review. Preserve v1 unchanged and create a new version only after the user approves the exact built files and metadata.
