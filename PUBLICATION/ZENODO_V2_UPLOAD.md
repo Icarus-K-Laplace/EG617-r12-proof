@@ -39,8 +39,8 @@ From the repository checkout containing PUBLICATION/zenodo_v2_upload_draft.py, r
 The script:
 
 - confirms the public v1 DOI and Concept DOI;
-- confirms that the v2 draft shares the exact same Zenodo `conceptrecid` as v1, so an unrelated standalone upload is rejected before any write;
-- requires an editable, unpublished draft;
+- confirms that the v2 draft shares the exact same Zenodo `conceptrecid` and `conceptdoi` as v1, so an unrelated standalone upload is rejected before any write;
+- requires an editable, unpublished draft (Zenodo may report its state as `unsubmitted` or `inprogress`);
 - preserves inherited upload_type, publication_type, license, access_right, publication_date, and other metadata;
 - sets the creator to Qiankai Tong / ORCID 0009-0000-7558-3296 with no affiliation;
 - updates the title, description, and keywords;

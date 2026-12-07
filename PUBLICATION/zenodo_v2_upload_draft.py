@@ -152,23 +152,27 @@ def main():
 
     draft_id = int(args.draft_id)
     draft = api_json("GET", f"/deposit/depositions/{draft_id}", token)
-    if draft.get("state") != "inprogress" or draft.get("submitted") is not False:
-        raise RuntimeError("The supplied deposition is not an editable unpublished draft; no changes made.")
+    if draft.get("state") not in {"inprogress", "unsubmitted"} or draft.get("submitted") is not False:
+        raise RuntimeError(
+            "The supplied deposition is not an editable unpublished draft "
+            "(expected state=inprogress/unsubmitted and submitted=false); no changes made."
+        )
 
-    # A true Zenodo New version draft must share the conceptrecid with v1.
+    # A true Zenodo New version draft must share both conceptrecid and conceptdoi with v1.
     # This prevents accidentally replacing files in an unrelated standalone upload.
     v1_conceptrecid = v1.get("conceptrecid")
     draft_conceptrecid = draft.get("conceptrecid")
-    if v1_conceptrecid is None or draft_conceptrecid is None:
+    draft_conceptdoi = draft.get("conceptdoi")
+    if v1_conceptrecid is None or draft_conceptrecid is None or draft_conceptdoi is None:
         raise RuntimeError(
-            "Zenodo did not expose conceptrecid for both v1 and the draft. "
+            "Zenodo did not expose conceptrecid/conceptdoi for both v1 and the draft. "
             "Cannot prove version lineage safely; no draft was changed."
         )
-    if str(draft_conceptrecid) != str(v1_conceptrecid):
+    if str(draft_conceptrecid) != str(v1_conceptrecid) or draft_conceptdoi != CONCEPT_DOI:
         raise RuntimeError(
             "The supplied draft is not linked to the v1 Concept Record: "
-            f"v1 conceptrecid={v1_conceptrecid}, draft conceptrecid={draft_conceptrecid}. "
-            "No draft was changed."
+            f"v1 conceptrecid={v1_conceptrecid}, draft conceptrecid={draft_conceptrecid}, "
+            f"draft conceptdoi={draft_conceptdoi!r}. No draft was changed."
         )
 
     metadata = draft.get("metadata") or {}
