@@ -256,7 +256,8 @@ theorem contextual_T61_empty (c : EdgeColoring) (hc : ValidColoring c) (i : Colo
   have bij : Function.Bijective f := by
     constructor
     · intro x y eqn
-      exact Subtype.ext (Subtype.ext (congrArg Subtype.val eqn))
+      have same : x.val.val = y.val.val := congrArg (fun w : U => w.val) eqn
+      exact Subtype.ext (Subtype.ext same)
     · intro y
       obtain ⟨x,hx,eqn⟩ := Finset.mem_image.mp y.property
       exact ⟨⟨x,hx⟩,Subtype.ext eqn⟩
