@@ -155,6 +155,22 @@ def main():
     if draft.get("state") != "inprogress" or draft.get("submitted") is not False:
         raise RuntimeError("The supplied deposition is not an editable unpublished draft; no changes made.")
 
+    # A true Zenodo New version draft must share the conceptrecid with v1.
+    # This prevents accidentally replacing files in an unrelated standalone upload.
+    v1_conceptrecid = v1.get("conceptrecid")
+    draft_conceptrecid = draft.get("conceptrecid")
+    if v1_conceptrecid is None or draft_conceptrecid is None:
+        raise RuntimeError(
+            "Zenodo did not expose conceptrecid for both v1 and the draft. "
+            "Cannot prove version lineage safely; no draft was changed."
+        )
+    if str(draft_conceptrecid) != str(v1_conceptrecid):
+        raise RuntimeError(
+            "The supplied draft is not linked to the v1 Concept Record: "
+            f"v1 conceptrecid={v1_conceptrecid}, draft conceptrecid={draft_conceptrecid}. "
+            "No draft was changed."
+        )
+
     metadata = draft.get("metadata") or {}
     if metadata.get("title") not in {v1.get("metadata", {}).get("title"), TITLE}:
         raise RuntimeError("Draft title does not match the v1 record or this v2 title. Confirm the draft was created from the correct v1 record.")
