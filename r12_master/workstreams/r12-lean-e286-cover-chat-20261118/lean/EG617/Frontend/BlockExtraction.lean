@@ -293,11 +293,11 @@ theorem front_closed_shell_defect (G : SimpleGraph V) (p : V)
     rw [Nat.choose_succ_succ,Nat.choose_one_right]
   omega
 
+set_option maxRecDepth 2048 in
+set_option maxHeartbeats 4000000 in
 /-- Every original coloring produces one of the finite numerical residual
 states. In the regular case a twelve-clique can replace the first closed
 neighborhood. The index d records the common budget in that alternative. -/
-set_option maxRecDepth 2048 in
-set_option maxHeartbeats 4000000 in
 theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
     ∃ (i : Color) (R : Finset Vertex) (a : ℕ), CoreAdmissible a (inducedColorGraph c i R) ∧
       ((∃ d ≤ 11, ∃ j ≤ 11, a+j=11 ∧ R.card+12*j+d=144 ∧
@@ -341,11 +341,11 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
       have h := (SimpleGraph.compl_adj G p z).mp ((SimpleGraph.mem_neighborFinset Gᶜ p z).mp (sub hz))
       exact ⟨h.1.symm,h.2⟩) hi
   have led := front_pivot_energy G p md
-  change G.edgeFinset.card = (d+1).choose 2 +
-    coreInducedEdgeCount Gᶜ (G.neighborFinset p) +
-    (∑ z ∈ G.neighborFinset p, (G.degree z - d)) + coreInducedEdgeCount G U at led
+  dsimp only at led
   by_cases low : d ≤ 11
-  · have eu : coreInducedEdgeCount G U + (d+1).choose 2 ≤ 870 := by omega
+  · have eu : coreInducedEdgeCount G U + (d+1).choose 2 ≤ 870 := by
+      change coreInducedEdgeCount G (Gᶜ.neighborFinset p) + (G.degree p+1).choose 2 ≤ 870
+      omega
     obtain ⟨R,a,ha,alt⟩ := pack U d low cu eu iu
     exact ⟨i,R,a,ha,Or.inl alt⟩
   have hs := G.sum_degrees_eq_twice_card_edges
@@ -387,9 +387,10 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
     rw [reg p] at row
     change 78 ≤ 67 + coreInducedEdgeCount Gᶜ (G.neighborFinset p) at row
     have ecu : coreInducedEdgeCount G U ≤ 781 := by
-      rw [dp] at led
-      change G.edgeFinset.card = 78 + coreInducedEdgeCount Gᶜ (G.neighborFinset p) +
-        (∑ z ∈ G.neighborFinset p, (G.degree z - 12)) + coreInducedEdgeCount G U at led
+      rw [reg p] at led
+      have choose : (12+1 : ℕ).choose 2 = 78 := by decide
+      rw [choose] at led
+      change coreInducedEdgeCount G (Gᶜ.neighborFinset p) ≤ 781
       omega
     exact ⟨i,U,11,adm,Or.inr ⟨rfl,by omega,ecu⟩⟩
 
