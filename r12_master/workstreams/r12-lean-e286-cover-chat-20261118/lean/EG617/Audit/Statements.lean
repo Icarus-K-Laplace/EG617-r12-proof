@@ -214,6 +214,12 @@ public import EG617
 #check EG617.cover_h13_edges_le_407_empty
 #check EG617.COVER_verified
 #check EG617.cover_61_low_degree
+#check EG617.core_R4_degree_gate
+#check EG617.core48_edge_floor_310
+#check EG617.context_independence_nonNeighbors
+#check EG617.four_clique_independence_edge_bound
+#check EG617.contextual_R449_empty
+#check EG617.contextual_T61_empty
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber

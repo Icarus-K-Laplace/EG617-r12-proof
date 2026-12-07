@@ -214,6 +214,12 @@ public import EG617
 #print axioms EG617.cover_h13_edges_le_407_empty
 #print axioms EG617.COVER_verified
 #print axioms EG617.cover_61_low_degree
+#print axioms EG617.core_R4_degree_gate
+#print axioms EG617.core48_edge_floor_310
+#print axioms EG617.context_independence_nonNeighbors
+#print axioms EG617.four_clique_independence_edge_bound
+#print axioms EG617.contextual_R449_empty
+#print axioms EG617.contextual_T61_empty
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber
