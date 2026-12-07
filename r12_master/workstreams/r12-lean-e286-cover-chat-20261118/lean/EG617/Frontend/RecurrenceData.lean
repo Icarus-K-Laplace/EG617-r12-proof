@@ -131,7 +131,7 @@ theorem simpleTableSoundOfChecks (orders : SimpleTableOrderCheck)
   | h a ih =>
     intro hal adm
     let G := inducedColorGraph c i R
-    have rec (b : ℕ) (ba : b < a) (U : Finset R)
+    have induceLower (b : ℕ) (ba : b < a) (U : Finset R)
         (hU : CoreAdmissible b (G.induce (U : Set R))) :
         ∃ L : ℕ, simpleResidualLower b U.card = some L ∧ L ≤ coreInducedEdgeCount G U := by
       obtain ⟨S,cs,ce,hS⟩ := front_context_transport c i (G.induce (U : Set R))
@@ -144,7 +144,7 @@ theorem simpleTableSoundOfChecks (orders : SimpleTableOrderCheck)
       exact ⟨L,ent,le⟩
     have small (b : ℕ) (ba : b < a) (U : Finset R)
         (hU : CoreAdmissible b (G.induce (U : Set R))) : U.card ≤ simpleRecurrenceMaxOrder b := by
-      obtain ⟨L,ent,_⟩ := rec b ba U hU
+      obtain ⟨L,ent,_⟩ := induceLower b ba U hU
       have size := Finset.card_le_univ U
       rw [Fintype.card_coe] at size
       have nR : R.card ≤ 145 := by
@@ -177,7 +177,7 @@ theorem simpleTableSoundOfChecks (orders : SimpleTableOrderCheck)
       intro z hz
       have h := (SimpleGraph.compl_adj G p z).mp ((SimpleGraph.mem_neighborFinset Gᶜ p z).mp hz)
       exact ⟨h.1.symm,h.2⟩)
-    obtain ⟨E,ee,cl⟩ := rec (a-1) (by omega) C ca
+    obtain ⟨E,ee,cl⟩ := induceLower (a-1) (by omega) C ca
     rw [cm] at ee
     have chart := rows a R.card (G.degree p) E apos hal en ord hl ee
     have row := simplePivotRowSound G a E
