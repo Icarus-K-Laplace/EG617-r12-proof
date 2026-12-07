@@ -132,6 +132,7 @@ theorem simpleTableSoundOfChecks (orders : SimpleTableOrderCheck)
   | h a ih =>
     intro hal adm
     let G := inducedColorGraph c i R
+    letI : DecidableEq R := fun x y => Classical.propDecidable (x = y)
     letI : DecidableRel G.Adj := fun x y => Classical.propDecidable (G.Adj x y)
     have induceLower (b : ℕ) (ba : b < a) (U : Finset R)
         (hU : CoreAdmissible b (G.induce (U : Set R))) :
