@@ -16,9 +16,13 @@ Repository visibility was checked through the GitHub API on 8 December 2026 and 
 
 ## Remaining gates before v2 publication
 
-- [ ] Run the v2 manuscript build and inspect the generated PDF, page count, references, and embedded author metadata.
-- [ ] Verify the v2 paper-source ZIP and all v2 bundle SHA-256 values from the actual build artifact.
-- [ ] Review the exact v2 Zenodo metadata and uploaded files before creating a new Zenodo version.
+- [x] V2 manuscript build passed in GitHub Actions run 47877789145 at commit 9ecbe970d2af1b48561907a3ee02436e46b266e2; PDF is 38 pages, PDF metadata author is Qiankai Tong, and the ORCID line is present with no affiliation placeholder.
+- [x] Exact release artifact downloaded and independently checked: artifact SHA-256 71ff81d33d97a277d3600b260412230ae8fd7a235fc9b9dd96776a620039f2ed.
+- [x] Deposit manifest verifies all five primary files; paper-source manifest 17/17, Lean package manifest 126/126, and audit-baseline manifest 34/34. The audit-baseline ZIP contains 56 files.
+- [x] Optional convenience bundle contains the primary files, metadata draft, upload instructions, and draft-upload helper; its internal manifest verifies all five primary files.
+- [x] Zenodo upload helper passes Python syntax compilation and local-package validation in the same Actions run.
+- [ ] Create a New version draft from v1 in Zenodo, upload the six deposit files, inspect the live preview, and publish only after author approval. The helper deliberately does not publish.
+- [ ] Verify the exact live v1 resource type, publication subtype, access rights, and license in Zenodo; the upload helper preserves inherited values rather than guessing them.
 - [ ] Complete full-history, all-refs security and privacy review; the earlier scan was preliminary and default-branch-only.
 - [ ] Review third-party redistribution rights and all historical branch contents.
 - [ ] Decide whether to add a separate software license to GitHub. The Zenodo v1 record's CC-BY-4.0 metadata does not automatically establish a GitHub code license.
@@ -30,9 +34,9 @@ Repository visibility was checked through the GitHub API on 8 December 2026 and 
 
 - Zenodo v1: published at https://zenodo.org/records/23856032, version DOI 10.5281/zenodo.23856032.
 - Zenodo Concept DOI: 10.5281/zenodo.23856031.
-- Zenodo v2: candidate preparation only; **not published**.
+- Zenodo v2: release candidate is build-verified; **not yet uploaded or published**. No v2 DOI has been assigned.
 - GitHub Release: not created by this preparation.
 - arXiv: no identifier assigned.
 - Journal peer review / acceptance: not yet.
 
-No Zenodo version, GitHub Release, tag, repository visibility change, history rewrite, or PR merge is performed by this checklist.
+No Zenodo version has been published, no GitHub Release or tag has been created, and PR #3 remains a draft. The v1 record is unchanged.
