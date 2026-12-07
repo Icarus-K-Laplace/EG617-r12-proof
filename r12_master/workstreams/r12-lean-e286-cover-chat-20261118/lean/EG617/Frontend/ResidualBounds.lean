@@ -65,7 +65,7 @@ theorem front_context_order (c : EdgeColoring) (hc : ValidColoring c) (i : Color
         rcases hu with rfl|rfl <;> rcases hv with rfl|rfl <;> first | contradiction | exact m | exact fun e => m e.symm)
       rw [Finset.card_pair ne] at h
       omega
-    simpa only [Finset.card_univ] using ha.2.1 Finset.univ cl
+    simpa only [Finset.card_univ, frontMaxOrder] using ha.2.1 Finset.univ cl
   · by_contra! big
     obtain ⟨T,_,ct⟩ := Finset.exists_subset_card_eq (show 24 ≤ (Finset.univ : Finset V).card by
       rw [Finset.card_univ]; exact big)
