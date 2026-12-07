@@ -220,6 +220,10 @@ public import EG617
 #print axioms EG617.four_clique_independence_edge_bound
 #print axioms EG617.contextual_R449_empty
 #print axioms EG617.contextual_T61_empty
+#print axioms EG617.front_clique_edge_count
+#print axioms EG617.front_block_external_neighbors
+#print axioms EG617.front_block_independence_drop
+#print axioms EG617.front_pack_to_admissible
 #print axioms EG617.CostSixProperty
 #print axioms EG617.c5Fiber
 #print axioms EG617.mem_c5Fiber

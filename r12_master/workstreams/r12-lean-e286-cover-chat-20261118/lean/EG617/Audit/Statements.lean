@@ -220,6 +220,10 @@ public import EG617
 #check EG617.four_clique_independence_edge_bound
 #check EG617.contextual_R449_empty
 #check EG617.contextual_T61_empty
+#check EG617.front_clique_edge_count
+#check EG617.front_block_external_neighbors
+#check EG617.front_block_independence_drop
+#check EG617.front_pack_to_admissible
 #print EG617.CostSixProperty
 #print EG617.c5Fiber
 #check EG617.mem_c5Fiber
