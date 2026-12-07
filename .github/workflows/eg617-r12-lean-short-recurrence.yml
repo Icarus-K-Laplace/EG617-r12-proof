@@ -53,3 +53,35 @@ jobs:
             exit 1
           fi
           tail -n 20 "$RUNNER_TEMP/eg617-build.txt"
+      - name: Record exact original theorem and transitive axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/eg617-standalone-ascii/lean"
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const read = p => JSON.parse(fs.readFileSync(p,'utf8'));
+          const source = read('logs/source-scan.json');
+          const audit = read('logs/axiom-check.json');
+          const wanted = 'EG617.eg617_r12 : EG617.EG617R12Statement';
+          const exact = fs.readFileSync('logs/statements.txt','utf8').includes(wanted);
+          const roots = audit.reports.filter(x=>x.name==='EG617.eg617_r12');
+          const allowed = new Set(['propext','Classical.choice','Quot.sound']);
+          if (source.status!=='PASS'||!source.finalTheoremDeclared||source.hits.length||
+              audit.status!=='PASS'||!audit.finalTheoremProved||roots.length!==1||
+              !roots[0].axioms.every(x=>allowed.has(x))||!exact)
+            throw Error('Original r=12 acceptance gates failed');
+          const expected = [["EG617/Frontend/ResidualBounds.lean","dfb42bb1ddce8d1ef0f65ee6c986bcd9b1749314c5099e62ac4bdf979ea9ac64"],["EG617/Frontend/RecurrenceData.lean","7c9809b51b8191c8f77685cccdf2ddf7af5316dd24ce7284de3315eba6e8d520"],["EG617/Frontend/RecurrenceCheck.lean","1de6947c65d932c24bdac80701e13918f8d1c5eb13c6ffe50223e70a45f40eed"]];
+          const hashes = expected.map(([p,want])=>{
+            const actual=crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+            if(actual!==want)throw Error('Proof source changed since first successful build: '+p);
+            return {path:p,sha256:actual};
+          });
+          const receipt={commit:process.env.GITHUB_SHA,statement:wanted,
+            transitiveAxioms:roots[0].axioms,sourceDeclarations:source.declarations.length,
+            auditedDeclarations:audit.reports.length,proofSourceHashes:hashes};
+          const result=JSON.stringify(receipt,null,2);
+          console.log('EG617_ROOT_CERTIFICATE '+JSON.stringify(receipt));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Verified original EG617 r=12 root\n\n'+result.split('\n').map(l=>'    '+l).join('\n')+'\n');
+          NODE
