@@ -1,0 +1,70 @@
+\section{Completion of the K145 proof and computational verification}
+\label{sec:global}
+
+\subsection{The terminal contradiction}
+
+We now combine the frontend reduction with the two terminal theorems.
+
+\begin{theorem}[No balanced twelve-coloring of $K_{145}$]
+\label{thm:global}
+Every edge-coloring of $K_{145}$ with twelve colors has a $13$-vertex set whose induced edges omit at least one color.
+\end{theorem}
+
+\begin{proof}
+Suppose that a balanced twelve-coloring exists. By \cref{sec:frontend}, it produces an induced graph $F$ satisfying the $61$-vertex contract \eqref{eq:T61-contract}, with
+\[
+397\leq E=e(F)\leq408,\qquad \delta(F)\in\{12,13\}.
+\]
+The case $\delta(F)=12$ is excluded by \cref{prop:h12-empty}. The contextual $R(4,49)$ argument excludes minimum degree at most $11$, and the handshake lemma excludes minimum degree at least $14$, as recorded after \cref{prop:h12-empty}. Thus only $\delta(F)=13$ remains.
+
+For every regular pivot $p$, the $47$-vertex core $C_p=F-N_F[p]$ belongs to $\mathcal R(4,47)$. By \cref{cor:floor47}, $e(C_p)\geq287$. The exact charge identity \eqref{eq:charge-energy} gives, for every regular pivot,
+\[
+q_p=E-91-e(C_p)\leq E-378.
+\]
+For $E\le407$, the degree-thirteen low-energy exclusion rules out $F$. For $E=408$, the equality-terminal exclusion rules it out as well. In the manuscript's charge formulation the competing bounds at $407$ are $Q\le29$ and $Q\ge30$; at $408$ they are $Q\le30$ and $Q\ge31$. The named Lean COVER theorem gives the maximizing-pivot statement for these two energies; the separately proved low-energy exclusion includes every $E<407$. This accounts for the entire interval.
+\end{proof}
+
+\subsection{The formal theorem and reproducibility}
+Lean 4.35.0 checks \texttt{EG617.eg617\_r12 : EG617.EG617R12Statement}.
+There are no arguments or hypotheses. Vertices and colors are respectively
+$\operatorname{Fin}(145)$ and $\operatorname{Fin}(12)$, and an edge is an unordered
+pair of distinct vertices. The positive formulation follows by the proved
+equivalence \texttt{originalProblem\_iff\_missingColor}: for every coloring
+there exist a set of exactly thirteen vertices and a color differing from
+the color of every edge with both endpoints in that set.
+
+Integer literals supply the candidate table. Kernel reduction checks its zero,
+order and row obligations and both outer stops; strong induction then supplies
+the interpretation for actual graphs. In particular, the sentinel for an
+empty cell has an impossibility proof inside the certified domain. The Python
+replay in the companion archive regenerates the entire table as an independent
+arithmetic check. The formal deductions do not call that program.
+
+The source version is \texttt{144a197af947420a0ef57d2bfe0866abe2d67d0f}.
+From a fresh extraction, run \texttt{bash verify.sh} with the documented toolchain.
+The build checks the nine locked Git revisions, uses the official Mathlib
+precompiled cache, recompiles the project sources, and queries the root type
+and its transitive axioms. The reported set is propositional extensionality,
+classical choice and quotient soundness. The companion mapping identifies the
+project declarations corresponding to the main manuscript conclusions.
+
+The proof-body dependency trace distinguishes named consequences from the
+route actually taken. At $286$ edges the root uses the graph-level exclusion;
+at degree twelve it uses the $48$-point floor with its minimum-degree premise
+proved for the actual pivot core. At degree thirteen and energy $408$, Lean
+derives a clique with many regular vertices, groups their outside
+three-vertex rows, and derives the terminal contradiction from the geometry
+of those rows. The named maximizing-pivot COVER corollary follows from
+nonexistence. Neither that corollary nor the separately checked two-family
+classification is an input to the root theorem.
+
+\subsection{Scope of the comparison}
+The historical manuscript also developed a stronger multi-seed frontend,
+a Brooks reduction, a second-Tur\'an estimate, and several intermediate shell
+classifications. The row recurrence in \cref{sec:frontend} is the one used by
+the final Lean proof. The arguments retained in \cref{sec:lower-order,sec:low-edge,sec:equality,sec:h12,sec:cover}
+explain the combinatorics and the terminal bounds. A checked endpoint does
+not certify every intermediate enumeration, every numerical count reported in the
+historical work, or each alternative derivation in prose. The comparison and
+the automated audit concern the fixed $r=12$ theorem. External human refereeing,
+other fixed parameters and the general conjecture are outside their scope.

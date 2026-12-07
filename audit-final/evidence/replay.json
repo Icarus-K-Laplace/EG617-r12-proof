@@ -1,0 +1,35 @@
+{
+  "cells": 1752,
+  "defined": 924,
+  "impossible": 828,
+  "checked_viable_rows": 64619,
+  "different_cells": 0,
+  "maximum_orders": [
+    0,
+    11,
+    23,
+    36,
+    48,
+    63,
+    80,
+    99,
+    120,
+    142,
+    145,
+    145
+  ],
+  "outer_cases": 144,
+  "survivors": [
+    [
+      11,
+      6,
+      5,
+      61,
+      397,
+      408
+    ]
+  ],
+  "seed_3_35": 211,
+  "regular_lower": 787,
+  "regular_upper": 781
+}

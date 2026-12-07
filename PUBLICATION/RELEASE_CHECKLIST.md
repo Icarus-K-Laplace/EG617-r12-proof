@@ -1,44 +1,38 @@
-# Public-release checklist
+# Public-release and Zenodo v2 checklist
 
-This repository is currently private. This checklist is a gate before changing visibility or announcing a public release. A preliminary default-branch-only search found no matches for four common credential patterns; see [PRELIMINARY_SECURITY_SCAN.md](PRELIMINARY_SECURITY_SCAN.md). A full-history, all-refs scan is still required.
+Repository visibility was checked through the GitHub API on 8 December 2026 and is **Public**. The Zenodo v1 record is already published. This checklist governs the corrected v2 candidate and any subsequent public release.
 
-## Security and privacy
+## Completed and verified
 
-- [ ] Scan every reachable branch and the full Git history for API tokens, passwords, private keys, credentials, personal data and private correspondence.
-- [ ] If any credential was ever committed, revoke/rotate it; removing it from the latest tree is insufficient.
-- [ ] Check issue/PR comments, commit messages, release assets and Git LFS objects for sensitive content.
-- [ ] Confirm all collaborators consent to publication of their workstream contents and attribution.
-- [ ] Confirm raw source bundles and any third-party material may legally be redistributed.
-- [ ] Check scripts for hard-coded local paths, usernames, environment details or private endpoints.
+- [x] Repository visibility confirmed Public.
+- [x] Fixed \(r=12\) theorem stated with exact quantifiers.
+- [x] Lean 4 root theorem formalization audited at the pinned source.
+- [x] Root transitive axiom set recorded: propext, Classical.choice, Quot.sound.
+- [x] Two clean Linux validations recorded for source export and final ZIP.
+- [x] Independent replay of 1,752 recurrence entries and 144 outer-stop comparisons recorded.
+- [x] Final 7 December audit package and SHA-256 manifest preserved in audit-final/ on the final-audit snapshot.
+- [x] Author metadata confirmed: Qiankai Tong, ORCID 0009-0000-7558-3296, no institutional affiliation.
+- [x] Zenodo v1 and Concept DOI identified: 10.5281/zenodo.23856032 and 10.5281/zenodo.23856031.
 
-## Mathematical and publication integrity
+## Remaining gates before v2 publication
 
-- [ ] Keep the exact proof and certification commit pins in the public README.
-- [ ] Preserve the distinction between the fixed (r=12) theorem and the general conjecture.
-- [ ] Preserve the distinction between contextual (R(4,49)) impossibility and the still-open abstract high-energy problem.
-- [ ] State that the audit is AI-assisted, informal and not external human peer review.
-- [ ] State that Lean 4 formalization is not yet complete.
-- [ ] Verify all external theorem citations and bibliographic metadata.
-- [ ] Finalize human author list, affiliations, contributions and corresponding-author details.
-- [ ] Obtain approval from any human contributor whose material is included.
+- [ ] Run the v2 manuscript build and inspect the generated PDF, page count, references, and embedded author metadata.
+- [ ] Verify the v2 paper-source ZIP and all v2 bundle SHA-256 values from the actual build artifact.
+- [ ] Review the exact v2 Zenodo metadata and uploaded files before creating a new Zenodo version.
+- [ ] Complete full-history, all-refs security and privacy review; the earlier scan was preliminary and default-branch-only.
+- [ ] Review third-party redistribution rights and all historical branch contents.
+- [ ] Decide whether to add a separate software license to GitHub. The Zenodo v1 record's CC-BY-4.0 metadata does not automatically establish a GitHub code license.
+- [ ] Obtain any required human-contributor approvals; author list currently confirmed by the user as Qiankai Tong only.
+- [ ] Obtain external human specialist review of the mathematical proof.
+- [ ] Final human author approval of the complete v2 paper and Zenodo metadata.
 
-## Completed preparation
+## Publication status
 
-- [x] Repository visibility confirmed Private.
-- [x] Main README and canonical status synchronized with the pinned fixed-r12 proof.
-- [x] All 44 branch names and HEADs captured in the workstream index.
-- [x] Documentation/manuscript-preparation PR #2 merged into main.
-- [x] Certification PR #1 opened for human review.
-- [x] Preliminary default-branch credential-pattern search recorded.
+- Zenodo v1: published at https://zenodo.org/records/23856032, version DOI 10.5281/zenodo.23856032.
+- Zenodo Concept DOI: 10.5281/zenodo.23856031.
+- Zenodo v2: candidate preparation only; **not published**.
+- GitHub Release: not created by this preparation.
+- arXiv: no identifier assigned.
+- Journal peer review / acceptance: not yet.
 
-## GitHub release steps
-
-- [ ] Review and merge the documentation-only publication PR into `main`.
-- [ ] Confirm the default-branch README and status documents match the pinned proof.
-- [ ] Complete full-history security and licensing checks.
-- [ ] Only then change repository visibility to Public.
-- [ ] Create a GitHub Release tied to the exact proof/certification commits.
-- [ ] Add a Zenodo DOI or equivalent archival snapshot.
-- [ ] Submit the preprint only after human author approval.
-
-No repository visibility change, branch deletion, history rewrite, PR merge or public release is performed by this checklist.
+No Zenodo version, GitHub Release, tag, repository visibility change, history rewrite, or PR merge is performed by this checklist.

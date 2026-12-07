@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The Twelve-Color Case of the Erdos-Gyarfas Balanced-Coloring Conjecture},pdfauthor={Qiankai Tong},pdfsubject={The fixed r=12 case of the Erdos-Gyarfas balanced-coloring conjecture},pdfkeywords={edge-coloring, extremal graph theory, Ramsey-Turan theory}}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\V}{V}
+\newcommand{\E}{E}
+\newcommand{\Rclass}{\mathcal R}
+\newcommand{\Dcap}{D}
+\newcommand{\taupart}{\tau}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\e}{\operatorname{e}}
+\newcommand{\dd}{\operatorname{d}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\binomtwo}[1]{\binom{#1}{2}}
+
+\title{The Twelve-Color Case of the Erd\H{o}s--Gy\'arf\'as Balanced-Coloring Conjecture}
+\author{Qiankai Tong\\[2pt]\small \href{https://orcid.org/0009-0000-7558-3296}{ORCID: 0009-0000-7558-3296}}
+\date{Working manuscript --- revised 7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A balanced $r$-edge-coloring of a complete graph is an edge-coloring in which every set of $r+1$ vertices spans an edge of every color. Erd\H{o}s and Gy\'arf\'as conjectured that, for every $r\geq 3$, the complete graph $K_{r^2+1}$ has no balanced $r$-edge-coloring. We prove the fixed case $r=12$: no edge-coloring of $K_{145}$ with twelve colors has the property that every thirteen-vertex set contains all twelve colors. The proof chooses a color class of minimum size and derives hereditary induced-subgraph edge caps. A contextual Ramsey--Tur\'an argument and an exact finite recurrence reduce a hypothetical counterexample to a sixty-one-vertex residual graph with between $397$ and $408$ edges. The terminal analysis combines a forty-seven-vertex low-edge obstruction, a separate forty-eight-vertex floor, and a repivot/charge theorem for the minimum-degree-thirteen case. The fixed-parameter theorem has a Lean 4 proof. A single scalar seed and a kernel-checked table suffice for the frontend; the proof handles a possible regular coloring graph separately. We distinguish the checked route from alternative manuscript arguments below.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/01-introduction}
+\input{sections/02-setup}
+\input{sections/03-frontend}
+\input{sections/04-lower-order}
+\input{sections/05-low-edge}
+\input{sections/06-equality}
+\input{sections/07-h12}
+\input{sections/08-cover}
+\input{sections/09-global-and-computation}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

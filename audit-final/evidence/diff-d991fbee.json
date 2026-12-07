@@ -1,0 +1,25 @@
+{
+  "base": "144a197af947420a0ef57d2bfe0866abe2d67d0f",
+  "head": "d991fbee1bd1541263111f26b3c87ec41e3c45b4",
+  "status": "ahead",
+  "commits": [
+    [
+      "d991fbee1bd1541263111f26b3c87ec41e3c45b4",
+      "Archive exact Lean root axiom report and second fresh-build receipt"
+    ]
+  ],
+  "files": [
+    [
+      "r12_master/workstreams/r12-lean-short-recurrence-20261207/ROOT_REPRODUCTION.md",
+      "added",
+      10,
+      0
+    ],
+    [
+      "r12_master/workstreams/r12-lean-short-recurrence-20261207/lean_root_reproduction.json",
+      "added",
+      31,
+      0
+    ]
+  ]
+}

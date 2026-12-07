@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this formalized proof package, cite the Zenodo version you used; the Concept DOI identifies the evolving project."
+title: "The Twelve-Color Case of the Erdős–Gyárfás Balanced-Coloring Conjecture"
+type: software
+authors:
+  - family-names: Tong
+    given-names: Qiankai
+    orcid: "https://orcid.org/0009-0000-7558-3296"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.23856031"
+    description: "Zenodo Concept DOI; use a version-specific DOI for a fixed release."
+repository-code: "https://github.com/Icarus-K-Laplace/EG617-r12-proof"
+keywords:
+  - extremal graph theory
+  - Ramsey theory
+  - edge-colorings
+  - formalized mathematics
+  - Lean 4

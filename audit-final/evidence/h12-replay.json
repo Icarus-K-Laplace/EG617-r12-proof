@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "Exact labeled normal forms for all q=20 equality cases in the 12-shell; the same shell classification is used with a 35-vertex core in the R(4,48) floor and a 48-vertex core in the T61 h12 branch. Adjacency is the missing graph on the shell. Repivot degree bounds are derived from the row sizes and the two shell neighbors of each leaf.",
+  "cases": [
+    {
+      "r": 6,
+      "vertices": 12,
+      "missing_edges": 12,
+      "decoration_sum": 8,
+      "q": 20,
+      "alpha_missing_graph": 10,
+      "matching_number": 2,
+      "leaf_repivots_checked": 6,
+      "hub_degree_upper_bound": 11
+    },
+    {
+      "r": 7,
+      "vertices": 12,
+      "missing_edges": 14,
+      "decoration_sum": 6,
+      "q": 20,
+      "alpha_missing_graph": 10,
+      "matching_number": 2,
+      "leaf_repivots_checked": 7,
+      "hub_degree_upper_bound": 11
+    },
+    {
+      "r": 8,
+      "vertices": 12,
+      "missing_edges": 16,
+      "decoration_sum": 4,
+      "q": 20,
+      "alpha_missing_graph": 10,
+      "matching_number": 2,
+      "leaf_repivots_checked": 8,
+      "hub_degree_upper_bound": 11
+    },
+    {
+      "r": 9,
+      "vertices": 12,
+      "missing_edges": 18,
+      "decoration_sum": 2,
+      "q": 20,
+      "alpha_missing_graph": 10,
+      "matching_number": 2,
+      "leaf_repivots_checked": 9,
+      "hub_degree_upper_bound": 11
+    },
+    {
+      "r": 10,
+      "vertices": 12,
+      "missing_edges": 20,
+      "decoration_sum": 0,
+      "q": 20,
+      "alpha_missing_graph": 10,
+      "matching_number": 2,
+      "leaf_repivots_checked": 10,
+      "hub_degree_upper_bound": 11
+    }
+  ],
+  "total_leaf_repivots_checked": 40
+}

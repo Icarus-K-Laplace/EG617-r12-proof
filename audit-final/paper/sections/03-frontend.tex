@@ -1,0 +1,121 @@
+\section{The coloring reduction and the unique sixty-one-vertex residual}
+\label{sec:frontend}
+
+\subsection{The minimum-degree pivot}
+
+Let $G$ be the least-edge color graph from \cref{lem:caps}. If $\delta(G)\geq12$, then the handshake lemma and $e(G)\leq870$ force $G$ to be $12$-regular. Its maximum degree is $12$, and it has no $K_{13}$ component because $\omega(G)\leq12$. Brooks' theorem therefore gives a proper vertex coloring of $G$ with $12$ colors \cite{Brooks1941}. One color class has at least $\lceil145/12\rceil=13$ vertices and is independent, contradicting $\alpha(G)\leq12$. Hence a minimum-degree vertex $v$ has degree
+\[
+d=d_G(v)\in\{0,1,\ldots,11\}.
+\]
+Put $A=N_G(v)$ and $U=V(G)\setminus N_G[v]$, so $|U|=144-d$.
+
+\paragraph{The regular alternative in the formal proof.}
+The packing and ledger below apply directly when $d\leq11$. Lean also treats the $12$-regular alternative without invoking Brooks. If a target $K_{12}$ exists, remove it: its $133$-vertex complement has independence number at most $11$ by the regular-block lemma, and the removed clique contributes $66$ edges. This has the ordinary packing budget with index $11$ (that index need not be the actual minimum degree). If no such clique exists, remove a pivot and its twelve neighbors. The resulting $132$-vertex core has independence number at most $11$ and clique number at most $11$. The cap $D(13)=67$ forces at least $78-67=11$ missing shell edges. The pivot ledger gives at most $870-78-11=781$ core edges. The independently checked table entry $B(11,132)=787$ eliminates this branch.
+
+\subsection{Packing target cliques}
+
+Choose an inclusion-maximal family of $j$ pairwise vertex-disjoint copies of $K_{12}$ in $G[U]$. By the cap $D(13)=67$, every vertex outside a target $K_{12}$ has at most one target neighbor in it: otherwise the $13$-set consisting of the clique and that vertex would span at least $66+2=68$ target edges. In particular, between any two packed blocks the target edges form a matching.
+
+There cannot be $12$ packed blocks. Indeed, choose one representative from each block greedily. At the $k$th step, the previously chosen $k-1$ representatives exclude at most $k-1$ vertices of the current $K_{12}$, so a new representative can be chosen nonadjacent to all previous representatives. The twelve representatives, together with $v$, would form an independent $13$-set. Thus $0\leq j\leq11$.
+
+Let $R$ be the induced graph on the vertices of $U$ outside the packed blocks. Maximality gives $\omega(R)\leq11$. Moreover,
+\[
+\alpha(R)\leq11-j.
+\]
+For if $R$ contained an independent set of size $12-j$, each packed block would lose at most $12-j$ vertices to adjacency with this set and would retain at least $j$ vertices. Greedily choose independent representatives from $j$ blocks and add $v$; this again gives an independent $13$-set. This argument includes $j=0$ and $j=11$.
+
+\subsection{The exact edge ledger}
+
+Set
+\[
+\sigma=870-e(G),\qquad
+z=\binom d2-e(G[A]),\qquad
+g=\sum_{a\in A}(d_G(a)-d).
+\]
+Let $x$ be the number of target edges between distinct packed blocks and let $y$ be the number of target edges from packed blocks to $R$. All five quantities are nonnegative. The induced closed neighborhood has
+\[
+e(G[N[v]])=\binom{d+1}{2}-z.
+\]
+Also,
+\[
+\sum_{a\in A}d_G(a)=d^2+g
+=d+2e(G[A])+e_G(A,U),
+\]
+and hence
+\[
+e_G(A,U)=2z+g.
+\]
+Partitioning all edges according to $N[v]$, the packed cliques, and $R$ gives the exact identity
+\begin{equation}
+e(R)=870-\binom{d+1}{2}-66j-(\sigma+z+g+x+y).
+\label{eq:frontend-budget}
+\end{equation}
+In particular, the initial neighborhood $A$ is not assumed to be a clique: its defect $z$ is explicitly charged. The five nonnegative terms in \eqref{eq:frontend-budget} are not interchangeable and none is omitted.
+
+\subsection{The contextual R(4,49) obstruction}
+
+The recurrence below is initially formulated in the contextual class of induced subgraphs of the fixed target graph $G$. We first prove that no induced member of $\mathcal R(4,49)$ can occur in the original full-coloring setting.
+
+\begin{lemma}[No contextual $49$-vertex residual]
+\label{lem:context49}
+There is no $49$-vertex induced target-color subgraph $F$ in the assumed balanced coloring satisfying
+\[
+\alpha(F)\leq4,\quad \omega(F)\leq11,\quad
+e(F[W])\leq D(|W|)\ \text{for every }W\subseteq V(F).
+\]
+\end{lemma}
+
+\begin{proof}
+First $\delta(F)\geq13$. A vertex of degree at most $11$ leaves at least $37$ nonneighbors, which contain an induced member of $\mathcal R(3,37)$, impossible by \cref{lem:R336}. If a vertex $p$ has degree $12$, its $36$-vertex nonneighborhood $H$ belongs to $\mathcal R(3,36)$. The lower-order theorem gives $e(H)\geq234$, while $D(36)=234$, so $e(H)=234$. The $12$-vertex shell cannot be a clique, since together with $p$ it would form a $K_{13}$. Choose a nonedge $ab$ in the shell. The union of the $H$-neighborhoods of $a$ and $b$ has at least $13$ vertices: otherwise at least $24$ vertices of $H$ avoid both, giving a member of $\mathcal R(2,24)$. Therefore $H\cup\{a,b\}$ spans at least $234+13=247>D(38)=241$ target edges, a contradiction. Thus $\delta(F)\geq13$ and $e(F)\geq\lceil49\cdot13/2\rceil=319$.
+
+Now fix one of the other eleven colors, and let $C$ be its graph on the same $49$ vertices. Balance gives $\alpha(C)\leq12$. Also $\omega(C)\leq4$, since a $K_5$ in $C$ would be an independent five-set in the target graph $F$. The complement $\overline C$ is $K_{13}$-free but is not $12$-partite: if it were, its twelve independent parts would be twelve cliques in $C$, each of size at most four, and could cover at most $48$ vertices. Kang--Pikhurko's second-Tur\'an theorem applies with $n=49,r=12$ and gives
+\[
+e(\overline C)\leq t_{12}(49)-\left\lfloor\frac{49}{12}\right\rfloor+1
+=1100-4+1=1097,
+\]
+where $t_{12}(49)=\ex(49,K_{13})=1100$. Hence $e(C)\geq1176-1097=79$. The eleven non-target colors therefore contribute at least $869$ edges on this $49$-set, so $e(F)\leq1176-869=307$, contradicting $e(F)\geq319$.
+\end{proof}
+
+The lemma is deliberately contextual. It does not prove that every abstract uncolored graph in $\mathcal R(4,49)$ is impossible; the eleven non-target color classes are part of the argument.
+
+The formal proof uses a weaker numerical estimate that already suffices. Its four-clique independence bound gives at least $78$ edges in each non-target color, and $319+11\cdot78=1177>\binom{49}{2}$. Thus no invocation of the exact second-Tur\'an result is required by the root theorem.
+
+\subsection{The recurrence and its finite domain}
+
+For the fixed original coloring, let rank $a$ mean independence number at most $a$. We retain the clique bound $11$ and all hereditary caps. A finite table entry $B(a,n)$ is an edge lower bound; an empty entry excludes graphs on that row. The domain is $0\le a\le11$, $0\le n\le145$. Rank zero permits only the empty graph. At ranks $1,2,3,4$ the prior order gates are $11,23,36,48$; the last is contextual. The only scalar edge seed used by this recurrence is $211$ at $(a,n)=(3,35)$, proved in \cref{lem:core211}.
+
+At a minimum-degree pivot $p$ of degree $h$, write $A=N(p)$, $C=V\setminus N[p]$, $m=|C|=n-1-h$ and $M=\overline{G[A]}$. Let $g_x=d(x)-h$, $t_x=|N(x)\cap C|$, $q=e(M)+\sum_{x\in A}g_x$. Counting the neighbors of $x$ and then all edges gives
+\begin{equation}
+ t_x=d_M(x)+g_x,\qquad e(G)=\binom{h+1}{2}+q+e(G[C]).
+\label{eq:recurrence-pivot}
+\end{equation}
+For $S\subseteq A$ one has $q=\sum_{x\in S}t_x-e_M(S)+e_M(A\setminus S)+\sum_{x\notin S,\,x\in A}g_x$.
+
+Write $[x]_+=\max(0,x)$, let $M_i$ be the maximum retained order at rank $i$, and put $E=B(a-1,m)$. Use rank zero for a negative index. Define
+\[
+ b=[m-M_{a-2}]_+,\quad g=[m-M_{a-3}]_+,\quad
+ u=\max\left\{\left[\binom{h+1}{2}-D(h+1)\right]_+,\;
+ {\bf1}_{h\ge11}[b-1]_+\right\}.
+\]
+A missing shell pair leaves a rank-$(a-2)$ common nonneighborhood in the core, so the union of its core rows has size at least $b$. For $h\ge11$ such a pair exists by the clique bound. This proves $q\ge u$. For $h\ge12$, a triangle-free missing graph has two disjoint missing pairs: otherwise its edges form a star (or it has no edges), leaving a shell clique of size at least $11$, which extends by $p$. Mantel's bound gives at most four missing edges on the four selected endpoints, and the subset identity gives $q\ge2[b-2]_+$. A missing triangle instead requires $a\ge3$. Its three core rows have union of size at least $g$, so $q\ge[g-3]_+$ and $E+g\le D(m+3)$ by the enlarged-core cap. The row charge floor is consequently
+\[
+ P=\max\{u,2[b-2]_+\},\qquad
+ Q_h=\begin{cases}
+ u & h<12,\\
+ \min(P,\max\{u,[g-3]_+\}) & h\ge12,\ a\ge3,\ E+g\le D(m+3),\\
+ P & \text{otherwise}.
+ \end{cases}
+\]
+Take the maximum of the applicable seed (zero elsewhere), $\lceil nh/2\rceil$ and $E+\binom{h+1}{2}+Q_h$. Minimize these row bounds over $0\le h<n$ with a defined core entry. If no row survives, or the minimum exceeds $D(n)$, the cell is empty. The zero-order entry is always zero.
+
+Soundness follows by strong induction on rank. The actual minimum-degree pivot supplies a row. Its core and the common nonneighborhoods of shell pairs or triples embed back into the original coloring, so the lower-rank bounds apply in the same context. The finite checks compare every eligible row to the stored entry and show that every defined entry meets its rank order bound. An empty parent with a viable real row would exceed its own hereditary cap. The checked maxima, in rank order, are
+\[
+ (0,11,23,36,48,63,80,99,120,142,145,145).
+\]
+Independent arithmetic regeneration agrees on all $1,752$ cells ($924$ finite, $828$ empty). Among the $144$ ordinary index pairs $0\le d,j\le11$, the only survivor is $(d,j,a,n)=(11,6,5,61)$, with $B(5,61)=397$ and budget $870-66\cdot6-\binom{12}{2}=408$. Together with the regular alternative this yields
+\begin{equation}
+ |V(F)|=61,\quad 397\le E=e(F)\le408,\quad
+ \delta(F)\in\{12,13\},\quad \alpha(F)\le5,\quad\omega(F)\le11 .
+\label{eq:T61-contract}
+\end{equation}
+All induced caps persist. Degree at most $11$ leaves a contextual $49$-set of rank four. Minimum degree at least $14$ gives $E\ge427$ by the handshake lemma. Both are impossible.

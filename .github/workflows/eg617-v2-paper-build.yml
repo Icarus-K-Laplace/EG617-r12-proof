@@ -1,0 +1,45 @@
+name: EG617 v2 manuscript and Zenodo candidate build
+
+on:
+  push:
+    branches:
+      - workstream/r12-v2-release-prep-20261208
+    paths:
+      - 'release-v2/**'
+      - '.github/workflows/eg617-v2-paper-build.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'release-v2/**'
+      - '.github/workflows/eg617-v2-paper-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-v2-candidate:
+    runs-on: ubuntu-24.04
+    container:
+      image: texlive/texlive@sha256:3d914d7a71f700f1f77a6f4a4b357f05254218befd0e2c3fed14e872475f63c5
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Record TeX environment
+        run: |
+          set -euxo pipefail
+          pdflatex --version
+          bibtex --version
+          zip -v | head -3
+      - name: Build PDF, source archive, and Zenodo v2 candidate bundle
+        run: bash release-v2/build.sh
+      - name: Upload candidate package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: EG617-r12-Zenodo-v2-candidate
+          path: release-v2/dist/
+          if-no-files-found: error
+          retention-days: 30
