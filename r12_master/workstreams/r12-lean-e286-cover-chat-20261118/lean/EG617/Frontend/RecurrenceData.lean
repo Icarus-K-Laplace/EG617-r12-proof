@@ -120,6 +120,7 @@ def SimpleTableRowCheck : Prop :=
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
+set_option pp.explicit true in
 /-- The graph induction. Only explicit finite arithmetic checks are premises.
 It never assumes that an unverified table entry bounds any actual graph. -/
 theorem simpleTableSoundOfChecks (orders : SimpleTableOrderCheck)
@@ -131,15 +132,16 @@ theorem simpleTableSoundOfChecks (orders : SimpleTableOrderCheck)
   | h a ih =>
     intro hal adm
     let G := inducedColorGraph c i R
+    letI : DecidableRel G.Adj := fun x y => Classical.propDecidable (G.Adj x y)
     have induceLower (b : ℕ) (ba : b < a) (U : Finset R)
         (hU : CoreAdmissible b (G.induce (U : Set R))) :
         ∃ L : ℕ, simpleResidualLower b U.card = some L ∧ L ≤ coreInducedEdgeCount G U := by
       obtain ⟨S,cs,ce,hS⟩ := front_context_transport c i (G.induce (U : Set R))
         (fun v : U => v.val.val) (Subtype.val_injective.comp Subtype.val_injective)
         (fun _ _ => Iff.rfl) b hU
-      rw [Fintype.card_coe] at cs
+      have cs' : S.card = U.card := cs.trans (Fintype.card_coe U)
       obtain ⟨L,ent,le⟩ := ih b ba S (by omega) hS
-      rw [cs] at ent
+      rw [cs'] at ent
       rw [ce] at le
       exact ⟨L,ent,le⟩
     have small (b : ℕ) (ba : b < a) (U : Finset R)
@@ -192,7 +194,9 @@ theorem simpleTableSoundOfChecks (orders : SimpleTableOrderCheck)
           exact simpleResidualSingleSeed G cg (h.1 ▸ adm)
         · exact Nat.zero_le _
       · have mEq : (Gᶜ.neighborFinset p).card = R.card - 1 - G.degree p := cm
-        simpa only [Fintype.card_coe,mEq] using row
+        change _ ≤ G.edgeFinset.card
+        rw [← mEq]
+        simpa only [Fintype.card_coe] using row
     cases enter : simpleResidualLower a R.card with
     | none =>
       simp only [enter] at chart
