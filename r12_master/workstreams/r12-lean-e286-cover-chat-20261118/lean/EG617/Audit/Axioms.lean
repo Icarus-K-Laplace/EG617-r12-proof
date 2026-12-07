@@ -543,3 +543,9 @@ public import EG617
 #print axioms EG617.simpleResidualSingleSeed
 #print axioms EG617.simpleShellFloor
 #print axioms EG617.simplePivotRowSound
+#print axioms EG617.simpleRecurrenceMaxOrder
+#print axioms EG617.simpleRecurrenceRowBound
+#print axioms EG617.SimpleTableOrderCheck
+#print axioms EG617.SimpleTableZeroCheck
+#print axioms EG617.SimpleTableRowCheck
+#print axioms EG617.simpleTableSoundOfChecks

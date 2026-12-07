@@ -543,3 +543,9 @@ public import EG617
 #check EG617.simpleResidualSingleSeed
 #check EG617.simpleShellFloor
 #check EG617.simplePivotRowSound
+#check EG617.simpleRecurrenceMaxOrder
+#check EG617.simpleRecurrenceRowBound
+#check EG617.SimpleTableOrderCheck
+#check EG617.SimpleTableZeroCheck
+#check EG617.SimpleTableRowCheck
+#check EG617.simpleTableSoundOfChecks

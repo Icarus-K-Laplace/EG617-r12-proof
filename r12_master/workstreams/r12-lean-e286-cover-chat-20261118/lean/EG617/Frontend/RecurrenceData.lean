@@ -92,4 +92,114 @@ theorem front_R12_of_simple_table_sound
   front_R12_of_residual_table simpleResidualLower sound
     simpleResidualOrdinaryStops simpleResidualRegularStop
 
+
+/-- Maximum orders in the candidate table. Their adequacy is checked separately. -/
+def simpleRecurrenceMaxOrder (a : ℕ) : ℕ :=
+  ([0,11,23,36,48,63,80,99,120,142,145,145] : List ℕ)[a]?.getD 145
+
+def simpleRecurrenceRowBound (a n h E : ℕ) : ℕ :=
+  max (if a=3 ∧ n=35 then 211 else 0)
+    (max ((n*h+1)/2)
+      (E + (h+1).choose 2 +
+        simpleShellFloor a h (n-1-h) E
+          (simpleRecurrenceMaxOrder (a-2)) (simpleRecurrenceMaxOrder (a-3))))
+
+def SimpleTableOrderCheck : Prop :=
+  ∀ a n E : ℕ, a ≤ 11 → n ≤ 145 → simpleResidualLower a n = some E →
+    n ≤ simpleRecurrenceMaxOrder a
+
+def SimpleTableZeroCheck : Prop :=
+  ∀ a : ℕ, a ≤ 11 → simpleResidualLower a 0 = some 0
+
+def SimpleTableRowCheck : Prop :=
+  ∀ a n h E : ℕ, 0 < a → a ≤ 11 → 0 < n → n ≤ frontMaxOrder a →
+    h < n → simpleResidualLower (a-1) (n-1-h) = some E →
+    match simpleResidualLower a n with
+    | none => D n < simpleRecurrenceRowBound a n h E
+    | some L => L ≤ simpleRecurrenceRowBound a n h E
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
+/-- The graph induction. Only explicit finite arithmetic checks are premises.
+It never assumes that an unverified table entry bounds any actual graph. -/
+theorem simpleTableSoundOfChecks (orders : SimpleTableOrderCheck)
+    (zeros : SimpleTableZeroCheck) (rows : SimpleTableRowCheck) :
+    FrontResidualTableSound simpleResidualLower := by
+  classical
+  intro c hc i R a
+  induction a using Nat.strong_induction_on generalizing R with
+  | h a ih =>
+    intro hal adm
+    let G := inducedColorGraph c i R
+    have rec (b : ℕ) (ba : b < a) (U : Finset R)
+        (hU : CoreAdmissible b (G.induce (U : Set R))) :
+        ∃ L : ℕ, simpleResidualLower b U.card = some L ∧ L ≤ coreInducedEdgeCount G U := by
+      obtain ⟨S,cs,ce,hS⟩ := front_context_transport c i (G.induce (U : Set R))
+        (fun v : U => v.val.val) (Subtype.val_injective.comp Subtype.val_injective)
+        (fun _ _ => Iff.rfl) b hU
+      rw [Fintype.card_coe] at cs
+      obtain ⟨L,ent,le⟩ := ih b ba S (by omega) hS
+      rw [cs] at ent
+      rw [ce] at le
+      exact ⟨L,ent,le⟩
+    have small (b : ℕ) (ba : b < a) (U : Finset R)
+        (hU : CoreAdmissible b (G.induce (U : Set R))) : U.card ≤ simpleRecurrenceMaxOrder b := by
+      obtain ⟨L,ent,_⟩ := rec b ba U hU
+      have size := Finset.card_le_univ U
+      rw [Fintype.card_coe] at size
+      have nR : R.card ≤ 145 := by
+        simpa only [Vertex,Fintype.card_fin] using Finset.card_le_univ R
+      exact orders b U.card L (by omega) (by omega) ent
+    by_cases n0 : R.card = 0
+    · exact ⟨0,by rw [n0]; exact zeros a hal,Nat.zero_le _⟩
+    have ord := front_context_order c hc i G (fun v : R => v.val)
+      Subtype.val_injective (fun _ _ => Iff.rfl) a adm
+    rw [Fintype.card_coe] at ord
+    have apos : 0 < a := by
+      by_contra! h
+      have aa : a = 0 := by omega
+      rw [aa] at ord
+      change R.card ≤ 0 at ord
+      omega
+    have en : 0 < R.card := by omega
+    have hn : 0 < Fintype.card R := by rwa [Fintype.card_coe]
+    letI : Nonempty R := Fintype.card_pos_iff.mp hn
+    obtain ⟨p,hp⟩ := G.exists_minimal_degree_vertex
+    have md (v : R) : G.degree p ≤ G.degree v := hp.symm.le.trans (G.minDegree_le_degree v)
+    have hl : G.degree p < R.card := by
+      simpa only [Fintype.card_coe] using G.degree_lt_card_verts p
+    let C := Gᶜ.neighborFinset p
+    have cm : C.card = R.card - 1 - G.degree p := by
+      change (Gᶜ.neighborFinset p).card = _
+      rw [SimpleGraph.card_neighborFinset_eq_degree,G.degree_compl,Fintype.card_coe]
+    have aeq : a-1+1 = a := by omega
+    have ca := core_admissible_nonNeighbors G (a-1) (aeq.symm ▸ adm) p C (by
+      intro z hz
+      have h := (SimpleGraph.compl_adj G p z).mp ((SimpleGraph.mem_neighborFinset Gᶜ p z).mp hz)
+      exact ⟨h.1.symm,h.2⟩)
+    obtain ⟨E,ee,cl⟩ := rec (a-1) (by omega) C ca
+    rw [cm] at ee
+    have chart := rows a R.card (G.degree p) E apos hal en ord hl ee
+    have row := simplePivotRowSound G a E
+      (simpleRecurrenceMaxOrder (a-2)) (simpleRecurrenceMaxOrder (a-3))
+      adm p md cl (small (a-2) (by omega)) (small (a-3) (by omega))
+    have bound : simpleRecurrenceRowBound a R.card (G.degree p) E ≤ colorEdgeCount c i R := by
+      unfold simpleRecurrenceRowBound
+      apply max_le
+      · split
+        · rename_i h
+          have cg : Fintype.card R = 35 := (Fintype.card_coe R).trans h.2
+          exact simpleResidualSingleSeed G cg (h.1 ▸ adm)
+        · exact Nat.zero_le _
+      · have mEq : (Gᶜ.neighborFinset p).card = R.card - 1 - G.degree p := cm
+        simpa only [Fintype.card_coe,mEq] using row
+    cases enter : simpleResidualLower a R.card with
+    | none =>
+      simp only [enter] at chart
+      have cap : colorEdgeCount c i R ≤ D R.card := hereditary_color_cap c hc i R
+      exact (not_lt_of_ge (bound.trans cap) chart).elim
+    | some L =>
+      simp only [enter] at chart
+      first | exact ⟨L,enter,chart.trans bound⟩ | exact ⟨L,rfl,chart.trans bound⟩
+
 end EG617
