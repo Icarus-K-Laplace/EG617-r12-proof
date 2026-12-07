@@ -30,9 +30,7 @@ theorem cover_61_low_degree (G : SimpleGraph V) (hv : Fintype.card V = 61)
   by_cases reg : ∃ p, G.degree p = 12
   · exact cover_h12_verified G hv ha hd reg energy
   have min13 (w : V) : 13 ≤ G.degree w := by
-    have := hd w
-    have neq (h : G.degree w = 12) := reg ⟨w,h⟩
-    omega
+    exact Nat.lt_of_le_of_ne (hd w) (fun e => reg ⟨w,e.symm⟩)
   by_cases eqn : G.edgeFinset.card = 408
   · exact cover_h13_E408_empty G hv ha min13 eqn
   · exact cover_h13_edges_le_407_empty G hv ha min13 (by omega)
