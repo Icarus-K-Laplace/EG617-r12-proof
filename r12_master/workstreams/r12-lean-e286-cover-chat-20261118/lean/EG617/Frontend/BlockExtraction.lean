@@ -344,8 +344,9 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
   dsimp only at led
   by_cases low : d ≤ 11
   · have eu : coreInducedEdgeCount G U + (d+1).choose 2 ≤ 870 := by
-      change coreInducedEdgeCount G (Gᶜ.neighborFinset p) + (G.degree p+1).choose 2 ≤ 870
-      omega
+      have budget (E b m x t : ℕ) (h : E = b + m + x + t) (e : E ≤ 870) :
+          t + b ≤ 870 := by omega
+      exact budget _ _ _ _ _ led edge
     obtain ⟨R,a,ha,alt⟩ := pack U d low cu eu iu
     exact ⟨i,R,a,ha,Or.inl alt⟩
   have hs := G.sum_degrees_eq_twice_card_edges
@@ -366,10 +367,14 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
     change coreInducedEdgeCount G K = 66 at ek
     have ku : Kᶜ.card + 11 = 144 := by rw [Finset.card_compl,ck,hv]
     have ke : coreInducedEdgeCount G Kᶜ + (11+1).choose 2 ≤ 870 := by
-      change coreInducedEdgeCount G Kᶜ + 66 ≤ 870
-      omega
+      have budget (E k x t : ℕ) (h : E = k + x + t) (hk : k = 66) (e : E ≤ 870) :
+          t + 66 ≤ 870 := by omega
+      exact budget _ _ _ _ split ek edge
     have ki (I : Finset Vertex) (sub : I ⊆ Kᶜ) (indI : G.IsIndepSet (I : Set Vertex)) :
-        I.card ≤ 11 := front_regular_block_residual G hv caps (fun z => (reg z).le) ind K ck cl I sub indI
+        I.card ≤ 11 := by
+      refine front_regular_block_residual G hv caps (fun z => (reg z).le) ind K ck cl I ?_ indI
+      intro z hz
+      exact Finset.mem_compl.mpr (Finset.mem_compl.mp (sub hz))
     obtain ⟨R,a,ha,alt⟩ := pack Kᶜ 11 (by decide) ku ke ki
     exact ⟨i,R,a,ha,Or.inl alt⟩
   · have clique : CoreCliqueBound 11 G := by
@@ -390,8 +395,9 @@ theorem front_coloring_residual (c : EdgeColoring) (hc : ValidColoring c) :
       rw [reg p] at led
       have choose : (12+1 : ℕ).choose 2 = 78 := by decide
       rw [choose] at led
-      change coreInducedEdgeCount G (Gᶜ.neighborFinset p) ≤ 781
-      omega
+      have budget (E m x t : ℕ) (h : E = 78 + m + x + t) (hm : 78 ≤ 67 + m)
+          (e : E ≤ 870) : t ≤ 781 := by omega
+      exact budget _ _ _ _ led row edge
     exact ⟨i,U,11,adm,Or.inr ⟨rfl,by omega,ecu⟩⟩
 
 end EG617
