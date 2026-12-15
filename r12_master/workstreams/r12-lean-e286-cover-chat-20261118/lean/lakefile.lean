@@ -10,3 +10,7 @@ require mathlib from git
 
 @[default_target]
 lean_lib EG617
+
+-- Candidate comparator entry points, not included in the original proof target.
+lean_lib PalomarChallenge
+lean_lib PalomarSolution
