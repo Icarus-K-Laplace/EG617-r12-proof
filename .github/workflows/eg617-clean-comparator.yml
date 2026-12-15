@@ -1,0 +1,44 @@
+name: EG617 clean certification candidate
+on:
+  push:
+    branches: [workstream/eg617-palomar-clean-20261216]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate source layout and scope
+        run: |
+          python3 - <<'PY'
+          import pathlib,re
+          files=list(pathlib.Path(".").rglob("*.lean"))
+          for f in files:
+              s=f.read_text()
+              assert len(s.splitlines())<=10000, f
+              if f.name!="lakefile.lean":
+                  assert re.match(r"\s*module\b",s), f
+          assert pathlib.Path("PalomarChallenge.lean").stat().st_size<=100*1024
+          print("SOURCE_LAYOUT_PASS",len(files))
+          PY
+      - name: Install original pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Install Comparator sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run Comparator with toolchain kernels
+        run: bash scripts/verify-comparator.sh

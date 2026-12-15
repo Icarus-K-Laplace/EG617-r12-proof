@@ -1,0 +1,73 @@
+version: "v0.4"
+project:
+  name: "EG617: the twelve-colour case"
+  description: >-
+    A Lean formalization of the fixed r = 12 case of the Erdős–Gyárfás
+    balanced-colouring conjecture: every twelve-colour edge colouring of
+    the complete graph on 145 vertices has a 13-vertex subset whose
+    induced edges omit a colour. The development uses extremal graph
+    reductions, a finite recurrence, and structural exclusion arguments.
+  authors: ["Qiankai Tong"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Qiankai Tong"]
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05C15", "05C35", "03B35"]
+sources:
+  - title: "Fixed twelve-colour case of Erdős Problem #617 — earlier manuscript"
+    authors: ["Qiankai Tong"]
+    id: "10.5281/zenodo.23856032"
+    location: "https://doi.org/10.5281/zenodo.23856032"
+    type: "preprint"
+    relationship: "formalizes"
+    note: "The earlier manuscript was a preliminary proposed proof; the present development proves its fixed-case root, not every manuscript argument. Deposit date and file contents have not been independently checked in this preparation."
+    author_endorsement: "participated"
+  - title: "Split and balanced colorings of complete graphs"
+    authors: ["Paul Erdős", "András Gyárfás"]
+    id: "10.1016/S0012-365X(98)00323-9"
+    type: "article"
+    relationship: "background"
+  - title: "An explicit cutoff for the Erdős–Gyárfás balanced-coloring conjecture"
+    authors: ["Robert Sneiderman", "OpenAI GPT-6.2 Astra"]
+    location: "https://github.com/Robby955/erdos-617-fixed-cases/releases/tag/cutoff-2026-11-25-v3"
+    type: "preprint"
+    relationship: "background"
+    note: "Reports a separate proof of r=12; no comparative novelty or priority claim is made here."
+related_formalizations: []
+status:
+  scope: >-
+    Fixed r=12 root theorem only. No theorem for all r or uniform cutoff is
+    claimed. The original source reports two clean builds and the listed
+    transitive axioms. The new explicit-statement wrapper is a submission
+    candidate and must pass fresh Comparator verification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "AI-assisted research and Lean development"
+      tool_setup: "Generative AI assistants, Lean 4, Mathlib, exact finite verification, GitHub Actions"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local and hosted runners"
+      prompting_notes: "AI assisted mathematical exploration, implementation, proof checking, adversarial auditing and writing."
+  spend_usd: "not tracked"
+  notes: "Qiankai Tong is responsible for the mathematical statements and submission. No independently verified attribution of every individual model or exact cost is asserted."
+fidelity:
+  divergences: "Root fixed-case theorem only; not a line-by-line formalization of the manuscript. No extension to general r."
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "Project-run historical kernel builds and AI-assisted checks; external human specialist review and registry verification are pending."
+alignment:
+  namespace: "EG617Palomar"
+  statements:
+    - source: "Fixed r=12 case of the balanced-colouring conjecture"
+      lean: "EG617Palomar.r12"
+      module: "PalomarSolution"
+      status: "proved in original root; wrapper verification pending"
+      note: "Explicit unordered-pair edge types and missing-colour formulation; wrapper uses EG617.originalProblem_iff_missingColor and EG617.eg617_r12."
+acknowledgements: "Lean, Mathlib, and AI research assistants. Earlier fixed-case work is acknowledged in sources."
