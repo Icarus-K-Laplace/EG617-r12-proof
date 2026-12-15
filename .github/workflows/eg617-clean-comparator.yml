@@ -20,12 +20,14 @@ jobs:
           python3 - <<'PY'
           import pathlib,re
           files=list(pathlib.Path(".").rglob("*.lean"))
+          errors=[]
           for f in files:
               s=f.read_text()
-              assert len(s.splitlines())<=10000, f
-              if f.name!="lakefile.lean":
-                  assert re.match(r"\s*module\b",s), f
-          assert pathlib.Path("PalomarChallenge.lean").stat().st_size<=100*1024
+              if len(s.splitlines())>10000: errors.append(str(f)+": line limit")
+              if f.name!="lakefile.lean" and not re.match(r"\s*module\b",s): errors.append(str(f)+": missing module header")
+              if re.search(r"^\s*(?:public\s+|private\s+)?import\s+EG617\.Audit\b",s,re.M): errors.append(str(f)+": audit module import")
+          if pathlib.Path("PalomarChallenge.lean").stat().st_size>100*1024: errors.append("Challenge size")
+          if errors: raise SystemExit("\n".join(errors))
           print("SOURCE_LAYOUT_PASS",len(files))
           PY
       - name: Install original pinned Lean

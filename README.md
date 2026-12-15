@@ -19,3 +19,5 @@ Use the exact Lean toolchain and Lake manifest in this root. Build the original 
 ## Licensing and provenance
 
 Apache-2.0 applies only to the material prepared for certification in this clean repository snapshot, as authorized by Qiankai Tong. It does not apply retroactively to the repository's historical research branches, other manuscripts, cited works, or third-party dependencies, which retain their respective terms. No publication or author endorsement beyond the stated scope is implied.
+
+The legacy `EG617/Audit/` diagnostic modules are retained in the historical preflight branch but deliberately excluded from this root snapshot: they are not intended as dependencies of the mathematical proof, and one uses legacy imports incompatible with Palomar. The certification CI explicitly checks that no retained source imports that directory before running Comparator. This cleanup does not edit the proof modules.
